@@ -1,0 +1,434 @@
+/* =========================================================
+   MD SAGOR HOSSAIN — WORK PROCESS
+   Design: Premium Wide Creative Timeline
+   Container: 1440px Compatible
+========================================================= */
+
+#process {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#process .container {
+    position: relative;
+    z-index: 1;
+    width: min(1440px, calc(100% - 40px));
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+/* =========================================================
+   TIMELINE GRID
+========================================================= */
+
+.process-grid {
+    --timeline-color: #35D69A;
+
+    position: relative;
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 55px auto 0;
+    padding: 10px 0;
+
+    column-gap: 90px;
+    row-gap: 35px;
+
+    align-items: stretch;
+}
+
+/* =========================================================
+   CENTER CONNECTING LINE
+========================================================= */
+
+.process-grid::before {
+    content: "";
+    position: absolute;
+
+    top: 15px;
+    bottom: 15px;
+    left: 50%;
+
+    width: 2px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        #35D69A 12%,
+        #38BDF8 50%,
+        #8B5CF6 88%,
+        transparent
+    );
+
+    opacity: .75;
+}
+
+/* =========================================================
+   PROCESS CARD
+========================================================= */
+
+.process-card {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+    min-height: 220px;
+
+    padding: 32px 35px;
+
+    border: 1px solid rgba(148, 163, 184, .15);
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(139, 92, 246, .10),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(17, 24, 39, .96),
+            rgba(8, 11, 18, .97)
+        );
+
+    box-shadow: 0 15px 38px rgba(0, 0, 0, .17);
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity .65s ease,
+        transform .65s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+    transition-delay: var(--step-delay, 0ms);
+}
+
+/* SCROLL REVEAL */
+
+.process-card.process-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ALTERNATING LAYOUT */
+
+.process-card:nth-child(odd) {
+    text-align: right;
+}
+
+.process-card:nth-child(even) {
+    text-align: left;
+}
+
+/* =========================================================
+   TIMELINE NODE
+========================================================= */
+
+.process-card::before {
+    content: "";
+    position: absolute;
+
+    top: 42px;
+
+    width: 15px;
+    height: 15px;
+
+    border: 3px solid #080B12;
+    border-radius: 50%;
+
+    background: #35D69A;
+
+    box-shadow:
+        0 0 0 4px rgba(53, 214, 154, .12),
+        0 0 18px rgba(53, 214, 154, .55);
+
+    z-index: 2;
+}
+
+.process-card:nth-child(odd)::before {
+    right: -54px;
+}
+
+.process-card:nth-child(even)::before {
+    left: -54px;
+}
+
+/* =========================================================
+   STEP NUMBER
+========================================================= */
+
+.process-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 22px;
+
+    border: 1px solid rgba(53, 214, 154, .30);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(53, 214, 154, .16),
+        rgba(56, 189, 248, .10)
+    );
+
+    color: #35D69A;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+
+    box-shadow: 0 0 24px rgba(53, 214, 154, .07);
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.process-card h3 {
+    margin: 0 0 12px;
+
+    color: var(--text-heading, #F8FAFC);
+
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.process-card p {
+    max-width: 480px;
+
+    margin: 0;
+
+    color: var(--text-muted, #94A3B8);
+
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* Keep text aligned with each card */
+
+.process-card:nth-child(odd) p {
+    margin-left: auto;
+}
+
+.process-card:nth-child(even) p {
+    margin-right: auto;
+}
+
+/* =========================================================
+   HOVER EFFECT
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .process-card.process-visible:hover {
+        transform: translateY(-7px);
+
+        border-color: rgba(53, 214, 154, .42);
+
+        box-shadow:
+            0 22px 45px rgba(0, 0, 0, .30),
+            0 0 25px rgba(53, 214, 154, .07);
+    }
+
+    .process-card:hover .process-step {
+        transform: scale(1.08) rotate(-5deg);
+
+        border-color: rgba(56, 189, 248, .55);
+
+        box-shadow: 0 0 25px rgba(56, 189, 248, .18);
+    }
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1500px) {
+
+    .process-grid {
+        max-width: 1320px;
+        column-gap: 100px;
+    }
+
+    .process-card {
+        padding: 36px 40px;
+        min-height: 235px;
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    #process .container {
+        width: calc(100% - 48px);
+    }
+
+    .process-grid {
+        max-width: 850px;
+        column-gap: 65px;
+        row-gap: 25px;
+    }
+
+    .process-card {
+        min-height: 205px;
+        padding: 25px 23px;
+    }
+
+    .process-card:nth-child(odd)::before {
+        right: -41px;
+    }
+
+    .process-card:nth-child(even)::before {
+        left: -41px;
+    }
+
+    .process-card h3 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================================
+   MOBILE TIMELINE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    #process .container {
+        width: calc(100% - 36px);
+    }
+
+    .process-grid {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 100%;
+
+        gap: 22px;
+
+        margin-top: 38px;
+
+        padding: 10px 0 10px 38px;
+    }
+
+    /* Vertical Timeline Line */
+
+    .process-grid::before {
+        left: 12px;
+
+        top: 10px;
+        bottom: 10px;
+
+        transform: none;
+    }
+
+    /* Mobile Cards */
+
+    .process-card,
+    .process-card:nth-child(odd),
+    .process-card:nth-child(even) {
+        min-height: auto;
+
+        padding: 24px 21px;
+
+        text-align: left;
+    }
+
+    /* Mobile Timeline Nodes */
+
+    .process-card:nth-child(odd)::before,
+    .process-card:nth-child(even)::before {
+        left: -33px;
+        right: auto;
+
+        top: 35px;
+    }
+
+    .process-step {
+        width: 55px;
+        height: 55px;
+
+        margin-bottom: 17px;
+
+        border-radius: 15px;
+
+        font-size: 20px;
+    }
+
+    .process-card h3 {
+        font-size: 19px;
+    }
+
+    .process-card p {
+        max-width: 100%;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .process-grid {
+        padding-left: 33px;
+    }
+
+    .process-grid::before {
+        left: 10px;
+    }
+
+    .process-card:nth-child(odd)::before,
+    .process-card:nth-child(even)::before {
+        left: -29px;
+    }
+
+    .process-card {
+        padding: 21px 17px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .process-card,
+    .process-step {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .process-card {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

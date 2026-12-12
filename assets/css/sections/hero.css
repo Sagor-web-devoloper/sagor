@@ -1,0 +1,2061 @@
+/* =========================================================
+   MD SAGOR HOSSAIN — PREMIUM HERO SECTION
+   Version: 4.0
+   Design: Dark Purple + 3D Technology Orbit
+   File: assets/css/sections/hero.css
+========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES
+========================================================= */
+
+:root {
+    --hero-purple: #9865ff;
+    --hero-purple-light: #b18aff;
+    --hero-purple-dark: #7040db;
+
+    --hero-white: #f8f8ff;
+    --hero-muted: #a5a3b4;
+
+    --hero-glow: rgba(132, 77, 255, 0.22);
+    --hero-bg: #080b12;
+}
+
+
+/* =========================================================
+   02. MAIN HERO SECTION
+========================================================= */
+
+.hero-section {
+    position: relative;
+    min-height: 680px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 75px 0 65px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 48%,
+            rgba(101, 52, 190, 0.17),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 45% 100%,
+            rgba(84, 45, 150, 0.08),
+            transparent 40%
+        );
+}
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    right: -180px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(124, 75, 255, 0.15) 0%,
+        rgba(124, 75, 255, 0.05) 42%,
+        transparent 70%
+    );
+
+    filter: blur(25px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =========================================================
+   03. HERO GRID
+========================================================= */
+
+.hero-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr);
+
+    align-items: center;
+
+    gap: 45px;
+}
+
+
+/* =========================================================
+   04. LEFT CONTENT
+========================================================= */
+
+.hero-content {
+    position: relative;
+
+    z-index: 5;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   05. WELCOME BADGE
+========================================================= */
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 17px;
+
+    margin-bottom: 27px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(161, 115, 255, 0.28);
+
+    background: rgba(115, 70, 195, 0.13);
+
+    color: var(--hero-purple-light);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 5px 25px rgba(106, 61, 198, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hero-status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #7fffc0;
+
+    box-shadow:
+        0 0 12px rgba(127, 255, 192, 0.8);
+
+    animation: heroStatusPulse 2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   06. EYEBROW
+========================================================= */
+
+.hero-eyebrow {
+    margin: 0 0 15px;
+
+    color: #aaa7b7;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   07. MAIN TITLE
+========================================================= */
+
+.hero-title {
+    max-width: 760px;
+
+    margin: 0 0 22px;
+
+    color: var(--hero-white);
+
+    font-size: clamp(48px, 5.2vw, 82px);
+
+    font-weight: 850;
+
+    line-height: 1.07;
+
+    letter-spacing: -3.8px;
+
+    overflow-wrap: normal;
+}
+
+.hero-title-line {
+    display: block;
+    white-space: normal;
+}
+
+.hero-gradient {
+    display: inline-block;
+
+    color: var(--hero-purple);
+
+    background: linear-gradient(
+        110deg,
+        #8754f5 5%,
+        #b48aff 48%,
+        #8d62ff 95%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   08. SUBTITLE
+========================================================= */
+
+.hero-subtitle {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 0 0 20px;
+
+    color: var(--hero-white);
+
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+.hero-role {
+    color: var(--hero-purple-light);
+}
+
+.cursor-blink {
+    color: var(--hero-purple-light);
+
+    animation: heroCursorBlink 0.85s infinite;
+}
+
+
+/* =========================================================
+   09. DESCRIPTION
+========================================================= */
+
+.hero-desc {
+    max-width: 590px;
+
+    margin: 0 0 29px;
+
+    color: var(--hero-muted);
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.95;
+
+    letter-spacing: 0.1px;
+}
+
+.hero-desc strong {
+    color: #d9c7ff;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   10. HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    margin-bottom: 27px;
+}
+
+.hero-buttons .btn {
+    min-height: 52px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    padding: 0 22px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero-btn-primary {
+    color: #fff !important;
+
+    background: linear-gradient(
+        115deg,
+        #8250ef,
+        #b27aff
+    ) !important;
+
+    border: 1px solid transparent !important;
+
+    box-shadow:
+        0 8px 25px rgba(133, 78, 255, 0.28);
+}
+
+.hero-btn-primary:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 32px rgba(133, 78, 255, 0.45);
+}
+
+.hero-btn-secondary {
+    color: #f7f4ff !important;
+
+    background: rgba(255, 255, 255, 0.055) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+}
+
+.hero-btn-secondary:hover {
+    transform: translateY(-4px);
+
+    background: rgba(135, 85, 230, 0.15) !important;
+
+    border-color: rgba(161, 115, 255, 0.55) !important;
+}
+
+.hero-cv-btn {
+    color: #d3c9e9 !important;
+
+    background: transparent !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+
+    cursor: pointer;
+}
+
+.hero-cv-btn:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--hero-purple) !important;
+}
+
+
+/* =========================================================
+   11. SOCIAL LINKS
+========================================================= */
+
+.hero-socials {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 30px;
+}
+
+.hero-socials a {
+    width: 41px;
+    height: 41px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #c6c2d3;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    font-size: 17px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.hero-socials a:hover {
+    color: white;
+
+    background: rgba(145, 90, 255, 0.2);
+
+    border-color: var(--hero-purple);
+
+    box-shadow:
+        0 0 20px rgba(145, 90, 255, 0.22);
+
+    transform: translateY(-4px);
+}
+
+
+/* =========================================================
+   12. HERO STATS
+========================================================= */
+
+.hero-stats {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    margin: 0;
+    padding: 23px 0 0;
+
+    list-style: none;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hero-stat {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.hero-stat strong {
+    color: #fff;
+
+    font-size: 22px;
+    font-weight: 850;
+}
+
+.hero-stat span {
+    color: #9995a9;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   13. RIGHT VISUAL
+========================================================= */
+
+.hero-visual {
+    position: relative;
+
+    min-width: 0;
+    min-height: 540px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    isolation: isolate;
+
+    perspective: 1200px;
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+   14. PURPLE BACKGROUND GLOW
+========================================================= */
+
+.hero-glow {
+    position: absolute;
+
+    width: 430px;
+    height: 430px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(140, 82, 255, 0.30) 0%,
+        rgba(111, 65, 220, 0.14) 40%,
+        transparent 72%
+    );
+
+    filter: blur(22px);
+
+    z-index: 0;
+
+    animation:
+        heroGlowPulse 5s ease-in-out infinite alternate;
+}
+
+
+/* =========================================================
+   15. TECHNOLOGY ORBIT SYSTEM
+========================================================= */
+
+.hero-orbit-system {
+    position: absolute;
+
+    width: 510px;
+    height: 510px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   16. COMMON ORBIT TRACK
+========================================================= */
+
+.orbit-track {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    border: 2px dashed rgba(190, 177, 220, 0.38);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    transform-origin: center;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   17. INNER ORBIT
+========================================================= */
+
+.orbit-inner-track {
+    width: 210px;
+    height: 210px;
+
+    animation:
+        orbitRotate 17s linear infinite;
+}
+
+
+/* =========================================================
+   18. MIDDLE ORBIT
+========================================================= */
+
+.orbit-middle-track {
+    width: 350px;
+    height: 350px;
+
+    animation:
+        orbitRotateReverse 27s linear infinite;
+}
+
+
+/* =========================================================
+   19. OUTER ORBIT
+========================================================= */
+
+.orbit-outer-track {
+    width: 490px;
+    height: 490px;
+
+    animation:
+        orbitRotate 40s linear infinite;
+}
+
+
+/* =========================================================
+   20. TECHNOLOGY LOGO BADGES
+========================================================= */
+
+.orbit-logo {
+    position: absolute;
+
+    top: var(--y);
+    left: var(--x);
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    border-radius: 50%;
+
+    background: #171a2c;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(142, 92, 255, 0.16);
+
+    will-change: transform;
+
+    animation:
+        orbitCounterRotate 17s linear infinite;
+}
+
+
+/* =========================================================
+   21. LOGO COUNTER ROTATION
+========================================================= */
+
+.orbit-inner-track .orbit-logo {
+    animation-duration: 17s;
+    animation-direction: reverse;
+}
+
+.orbit-middle-track .orbit-logo {
+    animation-duration: 27s;
+    animation-direction: reverse;
+}
+
+.orbit-outer-track .orbit-logo {
+    animation-duration: 40s;
+    animation-direction: reverse;
+}
+
+
+/* =========================================================
+   22. TECHNOLOGY LOGO COLORS
+========================================================= */
+
+.orbit-react {
+    color: #61dafb;
+    font-size: 27px;
+    background: #101b2b;
+}
+
+.orbit-typescript {
+    background: #3178c6;
+}
+
+.orbit-js {
+    color: #171717;
+    background: #f7df1e;
+}
+
+.orbit-css {
+    background: #264de4;
+}
+
+.orbit-html {
+    background: #e44d26;
+}
+
+.orbit-elementor {
+    background: #92003b;
+}
+
+.orbit-woo {
+    background: #7f54b3;
+}
+
+.orbit-wordpress {
+    background: #21759b;
+}
+
+.orbit-github {
+    background: #171717;
+}
+
+.orbit-figma {
+    background: #a259ff;
+}
+
+
+/* =========================================================
+   23. PROFILE IMAGE CONTAINER
+========================================================= */
+
+.hero-ring {
+    position: relative;
+
+    width: min(100%, 450px);
+    height: 520px;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 0;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    box-shadow: none;
+
+    transform-style: preserve-3d;
+
+    isolation: isolate;
+
+    z-index: 3;
+
+    animation:
+        heroPortraitFloat 5s ease-in-out infinite alternate;
+}
+
+
+/* =========================================================
+   24. PROFILE IMAGE
+========================================================= */
+
+.hero-img {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center bottom;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    filter:
+        drop-shadow(0 15px 35px rgba(0, 0, 0, 0.28));
+
+    z-index: 2;
+
+    /* NATURAL BOTTOM FADE */
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 65%,
+        rgba(0, 0, 0, 0.88) 76%,
+        rgba(0, 0, 0, 0.48) 88%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 65%,
+        rgba(0, 0, 0, 0.88) 76%,
+        rgba(0, 0, 0, 0.48) 88%,
+        transparent 100%
+    );
+}
+
+
+/* =========================================================
+   25. NATURAL BOTTOM BLUR BLENDING
+========================================================= */
+
+.hero-ring::after {
+    content: "";
+
+    position: absolute;
+
+    left: -12%;
+    right: -12%;
+
+    bottom: -2%;
+
+    height: 42%;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(8, 11, 18, 0.08) 25%,
+        rgba(8, 11, 18, 0.24) 55%,
+        rgba(8, 11, 18, 0.12) 80%,
+        transparent 100%
+    );
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 75% 85% at 50% 55%,
+        black 35%,
+        rgba(0, 0, 0, 0.75) 65%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 75% 85% at 50% 55%,
+        black 35%,
+        rgba(0, 0, 0, 0.75) 65%,
+        transparent 100%
+    );
+}
+
+
+/* =========================================================
+   26. FLOATING DEVELOPER CARD
+========================================================= */
+
+.hero-floating-card {
+    position: absolute;
+
+    right: -2%;
+    bottom: 25%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px 17px;
+
+    border: 1px solid rgba(164, 119, 255, 0.28);
+
+    border-radius: 17px;
+
+    background: rgba(23, 18, 39, 0.91);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(133, 78, 255, 0.10);
+
+    z-index: 7;
+
+    animation:
+        heroCardFloat 4s ease-in-out infinite alternate;
+}
+
+
+/* CARD ICON */
+
+.hero-card-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #8951f5,
+        #bb80ff
+    );
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: 900;
+
+    box-shadow:
+        0 0 20px rgba(151, 91, 255, 0.25);
+}
+
+
+/* CARD CONTENT */
+
+.hero-card-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.hero-card-content strong {
+    color: white;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.hero-card-content span {
+    color: #aaa3bb;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   27. AVAILABILITY STATUS
+========================================================= */
+
+.hero-availability {
+    position: absolute;
+
+    right: 12%;
+    bottom: 8%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #c0b8d2;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    z-index: 7;
+}
+
+
+/* AVAILABILITY DOT */
+
+.availability-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #75eab1;
+
+    box-shadow:
+        0 0 10px rgba(117, 234, 177, 0.75);
+}
+
+
+/* AVAILABILITY ORBIT */
+
+.availability-orbit {
+    width: 35px;
+    height: 35px;
+
+    margin-left: 5px;
+
+    border: 1px solid rgba(169, 117, 255, 0.9);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 16px rgba(145, 85, 255, 0.45);
+
+    animation:
+        heroAvailabilityPulse 2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   28. ANIMATIONS
+========================================================= */
+
+@keyframes heroCursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes heroStatusPulse {
+    50% {
+        opacity: 0.55;
+
+        box-shadow:
+            0 0 4px rgba(127, 255, 192, 0.4);
+    }
+}
+
+@keyframes heroGlowPulse {
+    from {
+        opacity: 0.65;
+
+        transform:
+            translate(-50%, -50%) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%) scale(1.08);
+    }
+}
+
+@keyframes heroPortraitFloat {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heroCardFloat {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-11px);
+    }
+}
+
+@keyframes heroAvailabilityPulse {
+    50% {
+        transform: scale(1.15);
+
+        box-shadow:
+            0 0 25px rgba(145, 85, 255, 0.65);
+    }
+}
+
+
+/* ORBIT ROTATION */
+
+@keyframes orbitRotate {
+    from {
+        transform:
+            translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes orbitRotateReverse {
+    from {
+        transform:
+            translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+
+/* LOGO COUNTER ROTATION */
+
+@keyframes orbitCounterRotate {
+    from {
+        transform:
+            translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+
+/* =========================================================
+   29. LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1441px) {
+
+    .hero-grid {
+        gap: 65px;
+    }
+
+    .hero-title {
+        font-size: 82px;
+    }
+
+    .hero-visual {
+        min-height: 590px;
+    }
+
+    .hero-ring {
+        width: 480px;
+        height: 570px;
+    }
+
+    .hero-orbit-system {
+        width: 550px;
+        height: 550px;
+    }
+
+    .orbit-outer-track {
+        width: 530px;
+        height: 530px;
+    }
+
+}
+
+
+/* =========================================================
+   30. TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .hero-grid {
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 0.9fr);
+
+        gap: 20px;
+    }
+
+    .hero-title {
+        font-size: clamp(45px, 5.2vw, 65px);
+
+        letter-spacing: -2.8px;
+    }
+
+    .hero-visual {
+        min-height: 470px;
+    }
+
+    .hero-ring {
+        width: 100%;
+        max-width: 390px;
+
+        height: 460px;
+    }
+
+    .hero-orbit-system {
+        width: 440px;
+        height: 440px;
+    }
+
+    .orbit-outer-track {
+        width: 430px;
+        height: 430px;
+    }
+
+    .orbit-middle-track {
+        width: 310px;
+        height: 310px;
+    }
+
+    .orbit-inner-track {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hero-floating-card {
+        right: -1%;
+    }
+
+    .hero-stats {
+        gap: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   31. SMALL TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .hero-section {
+        padding: 80px 0 65px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-title {
+        max-width: 750px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-subtitle {
+        justify-content: center;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-socials {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+
+        max-width: 560px;
+
+        min-height: 530px;
+
+        margin: 0 auto;
+    }
+
+    .hero-ring {
+        width: 390px;
+        height: 500px;
+    }
+
+    .hero-orbit-system {
+        width: 450px;
+        height: 450px;
+    }
+
+    .orbit-outer-track {
+        width: 430px;
+        height: 430px;
+    }
+
+    .hero-floating-card {
+        right: 2%;
+    }
+
+    .hero-availability {
+        right: 13%;
+    }
+
+}
+
+
+/* =========================================================
+   32. MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .hero-section {
+        min-height: auto;
+
+        padding: 85px 0 55px;
+    }
+
+    .hero-grid {
+        gap: 20px;
+    }
+
+    .hero-badge {
+        margin-bottom: 22px;
+
+        padding: 9px 14px;
+
+        font-size: 9px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 10vw, 53px);
+
+        line-height: 1.12;
+
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+
+        gap: 5px;
+
+        justify-content: center;
+    }
+
+    .hero-desc {
+        font-size: 13px;
+
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        min-height: 47px;
+
+        padding: 0 17px;
+
+        font-size: 11px;
+    }
+
+    .hero-socials {
+        margin-bottom: 25px;
+    }
+
+    .hero-stats {
+        gap: 20px 24px;
+
+        padding-top: 20px;
+    }
+
+    .hero-stat {
+        min-width: 110px;
+    }
+
+    .hero-stat strong {
+        font-size: 19px;
+    }
+
+    .hero-stat span {
+        font-size: 9px;
+    }
+
+    .hero-visual {
+        min-height: 420px;
+
+        max-width: 430px;
+    }
+
+    .hero-ring {
+        width: 310px;
+        height: 410px;
+    }
+
+    .hero-glow {
+        width: 310px;
+        height: 310px;
+    }
+
+    .hero-orbit-system {
+        width: 350px;
+        height: 350px;
+    }
+
+    .orbit-outer-track {
+        width: 340px;
+        height: 340px;
+    }
+
+    .orbit-middle-track {
+        width: 255px;
+        height: 255px;
+    }
+
+    .orbit-inner-track {
+        width: 160px;
+        height: 160px;
+    }
+
+    .orbit-logo {
+        width: 34px;
+        height: 34px;
+
+        font-size: 9px;
+    }
+
+    .orbit-react {
+        font-size: 21px;
+    }
+
+    .hero-floating-card {
+        right: 0;
+
+        bottom: 23%;
+
+        padding: 9px 11px;
+
+        gap: 8px;
+    }
+
+    .hero-card-icon {
+        width: 35px;
+        height: 35px;
+
+        font-size: 13px;
+    }
+
+    .hero-card-content strong {
+        font-size: 11px;
+    }
+
+    .hero-card-content span {
+        font-size: 9px;
+    }
+
+    .hero-availability {
+        right: 5%;
+        bottom: 4%;
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+    }
+
+    .availability-orbit {
+        width: 26px;
+        height: 26px;
+    }
+
+    .hero-ring::after {
+        height: 38%;
+
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+}
+
+
+/* =========================================================
+   33. EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .hero-title {
+        font-size: 36px;
+
+        letter-spacing: -1.7px;
+    }
+
+    .hero-buttons {
+        gap: 8px;
+    }
+
+    .hero-buttons .btn {
+        padding: 0 13px;
+
+        font-size: 10px;
+    }
+
+    .hero-visual {
+        min-height: 370px;
+    }
+
+    .hero-ring {
+        width: 270px;
+        height: 360px;
+    }
+
+    .hero-orbit-system {
+        width: 310px;
+        height: 310px;
+    }
+
+    .orbit-outer-track {
+        width: 300px;
+        height: 300px;
+    }
+
+    .orbit-middle-track {
+        width: 225px;
+        height: 225px;
+    }
+
+    .orbit-inner-track {
+        width: 140px;
+        height: 140px;
+    }
+
+    .hero-floating-card {
+        right: -2%;
+    }
+
+    .hero-stats {
+        gap: 17px 12px;
+    }
+
+}
+
+
+/* =========================================================
+   34. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-section *,
+    .hero-section *::before,
+    .hero-section *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+/* =========================================
+   HERO — CIRCULAR TECHNOLOGY ORBIT
+========================================= */
+
+.hero-visual {
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.hero-tech-badges {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+}
+
+.hero-tech-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    offset-path: ellipse(40% 39% at 50% 47%);
+    offset-anchor: center;
+    offset-rotate: 0deg;
+
+    animation: heroBadgeOrbit 24s linear infinite;
+
+    will-change: offset-distance;
+}
+
+@keyframes heroBadgeOrbit {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-tech-badge {
+        offset-path: ellipse(39% 35% at 50% 46%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-tech-badge {
+        animation: none !important;
+        offset-path: none;
+    }
+}
+
+
+/* =========================================================
+   HERO FINAL FIX — REAL LOGOS + NATURAL PORTRAIT BLUR
+========================================================= */
+
+/* VISUAL CONTAINER */
+
+.hero-visual {
+    position: relative;
+    isolation: isolate;
+    overflow: visible !important;
+}
+
+/* REMOVE OLD BLUR OVERLAYS */
+
+.hero-visual::after {
+    content: none !important;
+}
+
+.hero-ring::after {
+    content: none !important;
+}
+
+/* PORTRAIT */
+
+.hero-ring {
+    position: relative;
+    isolation: isolate;
+    overflow: visible !important;
+    transform-style: preserve-3d;
+}
+
+.hero-img {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    background: transparent;
+
+    filter: drop-shadow(
+        0 15px 30px rgba(0, 0, 0, 0.18)
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 72%,
+        rgba(0, 0, 0, 0.85) 82%,
+        rgba(0, 0, 0, 0.35) 93%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 72%,
+        rgba(0, 0, 0, 0.85) 82%,
+        rgba(0, 0, 0, 0.35) 93%,
+        transparent 100%
+    );
+
+    transition: transform 0.2s ease-out;
+}
+
+/* NATURAL BLURRED PORTRAIT LAYER */
+
+.hero-img-blur {
+    position: absolute !important;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    filter: blur(19px);
+
+    opacity: 0.85;
+
+    clip-path: inset(56% -8% -5% -8%);
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 55%,
+        rgba(0, 0, 0, 0.25) 66%,
+        #000 82%,
+        rgba(0, 0, 0, 0.65) 91%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 55%,
+        rgba(0, 0, 0, 0.25) 66%,
+        #000 82%,
+        rgba(0, 0, 0, 0.65) 91%,
+        transparent 100%
+    );
+
+    transition: transform 0.2s ease-out;
+}
+
+/* SOFT BACKGROUND BLENDING */
+
+.hero-visual {
+    background: radial-gradient(
+        ellipse at 50% 80%,
+        rgba(105, 62, 183, 0.13),
+        transparent 65%
+    );
+}
+
+/* ORBIT RINGS */
+
+.hero-orbit {
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-orbit-one {
+    width: 330px;
+    height: 330px;
+
+    border: 1px dashed rgba(180, 160, 220, 0.30);
+}
+
+.hero-orbit-two {
+    width: 450px;
+    height: 450px;
+
+    border: 1px dashed rgba(180, 160, 220, 0.23);
+}
+
+.hero-orbit-three {
+    position: absolute;
+
+    width: 550px;
+    height: 550px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px dashed rgba(180, 160, 220, 0.17);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* TECHNOLOGY LOGO CONTAINER */
+
+.hero-tech-badges {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 8;
+
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* INDIVIDUAL LOGO */
+
+.hero-tech-badge {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+
+    box-shadow:
+        0 6px 22px rgba(0, 0, 0, 0.25),
+        0 0 16px rgba(144, 93, 255, 0.16);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    offset-anchor: center;
+    offset-rotate: 0deg;
+
+    offset-path: ellipse(
+        var(--orbit-x, 42%)
+        var(--orbit-y, 40%)
+        at 50% 48%
+    );
+
+    animation: heroRealLogoOrbit
+        var(--orbit-duration, 30s)
+        linear
+        var(--orbit-delay, 0s)
+        infinite;
+
+    will-change: offset-distance;
+
+    transition: box-shadow 0.3s ease;
+}
+
+/* THREE ORBIT DISTANCES */
+
+.hero-tech-badge[data-orbit="1"] {
+    --orbit-x: 28%;
+    --orbit-y: 27%;
+}
+
+.hero-tech-badge[data-orbit="2"] {
+    --orbit-x: 39%;
+    --orbit-y: 38%;
+}
+
+.hero-tech-badge[data-orbit="3"] {
+    --orbit-x: 49%;
+    --orbit-y: 46%;
+}
+
+/* LOGO IMAGE */
+
+.hero-tech-badge img {
+    display: block;
+
+    width: 27px;
+    height: 27px;
+
+    object-fit: contain;
+
+    filter: none !important;
+
+    opacity: 1 !important;
+}
+
+/* LOGO FALLBACK */
+
+.hero-tech-badge.logo-fallback {
+    color: #7d4bdf;
+
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* TOOLTIP */
+
+.hero-tech-tooltip {
+    position: absolute;
+
+    top: calc(100% + 9px);
+    left: 50%;
+
+    transform: translateX(-50%) translateY(5px);
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    color: #fff;
+
+    background: rgba(18, 15, 31, 0.95);
+
+    border: 1px solid rgba(161, 115, 255, 0.25);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    transition: all 0.25s ease;
+}
+
+.hero-tech-badge:hover .hero-tech-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ORBIT ANIMATION */
+
+@keyframes heroRealLogoOrbit {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+}
+
+/* KEEP FLOATING CARD VISIBLE */
+
+.hero-floating-card {
+    z-index: 12;
+    bottom: 25%;
+}
+
+.hero-availability {
+    z-index: 12;
+    bottom: 8%;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+    .hero-visual {
+        overflow: hidden !important;
+    }
+
+    .hero-orbit-three {
+        width: 480px;
+        height: 480px;
+    }
+
+    .hero-tech-badge {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hero-tech-badge img {
+        width: 23px;
+        height: 23px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero-visual {
+        min-height: 420px;
+    }
+
+    .hero-ring {
+        width: 310px;
+        height: 410px;
+    }
+
+    .hero-img-blur {
+        filter: blur(15px);
+    }
+
+    .hero-orbit-one {
+        width: 240px;
+        height: 240px;
+    }
+
+    .hero-orbit-two {
+        width: 320px;
+        height: 320px;
+    }
+
+    .hero-orbit-three {
+        width: 390px;
+        height: 390px;
+    }
+
+    .hero-tech-badge[data-orbit="1"] {
+        --orbit-x: 28%;
+        --orbit-y: 26%;
+    }
+
+    .hero-tech-badge[data-orbit="2"] {
+        --orbit-x: 38%;
+        --orbit-y: 36%;
+    }
+
+    .hero-tech-badge[data-orbit="3"] {
+        --orbit-x: 46%;
+        --orbit-y: 43%;
+    }
+
+    .hero-tech-badge {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero-tech-badge img {
+        width: 20px;
+        height: 20px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-tech-badge,
+    .hero-orbit,
+    .hero-orbit-three,
+    .hero-img,
+    .hero-img-blur {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+

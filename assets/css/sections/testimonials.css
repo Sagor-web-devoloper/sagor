@@ -1,0 +1,23 @@
+/* assets/css/sections/testimonials.css */
+.testimonial-box {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px;
+  text-align: center;
+}
+.marketplace-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.market-pill {
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid var(--border-color);
+  background: rgba(32, 35, 49, 0.75);
+  color: var(--text-heading);
+  font-weight: 600;
+  font-size: 14px;
+}
