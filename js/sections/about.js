@@ -1,5 +1,5 @@
 /* =========================================================
-   MD SAGOR HOSSAIN — PREMIUM ABOUT SECTION
+   MD SAGOR HOSSAIN — ABOUT SECTION V2
    File: js/sections/about.js
 ========================================================= */
 
@@ -14,29 +14,43 @@
 
     if (!aboutSection) return;
 
-    const aboutCvBtn = document.getElementById('about-cv-btn');
+    if (aboutSection.dataset.aboutReady === 'true') return;
 
-    const aboutImage = aboutSection.querySelector('.about-image');
+    aboutSection.dataset.aboutReady = 'true';
 
-    const aboutImageElement = aboutSection.querySelector(
+    const cvButton = aboutSection.querySelector('#about-cv-btn');
+
+    const profileFrame = aboutSection.querySelector(
+        '.about-profile-frame'
+    );
+
+    const profileImage = aboutSection.querySelector(
         '.about-image-frame img'
     );
 
     const revealElements = aboutSection.querySelectorAll(
-        '.about-card, .why-item'
+        '.about-heading, .about-visual, .about-dashboard, .about-bottom-stats'
+    );
+
+    const skillCards = aboutSection.querySelectorAll(
+        '.about-skill-card'
     );
 
     const prefersReducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
     ).matches;
 
+    const canHover = window.matchMedia(
+        '(hover: hover) and (pointer: fine)'
+    ).matches;
+
     /* =========================================
        02. CV BUTTON
     ========================================= */
 
-    if (aboutCvBtn) {
+    if (cvButton) {
 
-        aboutCvBtn.addEventListener('click', (event) => {
+        cvButton.addEventListener('click', (event) => {
 
             event.preventDefault();
 
@@ -50,15 +64,11 @@
        03. SCROLL REVEAL
     ========================================= */
 
-    function showAllElements() {
+    function revealEverything() {
 
         revealElements.forEach((element) => {
 
             element.classList.add('visible');
-
-            element.style.opacity = '1';
-            element.style.transform = 'translateY(0)';
-            element.style.transitionDelay = '0ms';
 
         });
 
@@ -69,7 +79,7 @@
         !('IntersectionObserver' in window)
     ) {
 
-        showAllElements();
+        revealEverything();
 
     } else {
 
@@ -91,17 +101,14 @@
 
             {
                 threshold: 0.12,
-                rootMargin: '0px 0px -45px 0px'
+                rootMargin: '0px 0px -40px 0px'
             }
 
         );
 
         revealElements.forEach((element, index) => {
 
-            element.classList.add('reveal');
-
-            element.style.transitionDelay =
-                `${Math.min(index % 6, 5) * 100}ms`;
+            element.style.transitionDelay = `${index * 120}ms`;
 
             revealObserver.observe(element);
 
@@ -110,62 +117,170 @@
     }
 
     /* =========================================
-       04. PROFILE IMAGE
-       Always visible + optional reveal class
+       04. SKILL CARD REVEAL
     ========================================= */
 
-    if (aboutImageElement) {
+    if (
+        !prefersReducedMotion &&
+        'IntersectionObserver' in window
+    ) {
 
-        aboutImageElement.classList.add('about-image-visible');
+        const skillObserver = new IntersectionObserver(
 
-        aboutImageElement.style.opacity = '1';
-        aboutImageElement.style.visibility = 'visible';
+            (entries, observer) => {
 
-        aboutImageElement.addEventListener('load', () => {
+                entries.forEach((entry) => {
 
-            aboutImageElement.classList.add('about-image-visible');
+                    if (!entry.isIntersecting) return;
 
-            console.info('About profile image loaded successfully.');
+                    entry.target.classList.add('skill-visible');
+
+                    observer.unobserve(entry.target);
+
+                });
+
+            },
+
+            {
+                threshold: 0.15
+            }
+
+        );
+
+        skillCards.forEach((card, index) => {
+
+            card.style.opacity = '0';
+            card.style.translate = '0 15px';
+
+            card.style.transition =
+                `opacity .6s ease ${index * 70}ms,
+                 translate .6s ease ${index * 70}ms,
+                 transform .35s ease,
+                 border-color .35s ease,
+                 background .35s ease,
+                 box-shadow .35s ease`;
+
+            skillObserver.observe(card);
 
         });
 
-        if (aboutImageElement.complete && aboutImageElement.naturalWidth > 0) {
+    } else {
 
-            aboutImageElement.classList.add('about-image-visible');
+        skillCards.forEach((card) => {
+
+            card.style.opacity = '1';
+            card.style.translate = 'none';
+
+        });
+
+    }
+
+    skillCards.forEach((card) => {
+
+        card.addEventListener('transitionend', (event) => {
+
+            if (
+                event.propertyName === 'opacity' ||
+                event.propertyName === 'translate'
+            ) {
+
+                if (card.classList.contains('skill-visible')) {
+
+                    card.style.opacity = '';
+                    card.style.translate = '';
+                    card.style.transition = '';
+
+                }
+
+            }
+
+        });
+
+    });
+
+    /* =========================================
+       05. PROFILE IMAGE
+    ========================================= */
+
+    if (profileImage) {
+
+        profileImage.style.opacity = '1';
+        profileImage.style.visibility = 'visible';
+
+        profileImage.addEventListener('load', () => {
+
+            profileImage.classList.add('about-image-visible');
+
+        });
+
+        profileImage.addEventListener('error', () => {
+
+            profileImage.classList.add('image-load-error');
+
+            console.error(
+                'About profile image failed. Check: ./images/Sagor.jpeg'
+            );
+
+        });
+
+        if (
+            profileImage.complete &&
+            profileImage.naturalWidth > 0
+        ) {
+
+            profileImage.classList.add('about-image-visible');
 
         }
 
     }
 
     /* =========================================
-       05. 3D MOUSE TILT EFFECT
+       06. SMOOTH 3D PROFILE TILT
     ========================================= */
 
     if (
-        aboutImage &&
+        profileFrame &&
         !prefersReducedMotion &&
-        window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        canHover
     ) {
 
-        let animationFrame = null;
+        let frameId = null;
+
+        let currentX = 0;
+        let currentY = 0;
 
         let targetX = 0;
         let targetY = 0;
 
-        function updateTilt() {
+        function animateTilt() {
 
-            aboutImage.style.transform = `
-                rotateX(${targetY}deg)
-                rotateY(${targetX}deg)
+            currentX += (targetX - currentX) * 0.12;
+            currentY += (targetY - currentY) * 0.12;
+
+            profileFrame.style.transform = `
+                rotateX(${currentY}deg)
+                rotateY(${currentX}deg)
             `;
 
-            animationFrame = null;
+            const difference =
+                Math.abs(targetX - currentX) +
+                Math.abs(targetY - currentY);
+
+            if (difference > 0.02) {
+
+                frameId = requestAnimationFrame(animateTilt);
+
+            } else {
+
+                frameId = null;
+
+            }
 
         }
 
         function handleMouseMove(event) {
 
-            const rect = aboutImage.getBoundingClientRect();
+            const rect = profileFrame.getBoundingClientRect();
 
             if (!rect.width || !rect.height) return;
 
@@ -175,13 +290,13 @@
             const mouseY =
                 (event.clientY - rect.top) / rect.height;
 
-            targetX = (mouseX - 0.5) * 9;
+            targetX = (mouseX - 0.5) * 8;
 
-            targetY = (0.5 - mouseY) * 9;
+            targetY = (0.5 - mouseY) * 8;
 
-            if (!animationFrame) {
+            if (!frameId) {
 
-                animationFrame = requestAnimationFrame(updateTilt);
+                frameId = requestAnimationFrame(animateTilt);
 
             }
 
@@ -192,26 +307,21 @@
             targetX = 0;
             targetY = 0;
 
-            if (animationFrame) {
+            if (!frameId) {
 
-                cancelAnimationFrame(animationFrame);
-
-                animationFrame = null;
+                frameId = requestAnimationFrame(animateTilt);
 
             }
 
-            aboutImage.style.transform =
-                'rotateX(0deg) rotateY(0deg)';
-
         }
 
-        aboutImage.addEventListener(
+        profileFrame.addEventListener(
             'mousemove',
             handleMouseMove,
             { passive: true }
         );
 
-        aboutImage.addEventListener(
+        profileFrame.addEventListener(
             'mouseleave',
             resetTilt
         );
@@ -219,71 +329,11 @@
     }
 
     /* =========================================
-       06. IMAGE ERROR HANDLING
-    ========================================= */
-
-    if (aboutImageElement) {
-
-        aboutImageElement.addEventListener('error', () => {
-
-            aboutImageElement.classList.add('image-load-error');
-
-            console.error(
-                'About image failed to load. Check: ./images/Sagor.jpeg'
-            );
-
-        });
-
-    }
-
-    /* =========================================
-       07. CLEANUP TRANSITION DELAYS
-    ========================================= */
-
-    revealElements.forEach((element) => {
-
-        element.addEventListener(
-
-            'transitionend',
-
-            (event) => {
-
-                if (event.propertyName === 'opacity') {
-
-                    element.style.transitionDelay = '';
-
-                }
-
-            },
-
-            { once: true }
-
-        );
-
-    });
-
-    /* =========================================
-       08. REDUCED MOTION
-    ========================================= */
-
-    if (prefersReducedMotion) {
-
-        if (aboutImage) {
-
-            aboutImage.style.transform = 'none';
-
-        }
-
-        showAllElements();
-
-    }
-
-    /* =========================================
-       09. DEBUG
+       07. DEBUG
     ========================================= */
 
     console.info(
-        'MD Sagor Hossain — About Section initialized.'
+        'MD Sagor Hossain — About Section V2 initialized.'
     );
 
 })();

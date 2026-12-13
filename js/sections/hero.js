@@ -1,319 +1,536 @@
 /* =========================================================
    MD SAGOR HOSSAIN — PREMIUM HERO INTERACTIONS
+   Version: 6.0
+   Design: Coding Background + Organic Floating Tech Bubbles
    File: js/sections/hero.js
 ========================================================= */
 
 (() => {
-  'use strict';
+    "use strict";
 
-  const heroVisual = document.querySelector('.hero-visual');
+    /* =========================================
+       01. ELEMENTS
+    ========================================= */
 
-  if (!heroVisual || heroVisual.dataset.heroReady === 'true') return;
+    const hero = document.querySelector(".hero-section");
+    const heroVisual = document.querySelector(".hero-visual");
+    const heroImage = document.querySelector(".hero-img");
+    const typedRole = document.getElementById("typed-role");
+    const cvButton = document.getElementById("download-cv-btn");
 
-  heroVisual.dataset.heroReady = 'true';
-
-  const prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
-  const isTouchDevice = window.matchMedia(
-    '(hover: none), (pointer: coarse)'
-  ).matches;
-
-  /* =====================================================
-     01. TYPING ANIMATION
-  ===================================================== */
-
-  const roles = [
-    'WordPress Developer',
-    'Frontend Developer',
-    'WooCommerce Expert',
-    'UI/UX Designer',
-    'Web Developer'
-  ];
-
-  const typedEl = document.getElementById('typed-role');
-
-  let roleIdx = 0;
-  let charIdx = 0;
-  let deleting = false;
-  let typingTimer = null;
-
-  function typeLoop() {
-    if (!typedEl) return;
-
-    const current = roles[roleIdx];
-
-    typedEl.textContent = deleting
-      ? current.substring(0, charIdx - 1)
-      : current.substring(0, charIdx + 1);
-
-    charIdx += deleting ? -1 : 1;
-
-    let speed = deleting ? 45 : 85;
-
-    if (!deleting && charIdx > current.length) {
-      deleting = true;
-      speed = 1600;
-    } else if (deleting && charIdx < 0) {
-      deleting = false;
-      roleIdx = (roleIdx + 1) % roles.length;
-      charIdx = 0;
-      speed = 350;
+    if (!hero || !heroVisual || hero.dataset.heroReady === "true") {
+        return;
     }
 
-    typingTimer = setTimeout(typeLoop, speed);
-  }
+    hero.dataset.heroReady = "true";
 
-  if (typedEl) {
-    if (prefersReducedMotion) {
-      typedEl.textContent = roles[0];
-    } else {
-      typeLoop();
-    }
-  }
+    const controller = new AbortController();
+    const signal = controller.signal;
 
-  /* =====================================================
-     02. PORTRAIT BOTTOM BLUR
-  ===================================================== */
+    let typingTimer = null;
+    let tiltFrame = null;
+    let isDestroyed = false;
 
-  const heroRing = heroVisual.querySelector('.hero-ring');
-  const heroImg = heroVisual.querySelector('.hero-img');
+    /* =========================================
+       02. TYPING ANIMATION
+    ========================================= */
 
-  if (heroRing && heroImg &&
-      !heroRing.querySelector('.hero-img-blur')) {
+    const roles = [
+        "WordPress Developer",
+        "Frontend Developer",
+        "WooCommerce Expert",
+        "UI/UX Designer",
+        "Web Developer"
+    ];
 
-    const blurLayer = heroImg.cloneNode(false);
+    let roleIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
 
-    blurLayer.removeAttribute('id');
-    blurLayer.removeAttribute('alt');
-    blurLayer.removeAttribute('fetchpriority');
+    function typeRole() {
+        if (!typedRole || isDestroyed) return;
 
-    blurLayer.classList.remove('hero-img');
-    blurLayer.classList.add('hero-img-blur');
+        const currentRole = roles[roleIndex];
 
-    blurLayer.setAttribute('aria-hidden', 'true');
+        characterIndex += deleting ? -1 : 1;
 
-    heroRing.appendChild(blurLayer);
-  }
-  /* CREATE THIRD ORBIT */
-
-if (!heroVisual.querySelector('.hero-orbit-three')) {
-  const thirdOrbit = document.createElement('div');
-
-  thirdOrbit.className = 'hero-orbit-three';
-
-  heroVisual.insertBefore(
-    thirdOrbit,
-    heroVisual.querySelector('.hero-ring')
-  );
-}
-
-  /* =====================================================
-     03. TECHNOLOGY LOGOS — CIRCULAR ORBITS
-  ===================================================== */
-
-  const technologies = [
-    {
-      name: 'WordPress',
-      logo: 'https://cdn.simpleicons.org/wordpress/21759B',
-      orbit: 1
-    },
-    {
-      name: 'React',
-      logo: 'https://cdn.simpleicons.org/react/61DAFB',
-      orbit: 2
-    },
-    {
-      name: 'JavaScript',
-      logo: 'https://cdn.simpleicons.org/javascript/F7DF1E',
-      orbit: 1
-    },
-    {
-      name: 'HTML5',
-      logo: 'https://cdn.simpleicons.org/html5/E34F26',
-      orbit: 3
-    },
-    {
-      name: 'CSS3',
-      logo: 'https://cdn.simpleicons.org/css/663399',
-      orbit: 2
-    },
-    {
-      name: 'WooCommerce',
-      logo: 'https://cdn.simpleicons.org/woocommerce/96588A',
-      orbit: 3
-    },
-    {
-      name: 'Elementor',
-      logo: 'https://cdn.simpleicons.org/elementor/92003B',
-      orbit: 2
-    },
-    {
-      name: 'Figma',
-      logo: 'https://cdn.simpleicons.org/figma/F24E1E',
-      orbit: 1
-    }
-  ];
-
-  const oldBadges = heroVisual.querySelector(
-    '.hero-tech-badges'
-  );
-
-  if (oldBadges) oldBadges.remove();
-
-  const badgeContainer = document.createElement('div');
-
-  badgeContainer.className = 'hero-tech-badges';
-
-  technologies.forEach((tech, index) => {
-
-    const badge = document.createElement('div');
-
-    badge.className = 'hero-tech-badge';
-    badge.setAttribute('aria-label', tech.name);
-    badge.title = tech.name;
-
-    badge.dataset.orbit = tech.orbit;
-
-    badge.style.setProperty(
-      '--orbit-delay',
-      `${-(index * 3.25)}s`
-    );
-
-    badge.style.setProperty(
-      '--orbit-duration',
-      `${26 + tech.orbit * 5}s`
-    );
-
-    const logo = document.createElement('img');
-
-    logo.src = tech.logo;
-    logo.alt = '';
-    logo.loading = 'eager';
-    logo.decoding = 'async';
-
-    logo.addEventListener('error', () => {
-      badge.classList.add('logo-fallback');
-      badge.textContent = tech.name.substring(0, 2);
-    }, { once: true });
-
-    badge.appendChild(logo);
-
-    const tooltip = document.createElement('span');
-
-    tooltip.className = 'hero-tech-tooltip';
-    tooltip.textContent = tech.name;
-
-    badge.appendChild(tooltip);
-
-    badgeContainer.appendChild(badge);
-  });
-
-  heroVisual.appendChild(badgeContainer);
-
-  /* =====================================================
-     04. MOUSE TILT
-  ===================================================== */
-
-  if (
-    heroRing &&
-    heroImg &&
-    !isTouchDevice &&
-    !prefersReducedMotion
-  ) {
-    let frameId = null;
-
-    function handleMouseMove(event) {
-      const rect = heroRing.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-
-      const rotateX = (0.5 - y) * 9;
-      const rotateY = (x - 0.5) * 9;
-
-      if (frameId) cancelAnimationFrame(frameId);
-
-      frameId = requestAnimationFrame(() => {
-        const transform = `
-          perspective(1000px)
-          rotateX(${rotateX}deg)
-          rotateY(${rotateY}deg)
-          scale3d(1.025, 1.025, 1.025)
-        `;
-
-        heroImg.style.transform = transform;
-
-        const blurImg = heroRing.querySelector(
-          '.hero-img-blur'
+        typedRole.textContent = currentRole.substring(
+            0,
+            characterIndex
         );
 
-        if (blurImg) {
-          blurImg.style.transform = transform;
+        let delay = deleting ? 42 : 85;
+
+        if (!deleting && characterIndex === currentRole.length) {
+            delay = 1600;
+            deleting = true;
+        } else if (deleting && characterIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            delay = 350;
         }
-      });
+
+        typingTimer = window.setTimeout(typeRole, delay);
+    }
+
+    if (typedRole) {
+        typedRole.textContent = "";
+        typeRole();
+    }
+
+    /* =========================================
+       03. PORTRAIT BLUR LAYER
+    ========================================= */
+
+    function createPortraitBlur() {
+        if (!heroImage) return;
+
+        const existingBlur = heroVisual.querySelector(".hero-img-blur");
+
+        if (existingBlur) {
+            existingBlur.remove();
+        }
+
+        const blurImage = heroImage.cloneNode(false);
+
+        blurImage.removeAttribute("id");
+        blurImage.removeAttribute("fetchpriority");
+        blurImage.removeAttribute("alt");
+
+        blurImage.className = "hero-img-blur";
+        blurImage.setAttribute("aria-hidden", "true");
+        blurImage.setAttribute("draggable", "false");
+
+        heroImage.insertAdjacentElement("afterend", blurImage);
+    }
+
+    createPortraitBlur();
+
+    /* =========================================
+       04. CODING BACKGROUND
+    ========================================= */
+
+    function createCodingBackground() {
+        const existing = heroVisual.querySelector(".hero-code-background");
+
+        if (existing) existing.remove();
+
+        const background = document.createElement("div");
+
+        background.className = "hero-code-background";
+        background.setAttribute("aria-hidden", "true");
+
+        const codeLeft = document.createElement("pre");
+        codeLeft.className = "hero-code-panel hero-code-left";
+
+        codeLeft.textContent = [
+            "01  <!DOCTYPE html>",
+            "02  <html lang=\"en\">",
+            "03  <head>",
+            "04    <meta charset=\"UTF-8\">",
+            "05    <meta name=\"viewport\">",
+            "06    <title>My Portfolio</title>",
+            "07    <link rel=\"stylesheet\">",
+            "08  </head>",
+            "09  <body>",
+            "10    <main class=\"hero\">",
+            "11      <h1>Creative Developer</h1>",
+            "12      <p>Building digital ideas</p>",
+            "13      <button>Explore Work</button>",
+            "14    </main>",
+            "15  </body>",
+            "16  </html>"
+        ].join("\n");
+
+        const codeRight = document.createElement("pre");
+        codeRight.className = "hero-code-panel hero-code-right";
+
+        codeRight.textContent = [
+            "const developer = {",
+            "  name: 'Sagor Hossain',",
+            "  role: 'Web Developer',",
+            "  skills: [",
+            "    'HTML5',",
+            "    'CSS3',",
+            "    'JavaScript',",
+            "    'WordPress'",
+            "  ],",
+            "  create: function() {",
+            "    return 'Amazing Web';",
+            "  }",
+            "};",
+            "",
+            "function buildWebsite() {",
+            "  return developer.create();",
+            "}"
+        ].join("\n");
+
+        const codeTop = document.createElement("div");
+        codeTop.className = "hero-code-symbol";
+        codeTop.textContent = "</>";
+
+        background.append(codeLeft, codeRight, codeTop);
+
+        heroVisual.prepend(background);
+    }
+
+    createCodingBackground();
+
+    /* =========================================
+       05. TECHNOLOGY DATA
+    ========================================= */
+
+    const technologies = [
+        {
+            name: "React",
+            icon: "react",
+            layer: "back",
+            left: 10,
+            top: 25,
+            size: 46,
+            duration: 8.5,
+            delay: -2,
+            driftX: "13px",
+            driftY: "-19px"
+        },
+        {
+            name: "JavaScript",
+            icon: "javascript",
+            layer: "front",
+            left: 83,
+            top: 35,
+            size: 49,
+            duration: 10,
+            delay: -5,
+            driftX: "-17px",
+            driftY: "-14px"
+        },
+        {
+            name: "TypeScript",
+            icon: "typescript",
+            layer: "back",
+            left: 17,
+            top: 68,
+            size: 43,
+            duration: 9.5,
+            delay: -3,
+            driftX: "16px",
+            driftY: "-12px"
+        },
+        {
+            name: "HTML5",
+            icon: "html5",
+            layer: "front",
+            left: 88,
+            top: 65,
+            size: 47,
+            duration: 11,
+            delay: -7,
+            driftX: "-13px",
+            driftY: "-20px"
+        },
+        {
+            name: "CSS3",
+            icon: "css3",
+            url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+            layer: "back",
+            left: 76,
+            top: 12,
+            size: 43,
+            duration: 9,
+            delay: -4,
+            driftX: "-14px",
+            driftY: "17px"
+        },
+        {
+            name: "Elementor",
+            icon: "elementor",
+            layer: "front",
+            left: 8,
+            top: 48,
+            size: 42,
+            duration: 10.5,
+            delay: -6,
+            driftX: "15px",
+            driftY: "-16px"
+        },
+        {
+            name: "WooCommerce",
+            icon: "woocommerce",
+            layer: "back",
+            left: 91,
+            top: 83,
+            size: 43,
+            duration: 12,
+            delay: -8,
+            driftX: "-18px",
+            driftY: "-12px"
+        },
+        {
+            name: "WordPress",
+            icon: "wordpress",
+            layer: "front",
+            left: 24,
+            top: 87,
+            size: 48,
+            duration: 9.8,
+            delay: -1,
+            driftX: "12px",
+            driftY: "-17px"
+        },
+        {
+            name: "GitHub",
+            icon: "github",
+            layer: "back",
+            left: 71,
+            top: 82,
+            size: 42,
+            duration: 11.5,
+            delay: -9,
+            driftX: "-12px",
+            driftY: "-18px"
+        },
+        {
+            name: "Figma",
+            icon: "figma",
+            layer: "front",
+            left: 90,
+            top: 18,
+            size: 42,
+            duration: 8.8,
+            delay: -3.5,
+            driftX: "-15px",
+            driftY: "-13px"
+        }
+    ];
+
+    /* =========================================
+       06. CREATE FRONT / BACK LAYERS
+    ========================================= */
+
+    const oldContainers = heroVisual.querySelectorAll(
+        ".hero-tech-badges, .hero-tech-badges-back, .hero-tech-badges-front"
+    );
+
+    oldContainers.forEach(container => container.remove());
+
+    const backContainer = document.createElement("div");
+    backContainer.className = "hero-tech-badges hero-tech-badges-back";
+    backContainer.setAttribute("aria-hidden", "true");
+
+    const frontContainer = document.createElement("div");
+    frontContainer.className = "hero-tech-badges hero-tech-badges-front";
+    frontContainer.setAttribute("aria-hidden", "true");
+
+    const ring = heroVisual.querySelector(".hero-ring");
+
+    if (ring) {
+        ring.insertAdjacentElement("beforebegin", backContainer);
+        ring.insertAdjacentElement("afterend", frontContainer);
+    } else {
+        heroVisual.append(backContainer, frontContainer);
+    }
+
+    /* =========================================
+       07. CREATE FLOATING TECHNOLOGY BUBBLES
+    ========================================= */
+
+    technologies.forEach(technology => {
+        const badge = document.createElement("div");
+
+        badge.className = "hero-tech-badge";
+
+        badge.style.left = `${technology.left}%`;
+        badge.style.top = `${technology.top}%`;
+
+        badge.style.width = `${technology.size}px`;
+        badge.style.height = `${technology.size}px`;
+
+        badge.style.setProperty(
+            "--float-duration",
+            `${technology.duration}s`
+        );
+
+        badge.style.setProperty(
+            "--float-delay",
+            `${technology.delay}s`
+        );
+
+        badge.style.setProperty(
+            "--drift-x",
+            technology.driftX
+        );
+
+        badge.style.setProperty(
+            "--drift-y",
+            technology.driftY
+        );
+
+        const image = document.createElement("img");
+
+        image.src = technology.url ||
+            `https://cdn.simpleicons.org/${technology.icon}`;
+
+        image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        const fallback = document.createElement("span");
+
+        fallback.textContent = technology.name
+            .substring(0, 2)
+            .toUpperCase();
+
+        fallback.hidden = true;
+
+        image.addEventListener("error", () => {
+            image.hidden = true;
+            fallback.hidden = false;
+        }, { signal });
+
+        badge.append(image, fallback);
+
+        const target = technology.layer === "back"
+            ? backContainer
+            : frontContainer;
+
+        target.appendChild(badge);
+    });
+
+    /* =========================================
+       08. MOUSE TILT EFFECT
+    ========================================= */
+
+    const blurImage = heroVisual.querySelector(".hero-img-blur");
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let currentX = 0;
+    let currentY = 0;
+
+    function updateTilt() {
+        if (isDestroyed) return;
+
+        currentX += (mouseX - currentX) * 0.08;
+        currentY += (mouseY - currentY) * 0.08;
+
+        const rotateX = currentY * -5;
+        const rotateY = currentX * 6;
+
+        if (heroImage) {
+            heroImage.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+
+        if (blurImage) {
+            blurImage.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+
+        if (
+            Math.abs(mouseX - currentX) > 0.01 ||
+            Math.abs(mouseY - currentY) > 0.01
+        ) {
+            tiltFrame = requestAnimationFrame(updateTilt);
+        } else {
+            tiltFrame = null;
+        }
+    }
+
+    function handleMouseMove(event) {
+        const rect = heroVisual.getBoundingClientRect();
+
+        mouseX = (
+            (event.clientX - rect.left) / rect.width - 0.5
+        ) * 2;
+
+        mouseY = (
+            (event.clientY - rect.top) / rect.height - 0.5
+        ) * 2;
+
+        if (!tiltFrame) {
+            tiltFrame = requestAnimationFrame(updateTilt);
+        }
     }
 
     function resetTilt() {
-      if (frameId) cancelAnimationFrame(frameId);
+        mouseX = 0;
+        mouseY = 0;
 
-      frameId = requestAnimationFrame(() => {
-        heroImg.style.transform = '';
+        if (!tiltFrame) {
+            tiltFrame = requestAnimationFrame(updateTilt);
+        }
+    }
 
-        const blurImg = heroRing.querySelector(
-          '.hero-img-blur'
+    const supportsHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (supportsHover) {
+        heroVisual.addEventListener(
+            "mousemove",
+            handleMouseMove,
+            { signal }
         );
 
-        if (blurImg) blurImg.style.transform = '';
-      });
+        heroVisual.addEventListener(
+            "mouseleave",
+            resetTilt,
+            { signal }
+        );
     }
 
-    heroVisual.addEventListener('mousemove', handleMouseMove, {
-      passive: true
-    });
+    window.addEventListener("blur", resetTilt, { signal });
 
-    heroVisual.addEventListener('mouseleave', resetTilt);
-
-    window.addEventListener('blur', resetTilt);
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) resetTilt();
-    });
-  }
-
-  /* =====================================================
-     05. CV BUTTON
-  ===================================================== */
-
-  const cvBtn = document.getElementById('download-cv-btn');
-
-  if (cvBtn) {
-    cvBtn.addEventListener('click', (event) => {
-      event.preventDefault();
-      window.print();
-    });
-  }
-
-  /* =====================================================
-     06. CLEANUP
-  ===================================================== */
-
-  window.addEventListener('pagehide', () => {
-
-    if (typingTimer) {
-      clearTimeout(typingTimer);
-      typingTimer = null;
-    }
-
-    if (heroImg) heroImg.style.transform = '';
-
-    const blurImg = heroRing?.querySelector(
-      '.hero-img-blur'
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (document.hidden) resetTilt();
+        },
+        { signal }
     );
 
-    if (blurImg) blurImg.style.transform = '';
+    /* =========================================
+       09. DOWNLOAD CV BUTTON
+    ========================================= */
 
-  });
+    if (cvButton) {
+        cvButton.addEventListener("click", () => {
+            window.print();
+        }, { signal });
+    }
+
+    /* =========================================
+       10. CLEANUP
+    ========================================= */
+
+    function destroyHero() {
+        if (isDestroyed) return;
+
+        isDestroyed = true;
+
+        controller.abort();
+
+        window.clearTimeout(typingTimer);
+
+        if (tiltFrame) {
+            cancelAnimationFrame(tiltFrame);
+        }
+
+        if (heroImage) {
+            heroImage.style.transform = "";
+        }
+
+        if (blurImage) {
+            blurImage.style.transform = "";
+        }
+    }
+
+    window.addEventListener(
+        "pagehide",
+        destroyHero,
+        { once: true }
+    );
 
 })();
