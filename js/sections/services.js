@@ -1,21 +1,17 @@
-/* =========================================================
-   SERVICES — ULTRA-PREMIUM 3D COVERFLOW, SPOTLIGHT & GRID UI
-   File: js/sections/services.js
-========================================================= */
-
 (() => {
-  'use strict';
+  const section = document.getElementById('services');
+  if (!section) return;
 
   /* =========================================
-     01. RICH SERVICES DATA
+     01. RICH SERVICES DATA (MATCHING images/ FOLDER)
   ========================================= */
-
   const servicesData = [
     {
       title: 'WordPress Website Development',
       desc: 'Custom, scalable WordPress websites built with clean architecture and easy content management.',
       category: 'WORDPRESS',
       icon: 'fab fa-wordpress',
+      image: 'images/wordpress.png',
       trust: '45+ Sites Built • 99% Satisfaction',
       delivery: '5–10 Days',
       tags: ['Custom Theme', 'Clean Code', 'Easy Admin', 'SEO Ready'],
@@ -31,6 +27,7 @@
       desc: 'Pixel-accurate, high-converting layouts crafted with Elementor Pro and custom CSS.',
       category: 'ELEMENTOR',
       icon: 'fas fa-layer-group',
+      image: 'images/elementor.png',
       trust: '60+ Pages Crafted • 5.0 Rating',
       delivery: '3–7 Days',
       tags: ['Pixel-Perfect', 'Custom CSS', 'Fast Load', 'Zero Bloat'],
@@ -46,6 +43,7 @@
       desc: 'Complete online stores with product filters, cart optimization, and smooth checkout flows.',
       category: 'E-COMMERCE',
       icon: 'fas fa-shopping-cart',
+      image: 'images/woocommerce.png',
       trust: '25+ Stores Launched • High ROI',
       delivery: '7–14 Days',
       tags: ['AJAX Filters', 'Fast Checkout', 'Payment Setup', 'Mobile Store'],
@@ -61,6 +59,7 @@
       desc: 'Tailored HTML5, CSS3, JavaScript, and PHP websites built around your exact business goals.',
       category: 'DEVELOPMENT',
       icon: 'fas fa-code',
+      image: 'images/custom-dev.png',
       trust: '30+ Custom Builds • Clean Stack',
       delivery: '7–15 Days',
       tags: ['HTML5 / CSS3', 'Vanilla JS', 'PHP Backend', '99+ Speed'],
@@ -76,6 +75,7 @@
       desc: 'Mobile-first layouts tested across desktop, laptop, tablet, and smartphone viewports.',
       category: 'RESPONSIVE',
       icon: 'fas fa-mobile-alt',
+      image: 'images/responsive.png',
       trust: '100% Mobile Passed • Google Ready',
       delivery: '2–5 Days',
       tags: ['Mobile-First', 'Fluid Grids', 'Retina Ready', 'Touch Friendly'],
@@ -91,6 +91,7 @@
       desc: 'Clean, intuitive interfaces focused on visual hierarchy, readability, and user engagement.',
       category: 'UI / UX',
       icon: 'fas fa-pen-nib',
+      image: 'images/ui-ux.png',
       trust: '40+ Interfaces • Conversion Focused',
       delivery: '4–8 Days',
       tags: ['Wireframing', 'Design System', 'Modern UI', 'Figma to Code'],
@@ -106,6 +107,7 @@
       desc: 'Modernizing outdated websites into fast, contemporary digital experiences.',
       category: 'REDESIGN',
       icon: 'fas fa-palette',
+      image: 'images/redesign.png',
       trust: '14+ Projects Delivered • 99% Satisfaction',
       delivery: '7–14 Days',
       tags: ['Speed 95+ Score', 'Mobile-Optimized', 'Modern UI Refresh', 'SEO Retained'],
@@ -121,6 +123,7 @@
       desc: 'Semantic HTML structure, meta tags, schema readiness, and technical on-page SEO setup.',
       category: 'SEO',
       icon: 'fas fa-chart-line',
+      image: 'images/seo.png',
       trust: '35+ Sites Ranked • Technical SEO',
       delivery: '3–6 Days',
       tags: ['On-Page SEO', 'Schema Markup', 'XML Sitemap', 'Meta Optimization'],
@@ -136,6 +139,7 @@
       desc: 'Asset minification, caching configuration, and Core Web Vitals tuning for fast load times.',
       category: 'PERFORMANCE',
       icon: 'fas fa-bolt',
+      image: 'images/speed.png',
       trust: '90–99 PageSpeed • Sub-2s Load',
       delivery: '2–4 Days',
       tags: ['Core Web Vitals', 'WebP Images', 'Cache Tuning', 'JS Defer'],
@@ -151,6 +155,7 @@
       desc: 'Ongoing plugin/theme updates, security hardening, and scheduled backups.',
       category: 'MAINTENANCE',
       icon: 'fas fa-shield-alt',
+      image: 'images/maintenance.png',
       trust: '24/7 Monitoring • Zero Downtime',
       delivery: 'Monthly / On-Demand',
       tags: ['Malware Shield', 'Cloud Backups', 'Core Updates', 'Uptime Check'],
@@ -166,6 +171,7 @@
       desc: 'Domain and hosting transfers with SSL verification and database integrity checks.',
       category: 'MIGRATION',
       icon: 'fas fa-exchange-alt',
+      image: 'images/migration.png',
       trust: '50+ Migrations • Zero Data Loss',
       delivery: '1–2 Days',
       tags: ['Zero Downtime', 'Free SSL Setup', 'DNS Config', 'DB Integrity'],
@@ -181,6 +187,7 @@
       desc: 'Focused single-page funnels built for product launches, services, and lead generation.',
       category: 'LANDING PAGE',
       icon: 'fas fa-window-maximize',
+      image: 'images/landing-page.png',
       trust: '40+ Funnels Built • High CTR',
       delivery: '2–5 Days',
       tags: ['High Converting', 'Lead Forms', 'Fast Load', 'A/B Ready'],
@@ -193,457 +200,359 @@
     }
   ];
 
-  const grid = document.getElementById('services-grid');
-  const modal = document.getElementById('service-modal');
-  const mCategory = document.getElementById('modal-category');
-  const mTitle = document.getElementById('modal-title');
-  const mDesc = document.getElementById('modal-desc');
-  const mFeatures = document.getElementById('modal-features');
-  const mDelivery = document.getElementById('modal-delivery');
-  const mClose = document.getElementById('modal-close');
-  const mCta = document.getElementById('modal-cta');
-
-  if (!grid) return;
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let activeIndex = 0;
-  let autoPlayTimer = null;
-  let previousFocus = null;
-  let isGridView = false;
-
   /* =========================================
-     02. RENDER CAROUSEL & VIEW SWITCHER
+     02. RENDER SECTION STRUCTURE
   ========================================= */
+  section.innerHTML = `
+    <div class="sh-srv-container">
+      <div class="sh-srv-header">
+        <div>
+          <span class="sh-srv-eyebrow"><i class="fas fa-sparkles"></i> What I Deliver</span>
+          <h2 class="sh-srv-title">Web &amp; WordPress <span>Services</span></h2>
+          <p class="sh-srv-subtitle">High-performance websites engineered for speed, modern aesthetics, and measurable business conversions.</p>
+        </div>
 
-  grid.innerHTML = `
-    <div class="services-topbar">
-      <div class="services-view-switcher" role="group" aria-label="Switch services layout">
-        <button type="button" class="view-switch-btn active" data-view="carousel">Carousel View</button>
-        <button type="button" class="view-switch-btn" data-view="grid">Grid View</button>
+        <div class="sh-srv-view-switch" role="group" aria-label="Services View Mode">
+          <button type="button" class="sh-srv-view-btn is-active" data-view="carousel">
+            <i class="fas fa-layer-group"></i> 3D Carousel
+          </button>
+          <button type="button" class="sh-srv-view-btn" data-view="grid">
+            <i class="fas fa-th-large"></i> Grid View
+          </button>
+        </div>
+      </div>
+
+      <div class="sh-srv-stage" id="shSrvStage">
+        <div class="sh-srv-track" id="shSrvTrack"></div>
+
+        <div class="sh-srv-controls">
+          <button type="button" class="sh-srv-nav-btn" id="shSrvPrev" aria-label="Previous Service">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="sh-srv-dots" id="shSrvDots"></div>
+          <button type="button" class="sh-srv-nav-btn" id="shSrvNext" aria-label="Next Service">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="services-carousel" aria-label="Services carousel" tabindex="0">
-      <button type="button" class="service-arrow service-prev" aria-label="Previous service">
-        <i class="fas fa-arrow-left" aria-hidden="true"></i>
-      </button>
-
-      <div class="services-stage">
-        <div class="services-track" aria-live="polite">
-          ${servicesData.map((service, index) => `
-            <article
-              class="service-card"
-              data-service-index="${index}"
-              aria-label="${index + 1} of ${servicesData.length}: ${service.title}"
-            >
-              <div class="service-card-visual">
-                <span class="service-card-category">${service.category}</span>
-                <span class="service-card-number">${String(index + 1).padStart(2, '0')}</span>
-
-                <div class="service-card-art">
-                  <i class="${service.icon}" aria-hidden="true"></i>
-                </div>
-              </div>
-
-              <div class="service-card-content">
-                <div class="service-card-meta-row">
-                  <span class="service-card-index">
-                    SERVICE ${String(index + 1).padStart(2, '0')} — ${service.category}
-                  </span>
-                  <span class="service-trust-pill">
-                    <span class="trust-dot"></span>
-                    ${service.trust}
-                  </span>
-                </div>
-
-                <div class="service-card-heading">
-                  <h3>${service.title}</h3>
-                </div>
-
-                <p>${service.desc}</p>
-
-                <div class="service-feature-tags">
-                  ${service.tags.map(tag => `
-                    <span class="service-feature-tag">
-                      <i class="fas fa-plus" aria-hidden="true"></i> ${tag}
-                    </span>
-                  `).join('')}
-                </div>
-
-                <div class="service-card-actions">
-                  <button
-                    type="button"
-                    class="service-read-more"
-                    data-idx="${index}"
-                    aria-label="Explore ${service.title}"
-                  >
-                    Explore Service
-                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                  </button>
-
-                  <span class="service-delivery-badge">
-                    <i class="fas fa-sparkles" aria-hidden="true"></i>
-                    Guaranteed Delivery: ${service.delivery}
-                  </span>
-                </div>
-              </div>
-            </article>
-          `).join('')}
-        </div>
-      </div>
-
-      <button type="button" class="service-arrow service-next" aria-label="Next service">
-        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-      </button>
-
-      <div class="services-carousel-footer">
-        <div class="services-counter">
-          <span class="services-current">01</span>
-          <span class="services-counter-line"></span>
-          <span class="services-total">${String(servicesData.length).padStart(2, '0')}</span>
-        </div>
-
-        <div class="services-dots" aria-label="Choose a service">
-          ${servicesData.map((_, index) => `
-            <button
-              type="button"
-              class="services-dot${index === 0 ? ' active' : ''}"
-              data-slide="${index}"
-              aria-label="Go to service ${index + 1}"
-              aria-current="${index === 0 ? 'true' : 'false'}"
-            ></button>
-          `).join('')}
-        </div>
-
-        <button type="button" class="services-hint" aria-label="View all services in grid">
-          EXPLORE ALL SERVICES
+    <div class="sh-srv-modal-backdrop" id="shSrvModalBackdrop" aria-hidden="true">
+      <div class="sh-srv-modal" role="dialog" aria-modal="true" aria-labelledby="shSrvModalTitle">
+        <button type="button" class="sh-srv-modal-close" id="shSrvModalClose" aria-label="Close modal">
+          <i class="fas fa-times"></i>
         </button>
-
-        <div class="services-progress-track" aria-hidden="true">
-          <div class="services-progress-bar is-running"></div>
+        <span class="sh-srv-eyebrow" id="shSrvModalBadge">SERVICE</span>
+        <h3 class="sh-srv-card-title" id="shSrvModalTitle" style="font-size:1.6rem;margin-top:8px;"></h3>
+        <p class="sh-srv-subtitle" id="shSrvModalDesc" style="margin-top:8px;"></p>
+        <ul class="sh-srv-modal-list" id="shSrvModalList"></ul>
+        <div class="sh-srv-modal-actions">
+          <a href="#contact" class="sh-srv-modal-primary" id="shSrvModalHireBtn">
+            Start This Project <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
       </div>
     </div>
   `;
 
+  const stage = document.getElementById('shSrvStage');
+  const track = document.getElementById('shSrvTrack');
+  const dotsWrap = document.getElementById('shSrvDots');
+  const prevBtn = document.getElementById('shSrvPrev');
+  const nextBtn = document.getElementById('shSrvNext');
+  const viewBtns = section.querySelectorAll('.sh-srv-view-btn');
+
+  const modalBackdrop = document.getElementById('shSrvModalBackdrop');
+  const modalClose = document.getElementById('shSrvModalClose');
+  const modalBadge = document.getElementById('shSrvModalBadge');
+  const modalTitle = document.getElementById('shSrvModalTitle');
+  const modalDesc = document.getElementById('shSrvModalDesc');
+  const modalList = document.getElementById('shSrvModalList');
+  const modalHireBtn = document.getElementById('shSrvModalHireBtn');
+
+  let activeIndex = 0;
+  let isGrid = false;
+  const total = servicesData.length;
+
   /* =========================================
-     03. SELECT ELEMENTS
+     03. BUILD CARDS & DOTS
   ========================================= */
+  const cards = servicesData.map((srv, idx) => {
+    const numStr = String(idx + 1).padStart(2, '0');
+    const card = document.createElement('article');
+    card.className = 'sh-srv-card';
+    card.dataset.index = idx;
 
-  const carousel = grid.querySelector('.services-carousel');
-  const track = grid.querySelector('.services-track');
-  const cards = Array.from(grid.querySelectorAll('.service-card'));
-  const prevBtn = grid.querySelector('.service-prev');
-  const nextBtn = grid.querySelector('.service-next');
-  const hintBtn = grid.querySelector('.services-hint');
-  const currentCounter = grid.querySelector('.services-current');
-  const dots = Array.from(grid.querySelectorAll('.services-dot'));
-  const progressBar = grid.querySelector('.services-progress-bar');
-  const viewSwitchBtns = Array.from(grid.querySelectorAll('.view-switch-btn'));
+    card.innerHTML = `
+      <div class="sh-srv-spotlight"></div>
 
-  /* =========================================
-     04. CAROUSEL 3D POSITIONING
-  ========================================= */
+      <div class="sh-srv-media">
+        <img
+          src="${srv.image}"
+          alt="${srv.title}"
+          class="sh-srv-img"
+          loading="${idx < 3 ? 'eager' : 'lazy'}"
+          decoding="async"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <i class="${srv.icon} sh-srv-fallback-icon" style="display:none;"></i>
+      </div>
 
-  function updateCarousel() {
-    if (isGridView) return;
+      <div class="sh-srv-card-top">
+        <span class="sh-srv-badge">${srv.category}</span>
+        <span class="sh-srv-num">${numStr}</span>
+      </div>
 
-    const total = cards.length;
-    const stageWidth = track.clientWidth || window.innerWidth;
+      <div class="sh-srv-body">
+        <div class="sh-srv-meta-row">
+          <span class="sh-srv-kicker">SERVICE ${numStr} — ${srv.category}</span>
+          <span class="sh-srv-trust"><span class="sh-srv-trust-dot"></span>${srv.trust}</span>
+        </div>
 
-    cards.forEach((card, index) => {
-      let offset = index - activeIndex;
+        <h3 class="sh-srv-card-title">${srv.title}</h3>
+        <p class="sh-srv-card-desc">${srv.desc}</p>
 
-      if (offset > total / 2) offset -= total;
-      if (offset < -total / 2) offset += total;
+        <div class="sh-srv-tags">
+          ${srv.tags.map((t) => `<span class="sh-srv-tag">+ ${t}</span>`).join('')}
+        </div>
 
-      const distance = Math.abs(offset);
-      const x = offset * stageWidth * 0.34;
-      const z = -distance * 115;
-      const rotation = -offset * 15;
-      const scale = distance === 0 ? 1 : distance === 1 ? 0.84 : 0.70;
+        <div class="sh-srv-footer">
+          <button type="button" class="sh-srv-cta" data-open-modal="${idx}">
+            Explore Service <i class="fas fa-arrow-right"></i>
+          </button>
+          <span class="sh-srv-delivery">Guaranteed Delivery: ${srv.delivery}</span>
+        </div>
+      </div>
+    `;
 
-      card.dataset.baseTransform = `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) rotateY(${rotation}deg) scale(${scale})`;
-      card.style.transform = card.dataset.baseTransform;
-      card.style.zIndex = String(20 - distance);
-
-      card.classList.toggle('is-active', distance === 0);
-      card.classList.toggle('is-prev', offset === -1);
-      card.classList.toggle('is-next', offset === 1);
-      card.classList.toggle('is-far', distance === 2);
-      card.classList.toggle('is-hidden', distance > 2);
-
-      const visible = distance <= 2;
-      card.setAttribute('aria-hidden', String(!visible));
-
-      const readMore = card.querySelector('.service-read-more');
-      if (readMore) {
-        readMore.tabIndex = distance === 0 ? 0 : -1;
+    // Clicking a side card brings it to center
+    card.addEventListener('click', (e) => {
+      if (isGrid) return;
+      if (e.target.closest('[data-open-modal]')) return;
+      if (idx !== activeIndex) {
+        goTo(idx);
       }
     });
 
-    if (currentCounter) {
-      currentCounter.textContent = String(activeIndex + 1).padStart(2, '0');
-    }
-
-    dots.forEach((dot, index) => {
-      const active = index === activeIndex;
-      dot.classList.toggle('active', active);
-      dot.setAttribute('aria-current', String(active));
-    });
-
-    restartProgressAnimation();
-  }
-
-  function restartProgressAnimation() {
-    if (!progressBar || prefersReducedMotion) return;
-    progressBar.classList.remove('is-running');
-    void progressBar.offsetWidth;
-    progressBar.classList.add('is-running');
-  }
-
-  /* =========================================
-     05. MAGNETIC CURSOR SPOTLIGHT & 3D TILT (60FPS)
-  ========================================= */
-
-  cards.forEach((card) => {
+    // Desktop cursor spotlight (throttled with rAF)
     let rafId = null;
-
-    card.addEventListener('mouseenter', () => {
-      if (prefersReducedMotion || isGridView || !card.classList.contains('is-active')) return;
-      card.classList.add('is-tilting');
-    });
-
-    card.addEventListener('mousemove', (e) => {
-      if (prefersReducedMotion) return;
-      if (!isGridView && !card.classList.contains('is-active')) return;
-
-      if (rafId) cancelAnimationFrame(rafId);
-
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || (!card.classList.contains('is-active') && !isGrid)) return;
+      if (rafId) return;
       rafId = requestAnimationFrame(() => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-
-        if (!isGridView) {
-          const rotateX = ((y / rect.height) - 0.5) * -5;
-          const rotateY = ((x / rect.width) - 0.5) * 5;
-          card.style.transform = `translate3d(-50%, -50%, 15px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.01)`;
-        }
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        rafId = null;
       });
     });
 
-    card.addEventListener('mouseleave', () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      card.classList.remove('is-tilting');
-      if (!isGridView && card.dataset.baseTransform) {
-        card.style.transform = card.dataset.baseTransform;
+    track.appendChild(card);
+
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'sh-srv-dot';
+    dot.setAttribute('aria-label', `Go to ${srv.title}`);
+    dot.addEventListener('click', () => goTo(idx));
+    dotsWrap.appendChild(dot);
+
+    return card;
+  });
+
+  const dots = Array.from(dotsWrap.querySelectorAll('.sh-srv-dot'));
+
+  /* =========================================
+     04. ADAPTIVE 60FPS COVERFLOW LAYOUT ENGINE
+  ========================================= */
+  function getSignedOffset(index, current, len) {
+    let diff = index - current;
+    const half = Math.floor(len / 2);
+    if (diff > half) diff -= len;
+    if (diff < -half) diff += len;
+    return diff;
+  }
+
+  function updateCarousel(dragDeltaX = 0) {
+    const vw = window.innerWidth;
+    const isMobile = vw < 768;
+    const isTablet = vw >= 768 && vw <= 1024;
+
+    cards.forEach((card, idx) => {
+      const offset = getSignedOffset(idx, activeIndex, total);
+      const absOffset = Math.abs(offset);
+      const isCenter = offset === 0;
+
+      card.classList.toggle('is-active', isCenter);
+      dots[idx].classList.toggle('is-active', isCenter);
+
+      if (isGrid) {
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.zIndex = '';
+        card.style.pointerEvents = '';
+        return;
       }
-    });
 
-    card.addEventListener('click', (e) => {
-      if (isGridView) return;
-      if (e.target.closest('.service-read-more')) return;
-      const idx = Number(card.dataset.serviceIndex);
-      if (idx !== activeIndex) {
-        goToSlide(idx);
-      }
-    });
-  });
-
-  /* =========================================
-     06. VIEW SWITCHER (CAROUSEL VS GRID)
-  ========================================= */
-
-  function setLayoutView(view) {
-    isGridView = view === 'grid';
-    carousel.classList.toggle('is-grid-mode', isGridView);
-
-    viewSwitchBtns.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.view === view);
-    });
-
-    if (isGridView) {
-      stopAutoPlay();
-      cards.forEach((card) => {
-        card.removeAttribute('aria-hidden');
-        const btn = card.querySelector('.service-read-more');
-        if (btn) btn.tabIndex = 0;
-      });
-    } else {
-      updateCarousel();
-      startAutoPlay();
-    }
-  }
-
-  viewSwitchBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setLayoutView(btn.dataset.view));
-  });
-
-  if (hintBtn) {
-    hintBtn.addEventListener('click', () => setLayoutView('grid'));
-  }
-
-  /* =========================================
-     07. NAVIGATION, SWIPE & AUTOPLAY
-  ========================================= */
-
-  function goToSlide(index) {
-    activeIndex = (index + servicesData.length) % servicesData.length;
-    updateCarousel();
-  }
-
-  prevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
-  nextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide)));
-  });
-
-  window.addEventListener('resize', updateCarousel);
-
-  carousel.addEventListener('keydown', (event) => {
-    if (isGridView) return;
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      goToSlide(activeIndex - 1);
-    }
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      goToSlide(activeIndex + 1);
-    }
-  });
-
-  let touchStartX = 0;
-  track.addEventListener('touchstart', (event) => {
-    touchStartX = event.changedTouches[0].screenX;
-  }, { passive: true });
-
-  track.addEventListener('touchend', (event) => {
-    if (isGridView) return;
-    const distance = event.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(distance) < 45) return;
-    goToSlide(distance < 0 ? activeIndex + 1 : activeIndex - 1);
-  }, { passive: true });
-
-  function stopAutoPlay() {
-    if (autoPlayTimer) {
-      clearInterval(autoPlayTimer);
-      autoPlayTimer = null;
-    }
-    if (progressBar) progressBar.classList.remove('is-running');
-  }
-
-  function startAutoPlay() {
-    if (prefersReducedMotion || document.hidden || isGridView) return;
-    stopAutoPlay();
-    restartProgressAnimation();
-
-    autoPlayTimer = window.setInterval(() => {
-      if (modal && modal.classList.contains('open')) return;
-      goToSlide(activeIndex + 1);
-    }, 5500);
-  }
-
-  carousel.addEventListener('mouseenter', stopAutoPlay);
-  carousel.addEventListener('mouseleave', startAutoPlay);
-
-  /* =========================================
-     08. RICH SERVICE MODAL & BOOKING PREFILL
-  ========================================= */
-
-  function openModal(index) {
-    const item = servicesData[index];
-    if (!item || !modal || !mTitle || !mDesc) return;
-
-    previousFocus = document.activeElement;
-
-    if (mCategory) mCategory.textContent = `SERVICE ${String(index + 1).padStart(2, '0')} // ${item.category}`;
-    mTitle.textContent = item.title;
-    mDesc.textContent = item.desc;
-
-    if (mFeatures && item.features) {
-      mFeatures.innerHTML = item.features.map(feat => `
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>${feat}</span></li>
-      `).join('');
-    }
-
-    if (mDelivery) {
-      mDelivery.innerHTML = `<i class="fas fa-clock" aria-hidden="true"></i> Delivery: <strong>${item.delivery}</strong>`;
-    }
-
-    if (mCta) {
-      mCta.dataset.serviceName = item.title;
-    }
-
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    stopAutoPlay();
-
-    if (mClose) mClose.focus();
-  }
-
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-
-    if (previousFocus && typeof previousFocus.focus === 'function') {
-      previousFocus.focus();
-    }
-    startAutoPlay();
-  }
-
-  grid.addEventListener('click', (event) => {
-    const button = event.target.closest('.service-read-more');
-    if (!button) return;
-    openModal(Number(button.dataset.idx));
-  });
-
-  if (mClose) mClose.addEventListener('click', closeModal);
-
-  if (mCta) {
-    mCta.addEventListener('click', () => {
-      const chosenService = mCta.dataset.serviceName;
-      closeModal();
-
-      // Auto-select service in Contact form if a select/subject field exists
-      const serviceSelect = document.querySelector('#contact select, #contact input[name="subject"]');
-      if (serviceSelect && chosenService) {
-        if (serviceSelect.tagName === 'SELECT') {
-          const match = Array.from(serviceSelect.options).find(opt =>
-            opt.text.toLowerCase().includes(chosenService.toLowerCase().split(' ')[0])
-          );
-          if (match) serviceSelect.value = match.value;
+      if (isMobile) {
+        // Lightweight 2D GPU-only translation for locked 60fps on mobile
+        if (absOffset > 1) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.zIndex = '0';
+          card.style.transform = `translate3d(${offset * 105}%, 0, 0) scale(0.92)`;
         } else {
-          serviceSelect.value = `Inquiry: ${chosenService}`;
+          const baseTx = offset * (vw * 0.88) + dragDeltaX;
+          const scale = isCenter ? 1 : 0.92;
+          card.style.opacity = isCenter ? '1' : '0.45';
+          card.style.pointerEvents = 'auto';
+          card.style.zIndex = String(10 - absOffset);
+          card.style.transform = `translate3d(${baseTx}px, 0, 0) scale(${scale})`;
+        }
+      } else {
+        // Desktop & Tablet 3D Coverflow
+        const maxVisible = isTablet ? 1 : 2;
+        if (absOffset > maxVisible) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.zIndex = '0';
+          card.style.transform = `translate3d(${offset * 340}px, 0, -320px) scale(0.72)`;
+        } else {
+          const spacing = isTablet ? 270 : 330;
+          const tx = offset * spacing + dragDeltaX * 0.65;
+          const tz = -absOffset * 130;
+          const ry = offset * (isTablet ? -14 : -18);
+          const scale = isCenter ? 1 : Math.max(0.78, 1 - absOffset * 0.11);
+
+          card.style.opacity = isCenter ? '1' : absOffset === 1 ? '0.62' : '0.32';
+          card.style.pointerEvents = 'auto';
+          card.style.zIndex = String(20 - absOffset);
+          card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${scale})`;
         }
       }
     });
   }
 
-  if (modal) {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) closeModal();
-    });
+  function goTo(index) {
+    activeIndex = (index + total) % total;
+    updateCarousel(0);
   }
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal && modal.classList.contains('open')) {
-      closeModal();
+  prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+  nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+
+  /* =========================================
+     05. TOUCH & POINTER SWIPE SUPPORT
+  ========================================= */
+  let startX = 0;
+  let startY = 0;
+  let currentDeltaX = 0;
+  let isPointerDown = false;
+  let isHorizontalSwipe = null;
+
+  track.addEventListener('pointerdown', (e) => {
+    if (isGrid || e.target.closest('button, a')) return;
+    isPointerDown = true;
+    isHorizontalSwipe = null;
+    startX = e.clientX;
+    startY = e.clientY;
+    currentDeltaX = 0;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isPointerDown || isGrid) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (isHorizontalSwipe === null) {
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+        if (isHorizontalSwipe) {
+          cards.forEach((c) => c.classList.add('is-dragging'));
+        }
+      }
     }
+
+    if (isHorizontalSwipe) {
+      currentDeltaX = dx;
+      updateCarousel(currentDeltaX);
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerup', () => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    cards.forEach((c) => c.classList.remove('is-dragging'));
+
+    if (isHorizontalSwipe) {
+      const threshold = 48;
+      if (currentDeltaX < -threshold) {
+        goTo(activeIndex + 1);
+      } else if (currentDeltaX > threshold) {
+        goTo(activeIndex - 1);
+      } else {
+        updateCarousel(0);
+      }
+    }
+    currentDeltaX = 0;
+    isHorizontalSwipe = null;
   });
 
   /* =========================================
-     09. INITIALIZE
+     06. VIEW SWITCHER & MODAL LOGIC
   ========================================= */
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      isGrid = btn.dataset.view === 'grid';
+      stage.classList.toggle('is-grid', isGrid);
+      updateCarousel(0);
+    });
+  });
 
-  updateCarousel();
-  startAutoPlay();
+  function openServiceModal(idx) {
+    const srv = servicesData[idx];
+    if (!srv) return;
+    modalBadge.textContent = `SERVICE ${String(idx + 1).padStart(2, '0')} • ${srv.delivery}`;
+    modalTitle.textContent = srv.title;
+    modalDesc.textContent = srv.desc;
+    modalList.innerHTML = srv.features
+      .map((f) => `<li><i class="fas fa-check-circle"></i><span>${f}</span></li>`)
+      .join('');
+    modalBackdrop.classList.add('is-open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeServiceModal() {
+    modalBackdrop.classList.remove('is-open');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  section.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-modal]');
+    if (trigger) {
+      e.stopPropagation();
+      openServiceModal(Number(trigger.dataset.openModal));
+    }
+  });
+
+  modalClose.addEventListener('click', closeServiceModal);
+  modalHireBtn.addEventListener('click', closeServiceModal);
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) closeServiceModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
+      closeServiceModal();
+    }
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => updateCarousel(0), 100);
+  });
+
+  // Initial render
+  updateCarousel(0);
 })();

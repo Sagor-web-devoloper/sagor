@@ -1,575 +1,528 @@
-/* =========================================================
-   MD SAGOR HOSSAIN — SKILLS & EXPERTISE
-   Design: Premium Tech Dashboard
-   Container: 1440px Compatible
-========================================================= */
+/* ==========================================================================
+   SKILLS SECTION — ORBITAL TECH GALAXY & LIVE SKILL INSPECTOR
+   60fps GPU-Accelerated • Interactive Orbit Nodes • Real-Time Inspector
+========================================================================== */
 
-#skills {
-    position: relative;
-    overflow: hidden;
+.sh-orb-section {
+  position: relative;
+  padding: 110px 0 100px;
+  overflow: hidden;
+  z-index: 2;
 }
 
-#skills .container {
-    position: relative;
-    z-index: 1;
-    width: min(1440px, calc(100% - 40px));
-    max-width: 1440px;
-    margin-inline: auto;
+.sh-orb-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-/* =========================================================
-   MAIN SKILLS GRID
-========================================================= */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    width: 100%;
-    max-width: none;
-
-    gap: 24px;
-    align-items: stretch;
+/* Header */
+.sh-orb-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
 }
 
-/* =========================================================
-   SKILL CATEGORY CARD
-========================================================= */
-
-.skill-card {
-    position: relative;
-    isolation: isolate;
-
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-    height: 100%;
-
-    padding: 28px 26px;
-
-    overflow: hidden;
-
-    border: 1px solid rgba(148, 163, 184, .14);
-    border-radius: 20px;
-
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(56, 189, 248, .09),
-            transparent 42%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(17, 24, 39, .94),
-            rgba(8, 11, 18, .97)
-        );
-
-    box-shadow: 0 15px 38px rgba(0, 0, 0, .16);
-
-    transition:
-        transform .4s ease,
-        border-color .4s ease,
-        box-shadow .4s ease;
+.sh-orb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(0, 245, 160, 0.08);
+  border: 1px solid rgba(0, 245, 160, 0.25);
+  color: #00f5a0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
 }
 
-/* TOP ACCENT */
-
-.skill-card::before {
-    content: "";
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 2px;
-
-    background: linear-gradient(
-        90deg,
-        #35D69A,
-        #38BDF8,
-        #8B5CF6
-    );
-
-    opacity: .65;
-
-    transform: scaleX(.25);
-    transform-origin: left;
-
-    transition: transform .45s ease;
+.sh-orb-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00f5a0;
+  box-shadow: 0 0 8px #00f5a0;
 }
 
-/* DECORATIVE GLOW */
-
-.skill-card::after {
-    content: "";
-    position: absolute;
-
-    right: -65px;
-    bottom: -85px;
-
-    z-index: -1;
-
-    width: 170px;
-    height: 170px;
-
-    border-radius: 50%;
-
-    background: rgba(56, 189, 248, .07);
-    filter: blur(45px);
-
-    pointer-events: none;
-
-    transition: background .4s ease;
+.sh-orb-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f8fafc;
+  margin: 0 0 12px;
 }
 
-/* CARD HOVER */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .skill-card:hover {
-        transform: translateY(-8px);
-
-        border-color: rgba(56, 189, 248, .38);
-
-        box-shadow:
-            0 24px 48px rgba(0, 0, 0, .28),
-            0 0 25px rgba(56, 189, 248, .07);
-    }
-
-    .skill-card:hover::before {
-        transform: scaleX(1);
-    }
-
-    .skill-card:hover::after {
-        background: rgba(139, 92, 246, .13);
-    }
+.sh-orb-title .text-accent,
+.sh-orb-title span {
+  background: linear-gradient(135deg, #00f5a0 0%, #00d9f5 55%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* =========================================================
-   CARD HEADER
-========================================================= */
-
-.skill-card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 12px;
-
-    margin-bottom: 23px;
-    padding-bottom: 17px;
-
-    border-bottom: 1px solid rgba(148, 163, 184, .13);
+.sh-orb-subtitle {
+  color: #94a3b8;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
-.skill-heading-group {
-    display: flex;
-    align-items: flex-start;
-
-    gap: 13px;
-
-    min-width: 0;
+/* Category Filter Bar */
+.sh-orb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(11, 17, 30, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: fit-content;
+  margin: 0 auto 54px;
+  backdrop-filter: blur(12px);
 }
 
-/* CATEGORY NUMBER */
-
-.skill-category-number {
-    display: grid;
-    place-items: center;
-
-    flex: 0 0 42px;
-
-    width: 42px;
-    height: 42px;
-
-    border: 1px solid rgba(53, 214, 154, .24);
-    border-radius: 12px;
-
-    background: rgba(53, 214, 154, .09);
-
-    color: #35D69A;
-
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
+.sh-orb-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
-/* CATEGORY TITLE */
-
-.skill-card h3 {
-    margin: 3px 0 0;
-
-    color: var(--text-heading, #F8FAFC);
-
-    font-size: 17px;
-    font-weight: 750;
-    line-height: 1.45;
-
-    overflow-wrap: anywhere;
+.sh-orb-tab:hover {
+  color: #f8fafc;
 }
 
-/* SKILL COUNT */
+.sh-orb-tab.is-active {
+  background: linear-gradient(135deg, rgba(0, 245, 160, 0.18), rgba(0, 217, 245, 0.14));
+  border-color: rgba(0, 245, 160, 0.45);
+  color: #00f5a0;
+  box-shadow: 0 0 18px rgba(0, 245, 160, 0.16);
+}
 
-.skill-count {
-    flex: 0 0 auto;
+/* Main Split Workspace: Left Orbital Galaxy + Right Skill Inspector */
+.sh-orb-stage.skills-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  align-items: center;
+  gap: 36px;
+}
 
-    padding: 6px 9px;
+/* Orbital Canvas Area */
+.sh-orb-universe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
 
-    border: 1px solid rgba(56, 189, 248, .18);
-    border-radius: 8px;
+/* Concentric Elliptical Orbit Rings */
+.sh-orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: inset 0 0 24px rgba(0, 245, 160, 0.03);
+  pointer-events: none;
+}
 
-    background: rgba(56, 189, 248, .07);
+.sh-orb-ring--1 {
+  width: 44%;
+  height: 36%;
+  border-color: rgba(0, 245, 160, 0.26);
+}
 
-    color: #7DD3FC;
+.sh-orb-ring--2 {
+  width: 70%;
+  height: 58%;
+  border-style: dashed;
+  border-color: rgba(0, 217, 245, 0.22);
+}
 
-    font-size: 11px;
-    font-weight: 700;
+.sh-orb-ring--3 {
+  width: 94%;
+  height: 80%;
+  border-color: rgba(168, 85, 247, 0.2);
+}
 
+/* Central Glowing Core Sphere */
+.sh-orb-core {
+  position: relative;
+  z-index: 4;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(0, 245, 160, 0.42),
+    rgba(0, 217, 245, 0.22) 45%,
+    rgba(168, 85, 247, 0.35) 85%,
+    rgba(9, 14, 26, 0.95) 100%
+  );
+  border: 1.5px solid rgba(0, 245, 160, 0.55);
+  box-shadow:
+    0 0 45px rgba(0, 245, 160, 0.28),
+    0 0 90px rgba(168, 85, 247, 0.22),
+    inset 0 0 28px rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  animation: shCorePulse 4.5s ease-in-out infinite;
+}
+
+@keyframes shCorePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 45px rgba(0, 245, 160, 0.28), 0 0 85px rgba(168, 85, 247, 0.2);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 60px rgba(0, 245, 160, 0.42), 0 0 110px rgba(0, 217, 245, 0.3);
+  }
+}
+
+.sh-orb-core-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.sh-orb-core-sub {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* Orbiting Skill Nodes (Positioned via 60fps rAF transform) */
+.sh-orb-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: opacity 0.3s ease;
+}
+
+.sh-orb-node.is-dimmed {
+  opacity: 0.24;
+}
+
+.sh-orb-node-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(25, 38, 66, 0.96), rgba(9, 14, 26, 0.98));
+  border: 1.5px solid var(--node-color, #00f5a0);
+  color: var(--node-color, #00f5a0);
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(0, 245, 160, 0.22), inset 0 0 12px rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.sh-orb-node:hover .sh-orb-node-icon,
+.sh-orb-node.is-selected .sh-orb-node-icon {
+  transform: scale(1.22);
+  background: var(--node-color, #00f5a0);
+  color: #060a13;
+  box-shadow: 0 0 30px var(--node-color, #00f5a0);
+}
+
+.sh-orb-node-tag {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(11, 18, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.sh-orb-node.is-selected .sh-orb-node-tag,
+.sh-orb-node:hover .sh-orb-node-tag {
+  border-color: var(--node-color, #00f5a0);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RIGHT PANEL: HUD SKILL INSPECTOR CARD
+========================================================================== */
+
+.sh-orb-inspector {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(14, 22, 40, 0.94) 0%, rgba(8, 13, 24, 0.98) 100%);
+  border: 1px solid rgba(0, 217, 245, 0.28);
+  padding: 28px;
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 217, 245, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.sh-orb-inspector::before,
+.sh-orb-inspector::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #00f5a0;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.sh-orb-inspector::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 14px;
+}
+
+.sh-orb-inspector::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 14px;
+}
+
+.sh-ins-kicker {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.sh-ins-cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sh-ins-cat-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.sh-ins-cat-title span {
+  color: #00f5a0;
+}
+
+.sh-ins-cat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(0, 245, 160, 0.12);
+  border: 1px solid rgba(0, 245, 160, 0.3);
+  color: #00f5a0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.sh-ins-skill-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sh-ins-skill-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.sh-ins-skill-level {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #00f5a0;
+}
+
+.sh-ins-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.sh-ins-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00f5a0 0%, #00d9f5 55%, #a855f7 100%);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sh-ins-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sh-ins-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.sh-ins-pill:hover,
+.sh-ins-pill.is-active {
+  border-color: rgba(0, 245, 160, 0.45);
+  background: rgba(0, 245, 160, 0.12);
+  color: #00f5a0;
+}
+
+.sh-ins-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.sh-ins-footer i {
+  color: #00d9f5;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sh-orb-stage.skills-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sh-orb-universe {
+    max-width: 660px;
+    margin: 0 auto;
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sh-orb-section {
+    padding: 72px 0 64px;
+  }
+
+  .sh-orb-container {
+    padding: 0 16px;
+  }
+
+  .sh-orb-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    border-radius: 14px;
+    margin-bottom: 32px;
+    scrollbar-width: none;
+  }
+
+  .sh-orb-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sh-orb-tab {
     white-space: nowrap;
-}
-
-/* =========================================================
-   SKILL LIST
-========================================================= */
-
-.skill-tags {
-    display: flex;
-    flex-direction: column;
-
-    gap: 13px;
-
-    flex: 1;
-}
-
-.skill-entry {
-    min-width: 0;
-
-    padding: 12px 13px;
-
-    border: 1px solid rgba(148, 163, 184, .09);
-    border-radius: 11px;
-
-    background: rgba(255, 255, 255, .025);
-
-    transition:
-        background .3s ease,
-        border-color .3s ease,
-        transform .3s ease;
-}
-
-.skill-entry:hover {
-    transform: translateX(4px);
-
-    border-color: rgba(53, 214, 154, .25);
-
-    background: rgba(53, 214, 154, .045);
-}
-
-/* SKILL NAME */
-
-.skill-item-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-
-    margin-bottom: 9px;
-
-    color: var(--text-heading, #F8FAFC);
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.skill-item-top span:first-child {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-/* STATUS INDICATOR */
-
-.skill-status {
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: center;
-
-    gap: 5px;
-
-    color: #35D69A;
-
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.skill-status-dot {
-    width: 6px;
-    height: 6px;
-
     flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: #35D69A;
-
-    box-shadow: 0 0 9px rgba(53, 214, 154, .8);
-}
-
-/* =========================================================
-   SKILL TRACK
-========================================================= */
-
-.skill-bar {
-    width: 100%;
-    height: 3px;
-
-    overflow: hidden;
-
-    border-radius: 20px;
-
-    background: rgba(148, 163, 184, .12);
-}
-
-.skill-bar-fill {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background: linear-gradient(
-        90deg,
-        #35D69A,
-        #38BDF8,
-        #8B5CF6
-    );
-
-    transform: scaleX(0);
-    transform-origin: left;
-
-    transition: transform 1s cubic-bezier(.22, 1, .36, 1);
-}
-
-.skill-card.visible .skill-bar-fill {
-    transform: scaleX(1);
-}
-
-/* STAGGERED ANIMATION */
-
-.skill-card:nth-child(2) .skill-bar-fill {
-    transition-delay: .08s;
-}
-
-.skill-card:nth-child(3) .skill-bar-fill {
-    transition-delay: .16s;
-}
-
-.skill-card:nth-child(4) .skill-bar-fill {
-    transition-delay: .24s;
-}
-
-.skill-card:nth-child(5) .skill-bar-fill {
-    transition-delay: .32s;
-}
-
-.skill-card:nth-child(6) .skill-bar-fill {
-    transition-delay: .40s;
-}
-
-/* =========================================================
-   MEDIUM DESKTOP / SMALL LAPTOP
-========================================================= */
-
-@media (max-width: 1200px) {
-
-    .skills-grid {
-        gap: 20px;
-    }
-
-    .skill-card {
-        padding: 25px 21px;
-    }
-
-    .skill-heading-group {
-        gap: 10px;
-    }
-
-    .skill-card h3 {
-        font-size: 16px;
-    }
-}
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media (max-width: 992px) {
-
-    #skills .container {
-        width: calc(100% - 48px);
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .skill-card {
-        padding: 25px 22px;
-    }
-
-    .skill-card h3 {
-        font-size: 17px;
-    }
-}
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 600px) {
-
-    #skills .container {
-        width: calc(100% - 36px);
-    }
-
-    .skills-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 17px;
-    }
-
-    .skill-card {
-        padding: 23px 20px;
-        border-radius: 17px;
-    }
-
-    .skill-card-header {
-        margin-bottom: 19px;
-        padding-bottom: 15px;
-    }
-
-    .skill-card h3 {
-        font-size: 16px;
-    }
-
-    .skill-entry {
-        padding: 12px;
-    }
-
-    .skill-item-top {
-        font-size: 13px;
-    }
-}
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 380px) {
-
-    .skill-card {
-        padding: 20px 16px;
-    }
-
-    .skill-heading-group {
-        gap: 9px;
-    }
-
-    .skill-category-number {
-        flex-basis: 36px;
-        width: 36px;
-        height: 36px;
-        font-size: 12px;
-    }
-
-    .skill-card h3 {
-        font-size: 15px;
-    }
-
-    .skill-count {
-        padding: 5px 7px;
-        font-size: 10px;
-    }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-
-.skill-card:focus-within,
-.skill-entry:focus-within {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .skill-card,
-    .skill-card::before,
-    .skill-card::after,
-    .skill-entry,
-    .skill-bar-fill {
-        transition: none !important;
-        animation: none !important;
-    }
-
-    .skill-card,
-    .skill-entry {
-        transform: none !important;
-    }
-
-    .skill-bar-fill {
-        transform: scaleX(1) !important;
-    }
-}
-
-
-/* =========================================================
-   PROCESS — FULL WIDTH LAYOUT FIX
-========================================================= */
-
-#process .container {
-    width: min(1440px, calc(100% - 40px));
-    max-width: 1440px;
-    margin-inline: auto;
-}
-
-#process .process-grid {
-    width: 100%;
-    max-width: none;
-    margin: 55px 0 0;
-    padding-inline: 0;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 90px;
-    row-gap: 35px;
-}
-
-@media (max-width: 992px) {
-    #process .container {
-        width: calc(100% - 48px);
-    }
-
-    #process .process-grid {
-        max-width: none;
-        column-gap: 65px;
-    }
-}
-
-@media (max-width: 600px) {
-    #process .container {
-        width: calc(100% - 36px);
-    }
-
-    #process .process-grid {
-        grid-template-columns: minmax(0, 1fr);
-        margin-top: 38px;
-        padding-left: 38px;
-        padding-right: 0;
-        gap: 22px;
-    }
+  }
+
+  .sh-orb-universe {
+    min-height: 320px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .sh-orb-core {
+    width: 116px;
+    height: 116px;
+    padding: 10px;
+  }
+
+  .sh-orb-core-title {
+    font-size: 0.62rem;
+  }
+
+  .sh-orb-core-sub {
+    font-size: 0.54rem;
+  }
+
+  .sh-orb-node-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  .sh-orb-node-tag {
+    display: none;
+  }
+
+  .sh-orb-inspector {
+    padding: 20px;
+  }
 }

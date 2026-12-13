@@ -61,6 +61,7 @@
   <link rel="stylesheet" href="assets/css/sections/faq.css" />
   <link rel="stylesheet" href="assets/css/sections/contact.css" />
   <link rel="stylesheet" href="assets/css/sections/footer.css" />
+  <link rel="stylesheet" href="assets/css/sections/work.css" />
 
   <!-- =========================================
        03. JAVASCRIPT FILES
@@ -83,6 +84,7 @@
   <script src="js/sections/faq.js" defer></script>
   <script src="js/sections/contact.js" defer></script>
   <script src="js/sections/footer.js" defer></script>
+  <script src="js/sections/work.js" defer></script>
 
 
 </head>
@@ -654,17 +656,18 @@
          SECTION 04: SERVICES & SOLUTIONS
     ========================================== -->
     <section id="services" class="section-pad services-section">
-      <!-- Floating Decorative Code & Wireframes -->
+      <!-- Floating Decorative Code & Glass Shards -->
       <div class="services-bg-decor" aria-hidden="true">
         <span class="services-float-shape shape-cube"></span>
         <span class="services-float-shape shape-pyramid"></span>
+        <span class="services-float-shape shape-shard"></span>
         <pre class="services-code-snippet code-left">&lt;section class="craft"&gt;
   display: grid;
-  backdrop-filter: blur(20px);
+  transform: translate3d(0,0,0);
 &lt;/section&gt;</pre>
         <pre class="services-code-snippet code-right">function buildExperience() {
-  performance: "99.9%",
-  design: "next-gen"
+  performance: "60fps",
+  devices: "PC | Tablet | Mobile"
 }</pre>
       </div>
 
@@ -687,66 +690,99 @@
 
         <div class="services-grid" id="services-grid"></div>
       </div>
-    </section>
-    <!-- =========================================
-         SECTION 05: SKILLS & TECHNICAL EXPERTISE
-    ========================================== -->
 
-    <section id="skills" class="section-pad">
-
-      <div class="container">
-
-        <div class="section-head reveal">
-
-          <span class="section-tag">CAPABILITIES</span>
-
-          <h2 class="section-title">
-            My Skills &amp;
-            <span class="text-accent">Technical Expertise</span>
-          </h2>
-
-          <p class="section-desc">
-            A balanced mix of development, design and optimization
-            skills that I bring to every project.
-          </p>
-
+      <!-- Service Details Modal -->
+    <div id="service-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-box">
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-badge" id="modal-category">SERVICE SUMMARY</div>
+        <h3 id="modal-title">Service Title</h3>
+        <p id="modal-desc">Service description goes here.</p>
+        <ul class="modal-checklist" id="modal-features"></ul>
+        <div class="modal-footer-bar">
+          <span class="modal-delivery" id="modal-delivery"></span>
+          <a href="#contact" id="modal-cta" class="btn btn-primary">
+            Book This Service <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
+      </div>
+    </div>
 
-        <div class="skills-grid" id="skills-grid"></div>
+    </section>
 
+    <!-- =========================================
+     SECTION 05: SKILLS & TECHNICAL EXPERTISE
+========================================== -->
+
+<section id="skills" class="section-pad sh-orb-section">
+  <div class="container sh-orb-container">
+
+    <div class="section-head reveal sh-orb-header">
+      <span class="section-tag sh-orb-eyebrow">
+        <span class="sh-orb-eyebrow-dot"></span> CAPABILITIES
+      </span>
+
+      <h2 class="section-title sh-orb-title">
+        My Skills &amp;
+        <span class="text-accent">Technical Expertise</span>
+      </h2>
+
+      <p class="section-desc sh-orb-subtitle">
+        A balanced mix of development, design and optimization
+        skills that I bring to every project.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="sh-orb-tabs" id="skills-filter-tabs" role="tablist" aria-label="Skill Categories"></div>
+
+    <!-- Orbital Tech Galaxy + Skill Inspector -->
+    <div class="skills-grid sh-orb-stage" id="skills-grid">
+      <div class="sh-orb-universe" id="shOrbUniverse">
+        <div class="sh-orb-ring sh-orb-ring--1"></div>
+        <div class="sh-orb-ring sh-orb-ring--2"></div>
+        <div class="sh-orb-ring sh-orb-ring--3"></div>
+
+        <div class="sh-orb-core">
+          <div class="sh-orb-core-title">CORE CAPABILITIES</div>
+          <div class="sh-orb-core-sub">MD. SAGOR HOSSAIN</div>
+        </div>
       </div>
 
-    </section>
+      <aside class="sh-orb-inspector" id="shOrbInspector" aria-live="polite"></aside>
+    </div>
+
+  </div>
+</section>
 
     <!-- =========================================
          SECTION 06: PROFESSIONAL WORK PROCESS
     ========================================== -->
 
-    <section id="process" class="section-pad">
+    <section id="how-i-work" class="sh-work-section" aria-labelledby="sh-work-heading">
+  <div class="sh-work-container">
+    <div class="sh-work-header">
+      <div class="sh-work-kicker">WORKFLOW PIPELINE</div>
+      <h2 id="sh-work-heading" class="sh-work-title">How I <span>Work</span></h2>
+      <p class="sh-work-subtitle">
+        A structured, commit-driven delivery process—from initial discovery and UI architecture to clean WordPress/custom builds, speed tuning, and live launch.
+      </p>
+    </div>
 
-      <div class="container">
-
-        <div class="section-head reveal">
-
-          <span class="section-tag">WORKFLOW</span>
-
-          <h2 class="section-title">
-            How I <span class="text-accent">Work</span>
-          </h2>
-
-          <p class="section-desc">
-            A clear, step-by-step workflow keeps every project
-            on time, transparent and stress-free.
-          </p>
-
-        </div>
-
-        <div class="process-grid reveal" id="process-grid"></div>
-
+    <div class="sh-work-layout">
+      <!-- Left: Git Branch Commit Pipeline -->
+      <div class="sh-git-pipeline" id="shGitPipeline" role="list" aria-label="Development workflow steps">
+        <svg class="sh-git-svg" id="shGitSvg" aria-hidden="true"></svg>
+        <div class="sh-git-nodes" id="shGitNodes"></div>
       </div>
 
-    </section>
-
+      <!-- Right: Active Stage Inspector -->
+      <aside class="sh-work-inspector" id="shWorkInspector" aria-live="polite"></aside>
+    </div>
+  </div>
+</section> 
     <!-- =========================================
          SECTION 07: PORTFOLIO & SELECTED PROJECTS
     ========================================== -->

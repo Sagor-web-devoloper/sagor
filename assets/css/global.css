@@ -114,7 +114,7 @@ body {
 img,
 canvas,
 svg {
-  max-width: 100%;
+  max-width: 146%;
   height: auto;
   display: block;
 }
