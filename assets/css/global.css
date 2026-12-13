@@ -625,3 +625,69 @@ p {
   }
 
 }
+
+/* =========================================================
+   MOBILE HORIZONTAL OVERFLOW HARD FIX
+========================================================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.bg-layer,
+main,
+section,
+header,
+footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas,
+pre,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  /* ডেকোরেটিভ কোড ব্লক ও বড় অরবিট মোবাইলে ওভারফ্লো বন্ধ */
+  .services-code-snippet,
+  .services-bg-decor {
+    display: none !important;
+  }
+
+  .sh-srv-card,
+  .project-card {
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  .sh-orb-universe {
+    width: 100% !important;
+    max-width: calc(100vw - 32px) !important;
+    overflow: hidden;
+  }
+
+  .about-visual,
+  .hero-visual {
+    max-width: 100%;
+    overflow: hidden;
+  }
+}
