@@ -1,6 +1,6 @@
 /* =========================================
    HEADER SECTION
-   RESPONSIVE NAVIGATION
+   RESPONSIVE NAVIGATION (OPTIMIZED)
 ========================================= */
 
 (() => {
@@ -9,28 +9,29 @@
     const toggleBtn = document.getElementById('menu-toggle');
     const nav = document.getElementById('main-nav');
 
-    if (!toggleBtn || !nav) return;
+    if (!toggleBtn || !nav || nav.dataset.initialized === 'true') {
+        return;
+    }
+
+    nav.dataset.initialized = 'true';
 
     const links = nav.querySelectorAll('.nav-link');
+    const DESKTOP_BREAKPOINT = 992;
 
-    // Check if mobile navigation is active
-    const isMobile = () => window.innerWidth <= 992;
+    const isMobile = () => window.innerWidth <= DESKTOP_BREAKPOINT;
 
-    // Open Navigation
     function openMenu() {
         nav.classList.add('open');
         toggleBtn.setAttribute('aria-expanded', 'true');
         document.body.classList.add('menu-open');
     }
 
-    // Close Navigation
     function closeMenu() {
         nav.classList.remove('open');
         toggleBtn.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('menu-open');
     }
 
-    // Toggle Navigation
     toggleBtn.addEventListener('click', (event) => {
         event.stopPropagation();
 
@@ -41,7 +42,6 @@
         }
     });
 
-    // Close menu after clicking a navigation link
     links.forEach((link) => {
         link.addEventListener('click', () => {
             if (isMobile()) {
@@ -50,10 +50,10 @@
         });
     });
 
-    // Close menu when clicking outside
     document.addEventListener('click', (event) => {
         if (
             nav.classList.contains('open') &&
+            event.target instanceof Node &&
             !nav.contains(event.target) &&
             !toggleBtn.contains(event.target)
         ) {
@@ -61,7 +61,6 @@
         }
     });
 
-    // Close menu with Escape key
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && nav.classList.contains('open')) {
             closeMenu();
@@ -69,15 +68,22 @@
         }
     });
 
-    // Close menu when switching to desktop
-    window.addEventListener('resize', () => {
-        if (!isMobile()) {
-            closeMenu();
-        }
-    });
+    let resizeTimer = null;
 
-    // Initial accessibility state
+    window.addEventListener(
+        'resize',
+        () => {
+            clearTimeout(resizeTimer);
+
+            resizeTimer = setTimeout(() => {
+                if (!isMobile() && nav.classList.contains('open')) {
+                    closeMenu();
+                }
+            }, 120);
+        },
+        { passive: true }
+    );
+
     toggleBtn.setAttribute('aria-expanded', 'false');
     toggleBtn.setAttribute('aria-controls', 'main-nav');
-
 })();

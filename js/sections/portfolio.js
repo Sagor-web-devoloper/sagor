@@ -1,13 +1,13 @@
 /* =========================================================
    PORTFOLIO — PREMIUM 3D COVERFLOW SLIDER
-   File: js/sections/portfolio.js
+   File: js/sections/portfolio.js (Mobile Optimized)
 ========================================================= */
 
 (() => {
     'use strict';
 
     /* =========================================
-       01. PROJECT DATA
+       1. PROJECT DATA
     ========================================= */
 
     const projects = [
@@ -44,7 +44,7 @@
     ];
 
     /* =========================================
-       02. ELEMENTS & STATE
+       2. ELEMENTS & STATE
     ========================================= */
 
     const grid = document.getElementById('portfolio-grid');
@@ -56,9 +56,12 @@
     let activeIndex = 0;
     let resizeFrame = null;
     let suppressCardClick = false;
+    let carouselController = null;
+
+    const isMobileView = () => window.innerWidth <= 767;
 
     /* =========================================
-       03. SAFE HTML
+       3. SAFE HTML
     ========================================= */
 
     const escapeHTML = (value) => {
@@ -72,7 +75,7 @@
     };
 
     /* =========================================
-       04. PROJECT PREVIEW
+       4. PROJECT PREVIEW
     ========================================= */
 
     const createPreview = (index) => `
@@ -118,7 +121,7 @@
     `;
 
     /* =========================================
-       05. PROJECT CARD
+       5. PROJECT CARD
     ========================================= */
 
     const createProjectCard = (project, index) => `
@@ -164,10 +167,15 @@
     `;
 
     /* =========================================
-       06. CAROUSEL STRUCTURE
+       6. CAROUSEL STRUCTURE
     ========================================= */
 
     const renderCarousel = () => {
+        if (carouselController) {
+            carouselController.abort();
+        }
+        carouselController = new AbortController();
+
         if (!filteredProjects.length) {
             grid.innerHTML = `
                 <div class="portfolio-empty">
@@ -243,7 +251,7 @@
             </div>
         `;
 
-        attachCarouselEvents();
+        attachCarouselEvents(carouselController.signal);
 
         requestAnimationFrame(() => {
             updateCarousel();
@@ -251,7 +259,7 @@
     };
 
     /* =========================================
-       07. UPDATE 3D POSITIONS
+       7. UPDATE 3D POSITIONS
     ========================================= */
 
     const updateCarousel = () => {
@@ -273,22 +281,14 @@
         if (!activeCard) return;
 
         const cardWidth = activeCard.getBoundingClientRect().width;
+        const mobile = isMobileView();
 
-        /*
-         * Keep the side cards outside the active card
-         * enough to make both sides clearly visible.
-         */
-
-        const sideDistance = Math.min(
-            cardWidth * 0.72,
-            (stageWidth + cardWidth) * 0.42
-        );
+        const sideDistance = mobile
+            ? Math.min(cardWidth * 0.85, stageWidth * 0.85)
+            : Math.min(cardWidth * 0.72, (stageWidth + cardWidth) * 0.42);
 
         cards.forEach((card, index) => {
-
             let offset = index - activeIndex;
-
-            /* Shortest circular distance */
 
             if (offset > total / 2) {
                 offset -= total;
@@ -313,26 +313,21 @@
 
             card.style.setProperty(
                 '--translate-x',
-                `${offset * sideDistance}px`
+                `${Math.round(offset * sideDistance)}px`
             );
 
             card.style.setProperty(
                 '--rotate-y',
-                `${offset * -17}deg`
+                mobile ? '0deg' : `${offset * -17}deg`
             );
 
             const scale = isActive
                 ? 1
                 : isSide
-                    ? 0.86
+                    ? (mobile ? 0.9 : 0.86)
                     : 0.72;
 
             card.style.setProperty('--card-scale', scale);
-
-            /*
-             * Explicit stacking:
-             * active card always stays above side cards.
-             */
 
             card.style.zIndex = isActive
                 ? '100'
@@ -345,22 +340,17 @@
             if (isActive) {
                 card.classList.add('is-active');
                 card.setAttribute('aria-hidden', 'false');
-
             } else if (isSide) {
                 card.classList.add('is-visible', 'is-side');
                 card.setAttribute('aria-hidden', 'false');
-
             } else if (isFar) {
                 card.classList.add('is-visible', 'is-far');
                 card.setAttribute('aria-hidden', 'true');
-
             } else {
                 card.classList.add('is-hidden');
                 card.setAttribute('aria-hidden', 'true');
             }
         });
-
-        /* Pagination */
 
         dots.forEach((dot, index) => {
             const isActive = index === activeIndex;
@@ -369,8 +359,6 @@
             dot.setAttribute('aria-current', String(isActive));
         });
 
-        /* Counter */
-
         if (counter) {
             counter.textContent =
                 `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
@@ -378,7 +366,7 @@
     };
 
     /* =========================================
-       08. SLIDE NAVIGATION
+       8. SLIDE NAVIGATION
     ========================================= */
 
     const goToSlide = (index) => {
@@ -399,143 +387,130 @@
         goToSlide(activeIndex - 1);
     };
 
-    
-/* =========================================
-   09. CAROUSEL EVENTS + MOUSE DRAG
-========================================= */
+    /* =========================================
+       9. CAROUSEL EVENTS + POINTER DRAG
+    ========================================= */
 
-const attachCarouselEvents = () => {
-    const stage = grid.querySelector('#portfolio-stage');
-    const prev = grid.querySelector('#portfolio-prev');
-    const next = grid.querySelector('#portfolio-next');
-    const pagination = grid.querySelector('#portfolio-pagination');
+    const attachCarouselEvents = (signal) => {
+        const stage = grid.querySelector('#portfolio-stage');
+        const prev = grid.querySelector('#portfolio-prev');
+        const next = grid.querySelector('#portfolio-next');
+        const pagination = grid.querySelector('#portfolio-pagination');
 
-    if (!stage) return;
+        if (!stage) return;
 
-    prev?.addEventListener('click', prevSlide);
-    next?.addEventListener('click', nextSlide);
+        prev?.addEventListener('click', prevSlide, { signal });
+        next?.addEventListener('click', nextSlide, { signal });
 
-    /* Pagination */
+        pagination?.addEventListener('click', (event) => {
+            const dot = event.target.closest('[data-slide]');
 
-    pagination?.addEventListener('click', (event) => {
-        const dot = event.target.closest('[data-slide]');
+            if (!dot) return;
 
-        if (!dot) return;
+            goToSlide(Number(dot.dataset.slide));
+        }, { signal });
 
-        goToSlide(Number(dot.dataset.slide));
-    });
+        let startX = 0;
+        let startY = 0;
+        let currentX = 0;
+        let isPointerDown = false;
+        let isDragging = false;
 
-    /* Mouse / Touch Drag */
+        stage.addEventListener('pointerdown', (event) => {
+            if (event.pointerType === 'mouse' && event.button !== 0) return;
+            if (event.target.closest('a, button')) return;
 
-    let startX = 0;
-    let currentX = 0;
-    let isPointerDown = false;
-    let isDragging = false;
+            isPointerDown = true;
+            isDragging = false;
 
-    stage.addEventListener('pointerdown', (event) => {
-        if (event.button !== 0) return;
+            startX = event.clientX;
+            startY = event.clientY;
+            currentX = event.clientX;
 
-        if (event.target.closest('a, button')) return;
+            stage.classList.add('is-grabbing');
+            stage.setPointerCapture(event.pointerId);
+        }, { signal });
 
-        isPointerDown = true;
-        isDragging = false;
+        stage.addEventListener('pointermove', (event) => {
+            if (!isPointerDown) return;
 
-        startX = event.clientX;
-        currentX = event.clientX;
+            currentX = event.clientX;
+            const dx = currentX - startX;
+            const dy = event.clientY - startY;
 
-        stage.classList.add('is-grabbing');
-
-        stage.setPointerCapture(event.pointerId);
-    });
-
-    stage.addEventListener('pointermove', (event) => {
-        if (!isPointerDown) return;
-
-        currentX = event.clientX;
-
-        const distance = currentX - startX;
-
-        if (Math.abs(distance) > 8) {
-            isDragging = true;
-            stage.classList.add('is-dragging');
-        }
-
-        if (isDragging) {
-            event.preventDefault();
-        }
-    });
-
-    const finishDrag = () => {
-        if (!isPointerDown) return;
-
-        const distance = currentX - startX;
-
-        if (isDragging && Math.abs(distance) > 50) {
-            suppressCardClick = true;
-
-            if (distance < 0) {
-                nextSlide();
-            } else {
-                prevSlide();
+            if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+                isDragging = true;
+                stage.classList.add('is-dragging');
             }
 
-            window.setTimeout(() => {
-                suppressCardClick = false;
-            }, 400);
-        }
+            if (isDragging && event.cancelable) {
+                event.preventDefault();
+            }
+        }, { signal, passive: false });
 
-        isPointerDown = false;
-        isDragging = false;
+        const finishDrag = () => {
+            if (!isPointerDown) return;
 
-        stage.classList.remove('is-grabbing', 'is-dragging');
+            const distance = currentX - startX;
+
+            if (isDragging && Math.abs(distance) > 50) {
+                suppressCardClick = true;
+
+                if (distance < 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+
+                window.setTimeout(() => {
+                    suppressCardClick = false;
+                }, 350);
+            }
+
+            isPointerDown = false;
+            isDragging = false;
+
+            stage.classList.remove('is-grabbing', 'is-dragging');
+        };
+
+        stage.addEventListener('pointerup', finishDrag, { signal });
+        stage.addEventListener('pointercancel', finishDrag, { signal });
+
+        stage.addEventListener('lostpointercapture', () => {
+            if (isPointerDown) {
+                finishDrag();
+            }
+        }, { signal });
+
+        stage.addEventListener('click', (event) => {
+            if (suppressCardClick) return;
+            if (event.target.closest('a, button')) return;
+
+            const card = event.target.closest('.project-card');
+
+            if (!card || card.classList.contains('is-hidden')) return;
+
+            const index = Number(card.dataset.index);
+
+            if (!Number.isInteger(index)) return;
+
+            if (index !== activeIndex) {
+                goToSlide(index);
+            }
+        }, { signal });
+
+        stage.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                nextSlide();
+            }
+
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                prevSlide();
+            }
+        }, { signal });
     };
-
-    stage.addEventListener('pointerup', finishDrag);
-    stage.addEventListener('pointercancel', finishDrag);
-
-    stage.addEventListener('lostpointercapture', () => {
-        if (isPointerDown) {
-            finishDrag();
-        }
-    });
-
-    
-/* Click any project card to activate it */
-
-stage.addEventListener('click', (event) => {
-    if (suppressCardClick) return;
-
-    if (event.target.closest('a, button')) return;
-
-    const card = event.target.closest('.project-card');
-
-    if (!card || card.classList.contains('is-hidden')) return;
-
-    const index = Number(card.dataset.index);
-
-    if (!Number.isInteger(index)) return;
-
-    if (index !== activeIndex) {
-        goToSlide(index);
-    }
-});
-
-
-    /* Keyboard Navigation */
-
-    stage.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            nextSlide();
-        }
-
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            prevSlide();
-        }
-    });
-};
-
 
     /* =========================================
        10. CATEGORY FILTERS
@@ -587,7 +562,7 @@ stage.addEventListener('click', (event) => {
             updateCarousel();
             resizeFrame = null;
         });
-    });
+    }, { passive: true });
 
     /* =========================================
        12. INITIALIZE

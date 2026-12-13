@@ -9,11 +9,11 @@
     width: 100%;
     height: 80px;
     z-index: 1000;
-    background: rgba(8,11,18,.82);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: rgba(8,11,18,.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255,255,255,.07);
-    transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+    transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 
 .site-header:hover {
@@ -39,7 +39,7 @@
     text-decoration: none;
     letter-spacing: 1px;
     white-space: nowrap;
-    transition: transform .3s ease;
+    transition: transform .25s ease;
 }
 
 .brand-logo:hover {
@@ -48,7 +48,7 @@
 
 .brand-logo span {
     color: var(--accent-primary, #35D69A);
-    text-shadow: 0 0 18px rgba(53,214,154,.35);
+    text-shadow: 0 0 14px rgba(53,214,154,.3);
 }
 
 .main-nav {
@@ -67,7 +67,7 @@
     font-size: 14px;
     font-weight: 500;
     padding: 9px 0;
-    transition: color .3s ease, transform .3s ease;
+    transition: color .25s ease, transform .25s ease;
 }
 
 .nav-link::after {
@@ -80,8 +80,8 @@
     border-radius: 10px;
     background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
     transform: translateX(-50%);
-    box-shadow: 0 0 12px rgba(53,214,154,.35);
-    transition: width .3s ease;
+    box-shadow: 0 0 10px rgba(53,214,154,.3);
+    transition: width .25s ease;
 }
 
 .nav-link:hover,
@@ -116,7 +116,7 @@
     padding: 6px 12px;
     border-radius: 12px;
     cursor: pointer;
-    transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease;
+    transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
 }
 
 .menu-toggle:hover {
@@ -155,8 +155,8 @@
         gap: 5px;
         padding: 20px 24px 25px;
         background: rgba(8,11,18,.97);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--border-color);
         box-shadow: 0 20px 35px rgba(0,0,0,.25);
         max-height: calc(100vh - 80px);
@@ -165,7 +165,7 @@
 
     .main-nav.open {
         display: flex;
-        animation: navSlideDown .3s ease both;
+        animation: navSlideDown .25s ease both;
     }
 
     .nav-link {
@@ -183,6 +183,23 @@
 
     .nav-link::after {
         display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-header,
+    .main-nav {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .site-header {
+        background: rgba(8,11,18,.96);
+    }
+
+    .main-nav {
+        background: rgba(8,11,18,.99);
+        box-shadow: 0 12px 24px rgba(0,0,0,.25);
     }
 }
 
@@ -216,7 +233,7 @@
 }
 
 @keyframes navSlideDown {
-    from { opacity: 0; transform: translateY(-12px); }
+    from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 

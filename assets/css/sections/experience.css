@@ -4,7 +4,7 @@
 ========================================================= */
 
 /* =========================================
-   01. EXPERIENCE SECTION
+1. EXPERIENCE SECTION
 ========================================= */
 
 #experience {
@@ -18,7 +18,7 @@
 }
 
 /* =========================================
-   02. EXPERIENCE OVERVIEW
+02. EXPERIENCE OVERVIEW
 ========================================= */
 
 .experience-overview {
@@ -40,9 +40,9 @@
   border-radius: 20px;
   overflow: hidden;
   transition:
-    transform .35s ease,
-    border-color .35s ease,
-    box-shadow .35s ease;
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
 }
 
 .experience-highlight::before {
@@ -55,14 +55,14 @@
   border-radius: 50%;
   background: var(--accent-primary);
   opacity: .07;
-  filter: blur(35px);
+  filter: blur(32px);
   pointer-events: none;
 }
 
 .experience-highlight:hover {
   transform: translateY(-7px);
   border-color: var(--accent-primary);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .16);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .16);
 }
 
 .experience-stat-icon {
@@ -94,7 +94,7 @@
 }
 
 /* =========================================
-   03. EXPERIENCE INTRODUCTION
+03. EXPERIENCE INTRODUCTION
 ========================================= */
 
 .experience-content {
@@ -167,7 +167,7 @@
 }
 
 /* =========================================
-   04. EXPERIENCE TIMELINE
+04. EXPERIENCE TIMELINE
 ========================================= */
 
 .timeline {
@@ -199,7 +199,7 @@
 }
 
 /* =========================================
-   05. TIMELINE CARDS
+05. TIMELINE CARDS
 ========================================= */
 
 .timeline-item {
@@ -209,9 +209,9 @@
   border-radius: 18px;
   overflow: hidden;
   transition:
-    transform .35s ease,
-    border-color .35s ease,
-    box-shadow .35s ease;
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
 }
 
 .timeline-item::before {
@@ -225,7 +225,7 @@
   background: var(--accent-primary);
   border: 3px solid var(--bg-primary, #101014);
   box-shadow: 0 0 0 4px rgba(255, 255, 255, .06),
-              0 0 18px var(--accent-primary);
+              0 0 14px var(--accent-primary);
   z-index: 2;
 }
 
@@ -237,13 +237,13 @@
   width: 3px;
   height: 0;
   background: var(--accent-primary);
-  transition: height .35s ease;
+  transition: height .3s ease;
 }
 
 .timeline-item:hover {
   transform: translateX(7px);
   border-color: var(--accent-primary);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .17);
+  box-shadow: 0 15px 36px rgba(0, 0, 0, .17);
 }
 
 .timeline-item:hover::after {
@@ -265,7 +265,7 @@
 }
 
 /* =========================================
-   06. EXPERIENCE FOOTER
+06. EXPERIENCE FOOTER
 ========================================= */
 
 .experience-footer {
@@ -290,7 +290,7 @@
   border-radius: 50%;
   background: var(--accent-primary);
   opacity: .08;
-  filter: blur(55px);
+  filter: blur(48px);
   pointer-events: none;
 }
 
@@ -336,7 +336,7 @@
 }
 
 /* =========================================
-   07. TABLET RESPONSIVE
+07. TABLET RESPONSIVE
 ========================================= */
 
 @media (max-width: 991px) {
@@ -372,10 +372,15 @@
 }
 
 /* =========================================
-   08. MOBILE RESPONSIVE
+08. MOBILE RESPONSIVE
 ========================================= */
 
 @media (max-width: 767px) {
+
+  .experience-highlight::before,
+  .experience-footer::before {
+    display: none;
+  }
 
   .experience-overview {
     grid-template-columns: 1fr;
@@ -392,6 +397,7 @@
     column-gap: 14px;
     row-gap: 5px;
     padding: 19px;
+    box-shadow: none;
   }
 
   .experience-stat-icon {
@@ -431,6 +437,7 @@
   .timeline-item {
     padding: 21px 19px;
     border-radius: 15px;
+    box-shadow: none;
   }
 
   .timeline-item::before {
@@ -438,6 +445,7 @@
     top: 25px;
     width: 12px;
     height: 12px;
+    box-shadow: none;
   }
 
   .timeline-item h3 {
@@ -478,7 +486,7 @@
 }
 
 /* =========================================
-   09. SMALL MOBILE
+09. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 420px) {
@@ -498,15 +506,16 @@
 }
 
 /* =========================================
-   10. REDUCED MOTION
+10. REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
   .experience-highlight,
   .timeline-item,
-  .timeline-item::after {
-    transition: none;
+  .timeline-item::after,
+  .timeline-item-icon {
+    transition: none !important;
   }
 
   .experience-highlight:hover,
@@ -518,7 +527,7 @@
 
 
 /* =========================================
-   11. TIMELINE CARD HEADER
+11. TIMELINE CARD HEADER
 ========================================= */
 
 .timeline-item-header {
@@ -548,8 +557,8 @@
   border: 1px solid var(--border-color);
   font-size: 18px;
   transition:
-    transform .3s ease,
-    background .3s ease;
+    transform .25s ease,
+    background .25s ease;
 }
 
 .timeline-item:hover .timeline-item-icon {

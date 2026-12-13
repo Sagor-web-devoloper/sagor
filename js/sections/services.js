@@ -1,9 +1,16 @@
 (() => {
+  'use strict';
+
   const section = document.getElementById('services');
-  if (!section) return;
+  if (!section || section.dataset.initialized === 'true') return;
+  section.dataset.initialized = 'true';
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* =========================================
-     01. RICH SERVICES DATA (MATCHING images/ FOLDER)
+     1. RICH SERVICES DATA (MATCHING images/ FOLDER)
   ========================================= */
   const servicesData = [
     {
@@ -200,24 +207,33 @@
     }
   ];
 
+  const escapeHTML = (value) =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char]));
+
   /* =========================================
-     02. RENDER SECTION STRUCTURE
+     2. RENDER SECTION STRUCTURE
   ========================================= */
   section.innerHTML = `
     <div class="sh-srv-container">
       <div class="sh-srv-header">
         <div>
-          <span class="sh-srv-eyebrow"><i class="fas fa-sparkles"></i> What I Deliver</span>
+          <span class="sh-srv-eyebrow"><i class="fas fa-sparkles" aria-hidden="true"></i> What I Deliver</span>
           <h2 class="sh-srv-title">Web &amp; WordPress <span>Services</span></h2>
           <p class="sh-srv-subtitle">High-performance websites engineered for speed, modern aesthetics, and measurable business conversions.</p>
         </div>
 
         <div class="sh-srv-view-switch" role="group" aria-label="Services View Mode">
-          <button type="button" class="sh-srv-view-btn is-active" data-view="carousel">
-            <i class="fas fa-layer-group"></i> 3D Carousel
+          <button type="button" class="sh-srv-view-btn is-active" data-view="carousel" aria-pressed="true">
+            <i class="fas fa-layer-group" aria-hidden="true"></i> 3D Carousel
           </button>
-          <button type="button" class="sh-srv-view-btn" data-view="grid">
-            <i class="fas fa-th-large"></i> Grid View
+          <button type="button" class="sh-srv-view-btn" data-view="grid" aria-pressed="false">
+            <i class="fas fa-th-large" aria-hidden="true"></i> Grid View
           </button>
         </div>
       </div>
@@ -227,11 +243,11 @@
 
         <div class="sh-srv-controls">
           <button type="button" class="sh-srv-nav-btn" id="shSrvPrev" aria-label="Previous Service">
-            <i class="fas fa-chevron-left"></i>
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
           </button>
-          <div class="sh-srv-dots" id="shSrvDots"></div>
+          <div class="sh-srv-dots" id="shSrvDots" role="tablist" aria-label="Service slides"></div>
           <button type="button" class="sh-srv-nav-btn" id="shSrvNext" aria-label="Next Service">
-            <i class="fas fa-chevron-right"></i>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -240,7 +256,7 @@
     <div class="sh-srv-modal-backdrop" id="shSrvModalBackdrop" aria-hidden="true">
       <div class="sh-srv-modal" role="dialog" aria-modal="true" aria-labelledby="shSrvModalTitle">
         <button type="button" class="sh-srv-modal-close" id="shSrvModalClose" aria-label="Close modal">
-          <i class="fas fa-times"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
         <span class="sh-srv-eyebrow" id="shSrvModalBadge">SERVICE</span>
         <h3 class="sh-srv-card-title" id="shSrvModalTitle" style="font-size:1.6rem;margin-top:8px;"></h3>
@@ -248,7 +264,7 @@
         <ul class="sh-srv-modal-list" id="shSrvModalList"></ul>
         <div class="sh-srv-modal-actions">
           <a href="#contact" class="sh-srv-modal-primary" id="shSrvModalHireBtn">
-            Start This Project <i class="fas fa-arrow-right"></i>
+            Start This Project <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -260,7 +276,7 @@
   const dotsWrap = document.getElementById('shSrvDots');
   const prevBtn = document.getElementById('shSrvPrev');
   const nextBtn = document.getElementById('shSrvNext');
-  const viewBtns = section.querySelectorAll('.sh-srv-view-btn');
+  const viewBtns = Array.from(section.querySelectorAll('.sh-srv-view-btn'));
 
   const modalBackdrop = document.getElementById('shSrvModalBackdrop');
   const modalClose = document.getElementById('shSrvModalClose');
@@ -270,99 +286,119 @@
   const modalList = document.getElementById('shSrvModalList');
   const modalHireBtn = document.getElementById('shSrvModalHireBtn');
 
+  if (!stage || !track || !dotsWrap || !prevBtn || !nextBtn) return;
+
   let activeIndex = 0;
   let isGrid = false;
+  let isDestroyed = false;
   const total = servicesData.length;
 
   /* =========================================
-     03. BUILD CARDS & DOTS
+     3. BUILD CARDS & DOTS
   ========================================= */
+  const cardFragment = document.createDocumentFragment();
+  const dotFragment = document.createDocumentFragment();
+
   const cards = servicesData.map((srv, idx) => {
     const numStr = String(idx + 1).padStart(2, '0');
     const card = document.createElement('article');
     card.className = 'sh-srv-card';
-    card.dataset.index = idx;
+    card.dataset.index = String(idx);
 
     card.innerHTML = `
       <div class="sh-srv-spotlight"></div>
 
       <div class="sh-srv-media">
         <img
-          src="${srv.image}"
-          alt="${srv.title}"
+          src="${escapeHTML(srv.image)}"
+          alt="${escapeHTML(srv.title)}"
           class="sh-srv-img"
-          loading="${idx < 3 ? 'eager' : 'lazy'}"
+          loading="${idx < 2 ? 'eager' : 'lazy'}"
           decoding="async"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
         />
-        <i class="${srv.icon} sh-srv-fallback-icon" style="display:none;"></i>
+        <i class="${escapeHTML(srv.icon)} sh-srv-fallback-icon" aria-hidden="true" style="display:none;"></i>
       </div>
 
       <div class="sh-srv-card-top">
-        <span class="sh-srv-badge">${srv.category}</span>
+        <span class="sh-srv-badge">${escapeHTML(srv.category)}</span>
         <span class="sh-srv-num">${numStr}</span>
       </div>
 
       <div class="sh-srv-body">
         <div class="sh-srv-meta-row">
-          <span class="sh-srv-kicker">SERVICE ${numStr} — ${srv.category}</span>
-          <span class="sh-srv-trust"><span class="sh-srv-trust-dot"></span>${srv.trust}</span>
+          <span class="sh-srv-kicker">SERVICE ${numStr} — ${escapeHTML(srv.category)}</span>
+          <span class="sh-srv-trust"><span class="sh-srv-trust-dot"></span>${escapeHTML(srv.trust)}</span>
         </div>
 
-        <h3 class="sh-srv-card-title">${srv.title}</h3>
-        <p class="sh-srv-card-desc">${srv.desc}</p>
+        <h3 class="sh-srv-card-title">${escapeHTML(srv.title)}</h3>
+        <p class="sh-srv-card-desc">${escapeHTML(srv.desc)}</p>
 
         <div class="sh-srv-tags">
-          ${srv.tags.map((t) => `<span class="sh-srv-tag">+ ${t}</span>`).join('')}
+          ${srv.tags.map((t) => `<span class="sh-srv-tag">+ ${escapeHTML(t)}</span>`).join('')}
         </div>
 
         <div class="sh-srv-footer">
           <button type="button" class="sh-srv-cta" data-open-modal="${idx}">
-            Explore Service <i class="fas fa-arrow-right"></i>
+            Explore Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </button>
-          <span class="sh-srv-delivery">Guaranteed Delivery: ${srv.delivery}</span>
+          <span class="sh-srv-delivery">Guaranteed Delivery: ${escapeHTML(srv.delivery)}</span>
         </div>
       </div>
     `;
 
-    // Clicking a side card brings it to center
     card.addEventListener('click', (e) => {
       if (isGrid) return;
-      if (e.target.closest('[data-open-modal]')) return;
+      if (e.target.closest('[data-open-modal], a, button')) return;
       if (idx !== activeIndex) {
         goTo(idx);
       }
     });
 
-    // Desktop cursor spotlight (throttled with rAF)
     let rafId = null;
-    card.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || (!card.classList.contains('is-active') && !isGrid)) return;
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        rafId = null;
-      });
-    });
+    card.addEventListener(
+      'pointermove',
+      (e) => {
+        if (
+          isDestroyed ||
+          prefersReducedMotion ||
+          e.pointerType !== 'mouse' ||
+          window.innerWidth < 768 ||
+          (!card.classList.contains('is-active') && !isGrid)
+        ) {
+          return;
+        }
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+          card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+          rafId = null;
+        });
+      },
+      { passive: true }
+    );
 
-    track.appendChild(card);
+    cardFragment.appendChild(card);
 
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'sh-srv-dot';
     dot.setAttribute('aria-label', `Go to ${srv.title}`);
+    dot.setAttribute('aria-selected', 'false');
     dot.addEventListener('click', () => goTo(idx));
-    dotsWrap.appendChild(dot);
+    dotFragment.appendChild(dot);
 
     return card;
   });
 
+  track.appendChild(cardFragment);
+  dotsWrap.appendChild(dotFragment);
+
   const dots = Array.from(dotsWrap.querySelectorAll('.sh-srv-dot'));
 
   /* =========================================
-     04. ADAPTIVE 60FPS COVERFLOW LAYOUT ENGINE
+     4. ADAPTIVE COVERFLOW LAYOUT ENGINE
   ========================================= */
   function getSignedOffset(index, current, len) {
     let diff = index - current;
@@ -373,9 +409,12 @@
   }
 
   function updateCarousel(dragDeltaX = 0) {
+    if (isDestroyed) return;
+
     const vw = window.innerWidth;
     const isMobile = vw < 768;
     const isTablet = vw >= 768 && vw <= 1024;
+    const effectiveDrag = prefersReducedMotion ? 0 : dragDeltaX;
 
     cards.forEach((card, idx) => {
       const offset = getSignedOffset(idx, activeIndex, total);
@@ -383,7 +422,10 @@
       const isCenter = offset === 0;
 
       card.classList.toggle('is-active', isCenter);
-      dots[idx].classList.toggle('is-active', isCenter);
+      if (dots[idx]) {
+        dots[idx].classList.toggle('is-active', isCenter);
+        dots[idx].setAttribute('aria-selected', String(isCenter));
+      }
 
       if (isGrid) {
         card.style.transform = '';
@@ -394,14 +436,13 @@
       }
 
       if (isMobile) {
-        // Lightweight 2D GPU-only translation for locked 60fps on mobile
         if (absOffset > 1) {
           card.style.opacity = '0';
           card.style.pointerEvents = 'none';
           card.style.zIndex = '0';
           card.style.transform = `translate3d(${offset * 105}%, 0, 0) scale(0.92)`;
         } else {
-          const baseTx = offset * (vw * 0.88) + dragDeltaX;
+          const baseTx = Math.round(offset * (vw * 0.88) + effectiveDrag);
           const scale = isCenter ? 1 : 0.92;
           card.style.opacity = isCenter ? '1' : '0.45';
           card.style.pointerEvents = 'auto';
@@ -409,7 +450,6 @@
           card.style.transform = `translate3d(${baseTx}px, 0, 0) scale(${scale})`;
         }
       } else {
-        // Desktop & Tablet 3D Coverflow
         const maxVisible = isTablet ? 1 : 2;
         if (absOffset > maxVisible) {
           card.style.opacity = '0';
@@ -418,7 +458,7 @@
           card.style.transform = `translate3d(${offset * 340}px, 0, -320px) scale(0.72)`;
         } else {
           const spacing = isTablet ? 270 : 330;
-          const tx = offset * spacing + dragDeltaX * 0.65;
+          const tx = Math.round(offset * spacing + effectiveDrag * 0.65);
           const tz = -absOffset * 130;
           const ry = offset * (isTablet ? -14 : -18);
           const scale = isCenter ? 1 : Math.max(0.78, 1 - absOffset * 0.11);
@@ -433,7 +473,7 @@
   }
 
   function goTo(index) {
-    activeIndex = (index + total) % total;
+    activeIndex = ((index % total) + total) % total;
     updateCarousel(0);
   }
 
@@ -441,7 +481,7 @@
   nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
 
   /* =========================================
-     05. TOUCH & POINTER SWIPE SUPPORT
+     5. TOUCH & POINTER SWIPE SUPPORT
   ========================================= */
   let startX = 0;
   let startY = 0;
@@ -458,52 +498,64 @@
     currentDeltaX = 0;
   });
 
-  window.addEventListener('pointermove', (e) => {
-    if (!isPointerDown || isGrid) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!isPointerDown || isGrid || isDestroyed) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
 
-    if (isHorizontalSwipe === null) {
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
-        if (isHorizontalSwipe) {
-          cards.forEach((c) => c.classList.add('is-dragging'));
+      if (isHorizontalSwipe === null) {
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+          isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+          if (isHorizontalSwipe && !prefersReducedMotion) {
+            cards.forEach((c) => c.classList.add('is-dragging'));
+          }
         }
       }
-    }
 
-    if (isHorizontalSwipe) {
-      currentDeltaX = dx;
-      updateCarousel(currentDeltaX);
-    }
-  }, { passive: true });
-
-  window.addEventListener('pointerup', () => {
-    if (!isPointerDown) return;
-    isPointerDown = false;
-    cards.forEach((c) => c.classList.remove('is-dragging'));
-
-    if (isHorizontalSwipe) {
-      const threshold = 48;
-      if (currentDeltaX < -threshold) {
-        goTo(activeIndex + 1);
-      } else if (currentDeltaX > threshold) {
-        goTo(activeIndex - 1);
-      } else {
-        updateCarousel(0);
+      if (isHorizontalSwipe) {
+        currentDeltaX = dx;
+        updateCarousel(currentDeltaX);
       }
-    }
-    currentDeltaX = 0;
-    isHorizontalSwipe = null;
-  });
+    },
+    { signal, passive: true }
+  );
+
+  window.addEventListener(
+    'pointerup',
+    () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      cards.forEach((c) => c.classList.remove('is-dragging'));
+
+      if (isHorizontalSwipe) {
+        const threshold = 48;
+        if (currentDeltaX < -threshold) {
+          goTo(activeIndex + 1);
+        } else if (currentDeltaX > threshold) {
+          goTo(activeIndex - 1);
+        } else {
+          updateCarousel(0);
+        }
+      }
+      currentDeltaX = 0;
+      isHorizontalSwipe = null;
+    },
+    { signal, passive: true }
+  );
 
   /* =========================================
-     06. VIEW SWITCHER & MODAL LOGIC
+     6. VIEW SWITCHER & MODAL LOGIC
   ========================================= */
   viewBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      viewBtns.forEach((b) => b.classList.remove('is-active'));
+      viewBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
       isGrid = btn.dataset.view === 'grid';
       stage.classList.toggle('is-grid', isGrid);
       updateCarousel(0);
@@ -512,18 +564,22 @@
 
   function openServiceModal(idx) {
     const srv = servicesData[idx];
-    if (!srv) return;
-    modalBadge.textContent = `SERVICE ${String(idx + 1).padStart(2, '0')} • ${srv.delivery}`;
+    if (!srv || !modalBackdrop || !modalTitle || !modalDesc || !modalList) return;
+
+    if (modalBadge) {
+      modalBadge.textContent = `SERVICE ${String(idx + 1).padStart(2, '0')} • ${srv.delivery}`;
+    }
     modalTitle.textContent = srv.title;
     modalDesc.textContent = srv.desc;
     modalList.innerHTML = srv.features
-      .map((f) => `<li><i class="fas fa-check-circle"></i><span>${f}</span></li>`)
+      .map((f) => `<li><i class="fas fa-check-circle" aria-hidden="true"></i><span>${escapeHTML(f)}</span></li>`)
       .join('');
     modalBackdrop.classList.add('is-open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
   }
 
   function closeServiceModal() {
+    if (!modalBackdrop) return;
     modalBackdrop.classList.remove('is-open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
   }
@@ -536,23 +592,41 @@
     }
   });
 
-  modalClose.addEventListener('click', closeServiceModal);
-  modalHireBtn.addEventListener('click', closeServiceModal);
-  modalBackdrop.addEventListener('click', (e) => {
+  modalClose?.addEventListener('click', closeServiceModal);
+  modalHireBtn?.addEventListener('click', closeServiceModal);
+  modalBackdrop?.addEventListener('click', (e) => {
     if (e.target === modalBackdrop) closeServiceModal();
   });
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
-      closeServiceModal();
-    }
-  });
+
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape' && modalBackdrop?.classList.contains('is-open')) {
+        closeServiceModal();
+      }
+    },
+    { signal }
+  );
 
   let resizeTimer = null;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => updateCarousel(0), 100);
-  });
+  window.addEventListener(
+    'resize',
+    () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => updateCarousel(0), 110);
+    },
+    { signal, passive: true }
+  );
 
-  // Initial render
+  window.addEventListener(
+    'pagehide',
+    () => {
+      isDestroyed = true;
+      window.clearTimeout(resizeTimer);
+      controller.abort();
+    },
+    { once: true }
+  );
+
   updateCarousel(0);
 })();

@@ -1,6 +1,6 @@
 /* =========================================
    CONTACT SECTION
-   FORM VALIDATION & FEEDBACK
+   FORM VALIDATION & FEEDBACK (OPTIMIZED)
 ========================================= */
 
 (() => {
@@ -9,40 +9,60 @@
     const form = document.getElementById('contact-form');
     const feedback = document.getElementById('form-feedback');
 
-    if (!form || !feedback) return;
+    if (!form || !feedback || form.dataset.initialized === 'true') {
+        return;
+    }
 
     const nameInput = document.getElementById('c-name');
     const emailInput = document.getElementById('c-email');
     const subjectInput = document.getElementById('c-subject');
     const messageInput = document.getElementById('c-message');
 
-    // Check all required fields exist
     if (!nameInput || !emailInput || !subjectInput || !messageInput) {
         return;
     }
 
-    // Show feedback message
-    function showFeedback(message, type = 'success') {
-        feedback.textContent = message;
+    form.dataset.initialized = 'true';
 
-        feedback.style.color =
-            type === 'error' ? '#ff6b6b' : '#35D69A';
+    const fields = [nameInput, emailInput, subjectInput, messageInput];
 
-        feedback.setAttribute('role', 'status');
-        feedback.setAttribute('aria-live', 'polite');
+    function clearFieldStates() {
+        fields.forEach((field) => {
+            field.removeAttribute('aria-invalid');
+        });
     }
 
-    // Basic email validation
+    function showFeedback(message, type = 'success', invalidField = null) {
+        clearFieldStates();
+
+        feedback.textContent = message;
+        feedback.classList.toggle('is-error', type === 'error');
+        feedback.classList.toggle('is-valid', type === 'success');
+        feedback.style.color = type === 'error' ? '#ff6b6b' : '#35D69A';
+        feedback.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        feedback.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+
+        if (invalidField) {
+            invalidField.setAttribute('aria-invalid', 'true');
+            invalidField.focus();
+        }
+    }
+
     function isValidEmail(email) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
 
-    // Clear feedback while typing
-    form.addEventListener('input', () => {
-        feedback.textContent = '';
+    form.addEventListener('input', (event) => {
+        if (event.target instanceof HTMLElement) {
+            event.target.removeAttribute('aria-invalid');
+        }
+
+        if (feedback.textContent) {
+            feedback.textContent = '';
+            feedback.classList.remove('is-error', 'is-valid');
+        }
     });
 
-    // Form Submit
     form.addEventListener('submit', (event) => {
         event.preventDefault();
 
@@ -51,42 +71,43 @@
         const subject = subjectInput.value.trim();
         const message = messageInput.value.trim();
 
-        // Empty field validation
-        if (!name || !email || !subject || !message) {
+        const firstEmpty = [
+            { value: name, el: nameInput },
+            { value: email, el: emailInput },
+            { value: subject, el: subjectInput },
+            { value: message, el: messageInput }
+        ].find((item) => !item.value);
+
+        if (firstEmpty) {
             showFeedback(
                 'Please fill in all fields before sending.',
-                'error'
+                'error',
+                firstEmpty.el
             );
             return;
         }
 
-        // Email validation
         if (!isValidEmail(email)) {
             showFeedback(
                 'Please enter a valid email address.',
-                'error'
+                'error',
+                emailInput
             );
-            emailInput.focus();
             return;
         }
 
-        // Message length validation
         if (message.length < 10) {
             showFeedback(
                 'Your message must contain at least 10 characters.',
-                'error'
+                'error',
+                messageInput
             );
-            messageInput.focus();
             return;
         }
 
-        // Frontend validation passed
         showFeedback(
             'Validation successful! Live email sending is not connected yet.',
             'success'
         );
-
-        console.info('Contact form validation passed.');
     });
-
 })();

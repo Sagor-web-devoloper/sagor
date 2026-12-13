@@ -1,13 +1,11 @@
 /* =========================================================
    MD SAGOR HOSSAIN — PREMIUM HERO SECTION
-   Version: 5.0
-   Design: Dark Purple / Premium / Animated Technology Orbit
+   Version: 6.0 (Clean + Mobile Optimized)
    File: assets/css/sections/hero.css
 ========================================================= */
 
-
 /* =========================================================
-   01. ROOT VARIABLES
+1. ROOT VARIABLES
 ========================================================= */
 
 :root {
@@ -22,9 +20,8 @@
     --hero-bg: #080b12;
 }
 
-
 /* =========================================================
-   02. MAIN SECTION
+02. MAIN SECTION
 ========================================================= */
 
 .hero-section {
@@ -65,7 +62,7 @@
     top: 50%;
     right: -180px;
 
-    transform: translateY(-50%);
+    transform: translate3d(0, -50%, 0);
 
     border-radius: 50%;
 
@@ -76,13 +73,12 @@
         transparent 70%
     );
 
-    filter: blur(25px);
+    filter: blur(24px);
     pointer-events: none;
 }
 
-
 /* =========================================================
-   03. HERO GRID
+03. HERO GRID
 ========================================================= */
 
 .hero-grid {
@@ -95,9 +91,8 @@
     gap: 45px;
 }
 
-
 /* =========================================================
-   04. LEFT CONTENT
+04. LEFT CONTENT
 ========================================================= */
 
 .hero-content {
@@ -107,9 +102,8 @@
     min-width: 0;
 }
 
-
 /* =========================================================
-   05. WELCOME BADGE
+05. WELCOME BADGE
 ========================================================= */
 
 .hero-badge {
@@ -123,7 +117,7 @@
     border: 1px solid rgba(161, 115, 255, 0.28);
     border-radius: 50px;
 
-    background: rgba(115, 70, 195, 0.13);
+    background: rgba(115, 70, 195, 0.14);
 
     color: var(--hero-purple-light);
 
@@ -131,11 +125,11 @@
     font-weight: 800;
     letter-spacing: 1.6px;
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
     box-shadow:
-        0 5px 25px rgba(106, 61, 198, 0.10),
+        0 5px 20px rgba(106, 61, 198, 0.10),
         inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -147,14 +141,13 @@
     border-radius: 50%;
     background: #7fffc0;
 
-    box-shadow: 0 0 12px rgba(127, 255, 192, 0.8);
+    box-shadow: 0 0 10px rgba(127, 255, 192, 0.7);
 
-    animation: heroStatusPulse 2s ease-in-out infinite;
+    animation: heroStatusPulse 2.2s ease-in-out infinite;
 }
 
-
 /* =========================================================
-   06. EYEBROW
+06. EYEBROW
 ========================================================= */
 
 .hero-eyebrow {
@@ -168,9 +161,8 @@
     text-transform: uppercase;
 }
 
-
 /* =========================================================
-   07. MAIN TITLE
+07. MAIN TITLE
 ========================================================= */
 
 .hero-title {
@@ -211,9 +203,8 @@
     -webkit-text-fill-color: transparent;
 }
 
-
 /* =========================================================
-   08. SUBTITLE / TYPING
+08. SUBTITLE / TYPING
 ========================================================= */
 
 .hero-subtitle {
@@ -237,12 +228,11 @@
 
 .cursor-blink {
     color: var(--hero-purple-light);
-    animation: heroCursorBlink 0.85s infinite;
+    animation: heroCursorBlink 0.9s infinite;
 }
 
-
 /* =========================================================
-   09. DESCRIPTION
+09. DESCRIPTION
 ========================================================= */
 
 .hero-desc {
@@ -263,9 +253,8 @@
     font-weight: 700;
 }
 
-
 /* =========================================================
-   10. BUTTONS
+10. BUTTONS
 ========================================================= */
 
 .hero-buttons {
@@ -293,10 +282,10 @@
     text-decoration: none;
 
     transition:
-        transform 0.3s ease,
-        background 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .hero-btn-primary {
@@ -310,13 +299,13 @@
 
     border: 1px solid transparent !important;
 
-    box-shadow: 0 8px 25px rgba(133, 78, 255, 0.28);
+    box-shadow: 0 8px 24px rgba(133, 78, 255, 0.28);
 }
 
 .hero-btn-primary:hover {
     transform: translateY(-4px);
 
-    box-shadow: 0 12px 32px rgba(133, 78, 255, 0.45);
+    box-shadow: 0 12px 30px rgba(133, 78, 255, 0.42);
 }
 
 .hero-btn-secondary {
@@ -350,9 +339,8 @@
     border-color: var(--hero-purple) !important;
 }
 
-
 /* =========================================================
-   11. SOCIAL LINKS
+11. SOCIAL LINKS
 ========================================================= */
 
 .hero-socials {
@@ -382,7 +370,12 @@
     font-weight: 800;
     text-decoration: none;
 
-    transition: all 0.3s ease;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .hero-socials a:hover {
@@ -391,14 +384,13 @@
     background: rgba(145, 90, 255, 0.2);
     border-color: var(--hero-purple);
 
-    box-shadow: 0 0 20px rgba(145, 90, 255, 0.22);
+    box-shadow: 0 0 18px rgba(145, 90, 255, 0.2);
 
     transform: translateY(-4px);
 }
 
-
 /* =========================================================
-   12. STATS
+12. STATS
 ========================================================= */
 
 .hero-stats {
@@ -435,9 +427,81 @@
     letter-spacing: 0.3px;
 }
 
+/* =========================================================
+13. CODING BACKGROUND
+========================================================= */
+
+.hero-code-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    opacity: 0.8;
+}
+
+.hero-code-panel {
+    position: absolute;
+
+    margin: 0;
+    padding: 0;
+
+    color: rgba(105, 204, 230, 0.62);
+
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.9;
+
+    white-space: pre;
+    user-select: none;
+
+    animation: heroCodeGlow 6s ease-in-out infinite alternate;
+}
+
+.hero-code-left {
+    top: 7%;
+    left: 1%;
+
+    transform: rotate(-3deg);
+
+    opacity: 0.65;
+}
+
+.hero-code-right {
+    right: 0;
+    bottom: 9%;
+
+    color: rgba(180, 140, 255, 0.62);
+
+    transform: rotate(2deg);
+
+    opacity: 0.65;
+}
+
+.hero-code-symbol {
+    position: absolute;
+
+    top: 13%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #59e7ff;
+
+    font-family: "Courier New", monospace;
+    font-size: 27px;
+    font-weight: 900;
+
+    text-shadow: 0 0 12px rgba(65, 221, 255, 0.55);
+
+    animation: heroSymbolGlow 3.5s ease-in-out infinite alternate;
+}
 
 /* =========================================================
-   13. RIGHT VISUAL
+14. RIGHT VISUAL
 ========================================================= */
 
 .hero-visual {
@@ -451,9 +515,6 @@
     align-items: center;
     justify-content: center;
 
-    perspective: 1200px;
-    transform-style: preserve-3d;
-
     overflow: visible;
 
     background: radial-gradient(
@@ -463,9 +524,8 @@
     );
 }
 
-
 /* =========================================================
-   14. PURPLE GLOW
+15. PURPLE GLOW
 ========================================================= */
 
 .hero-glow {
@@ -478,26 +538,25 @@
     top: 50%;
     left: 50%;
 
-    transform: translate(-50%, -50%);
+    transform: translate3d(-50%, -50%, 0);
 
     border-radius: 50%;
 
     background: radial-gradient(
         circle,
-        rgba(140, 82, 255, 0.30) 0%,
-        rgba(111, 65, 220, 0.14) 40%,
+        rgba(140, 82, 255, 0.28) 0%,
+        rgba(111, 65, 220, 0.13) 40%,
         transparent 72%
     );
 
-    filter: blur(28px);
+    filter: blur(24px);
     pointer-events: none;
 
     animation: heroGlowPulse 5s ease-in-out infinite alternate;
 }
 
-
 /* =========================================================
-   15. PORTRAIT CONTAINER
+16. PORTRAIT CONTAINER & IMAGE
 ========================================================= */
 
 .hero-ring {
@@ -513,21 +572,13 @@
     justify-content: center;
 
     padding: 0;
-
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-
     overflow: visible;
-    transform-style: preserve-3d;
 
-    animation: heroPortraitFloat 5s ease-in-out infinite alternate;
+    animation: heroPortraitFloat 5.5s ease-in-out infinite alternate;
 }
-
-
-/* =========================================================
-   16. PORTRAIT IMAGE
-========================================================= */
 
 .hero-img {
     position: relative;
@@ -547,9 +598,7 @@
     transform-origin: center 65%;
     transition: transform 0.25s ease-out;
 
-    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.25));
-
-    will-change: transform;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.25));
 
     -webkit-mask-image: linear-gradient(
         to bottom,
@@ -570,11 +619,6 @@
     );
 }
 
-
-/* =========================================================
-   17. PORTRAIT BLUR LAYER
-========================================================= */
-
 .hero-img-blur {
     position: absolute !important;
     inset: 0;
@@ -589,8 +633,8 @@
 
     pointer-events: none;
 
-    filter: blur(16px);
-    opacity: 0.42;
+    filter: blur(12px);
+    opacity: 0.36;
 
     clip-path: inset(65% -8% -5% -8%);
 
@@ -611,19 +655,24 @@
     );
 }
 
-
 /* =========================================================
-   18. TECHNOLOGY ORBIT BADGES
+17. TECHNOLOGY ORBIT / FLOATING BUBBLES
 ========================================================= */
 
 .hero-tech-badges {
     position: absolute;
     inset: 0;
 
-    z-index: 8;
-
     pointer-events: none;
     overflow: visible;
+}
+
+.hero-tech-badges-back {
+    z-index: 2;
+}
+
+.hero-tech-badges-front {
+    z-index: 6;
 }
 
 .hero-tech-badge {
@@ -638,23 +687,40 @@
 
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.97);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(222, 218, 255, 0.94)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
 
     box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.28),
-        0 0 18px rgba(144, 93, 255, 0.18);
+        0 8px 22px rgba(0, 0, 0, 0.25),
+        0 0 14px rgba(144, 93, 255, 0.18),
+        inset 0 2px 5px rgba(255, 255, 255, 0.9);
 
-    will-change: offset-distance;
+    animation:
+        heroOrganicFloat
+        var(--float-duration, 9s)
+        ease-in-out
+        var(--float-delay, 0s)
+        infinite;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 .hero-tech-badge img {
     display: block;
 
-    width: 25px;
-    height: 25px;
+    width: 55%;
+    height: 55%;
 
     object-fit: contain;
+
+    pointer-events: none;
 }
 
 .hero-tech-badge span {
@@ -664,9 +730,16 @@
     font-weight: 900;
 }
 
+.hero-tech-badges-back .hero-tech-badge {
+    opacity: 0.78;
+}
+
+.hero-tech-badges-front .hero-tech-badge {
+    opacity: 1;
+}
 
 /* =========================================================
-   19. FLOATING DEVELOPER CARD
+18. FLOATING DEVELOPER CARD
 ========================================================= */
 
 .hero-floating-card {
@@ -685,16 +758,16 @@
     border: 1px solid rgba(164, 119, 255, 0.28);
     border-radius: 17px;
 
-    background: rgba(23, 18, 39, 0.91);
+    background: rgba(23, 18, 39, 0.92);
 
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
     box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.35),
-        0 0 25px rgba(133, 78, 255, 0.10);
+        0 14px 32px rgba(0, 0, 0, 0.32),
+        0 0 20px rgba(133, 78, 255, 0.10);
 
-    animation: heroCardFloat 4.5s ease-in-out infinite alternate;
+    animation: heroCardFloat 4.8s ease-in-out infinite alternate;
 }
 
 .hero-card-icon {
@@ -720,7 +793,7 @@
     font-size: 17px;
     font-weight: 900;
 
-    box-shadow: 0 0 20px rgba(151, 91, 255, 0.25);
+    box-shadow: 0 0 16px rgba(151, 91, 255, 0.22);
 }
 
 .hero-card-content {
@@ -743,9 +816,8 @@
     font-weight: 600;
 }
 
-
 /* =========================================================
-   20. AVAILABILITY STATUS
+19. AVAILABILITY STATUS
 ========================================================= */
 
 .hero-availability {
@@ -777,9 +849,9 @@
     border-radius: 50%;
     background: #75eab1;
 
-    box-shadow: 0 0 12px rgba(117, 234, 177, 0.7);
+    box-shadow: 0 0 10px rgba(117, 234, 177, 0.65);
 
-    animation: heroStatusPulse 2s ease-in-out infinite;
+    animation: heroStatusPulse 2.2s ease-in-out infinite;
 }
 
 .availability-orbit {
@@ -793,12 +865,11 @@
     border: 1px solid rgba(117, 234, 177, 0.35);
     border-radius: 50%;
 
-    animation: availabilityOrbit 3s linear infinite;
+    animation: availabilityOrbit 3.2s linear infinite;
 }
 
-
 /* =========================================================
-   21. ANIMATIONS
+20. ANIMATIONS
 ========================================================= */
 
 @keyframes heroStatusPulse {
@@ -826,32 +897,32 @@
 @keyframes heroGlowPulse {
     from {
         opacity: 0.65;
-        transform: translate(-50%, -50%) scale(0.94);
+        transform: translate3d(-50%, -50%, 0) scale(0.95);
     }
 
     to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.08);
+        opacity: 0.95;
+        transform: translate3d(-50%, -50%, 0) scale(1.06);
     }
 }
 
 @keyframes heroPortraitFloat {
     from {
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 
     to {
-        transform: translateY(-9px);
+        transform: translate3d(0, -8px, 0);
     }
 }
 
 @keyframes heroCardFloat {
     from {
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 
     to {
-        transform: translateY(-12px);
+        transform: translate3d(0, -10px, 0);
     }
 }
 
@@ -867,9 +938,48 @@
     }
 }
 
+@keyframes heroCodeGlow {
+    from {
+        opacity: 0.45;
+    }
+
+    to {
+        opacity: 0.75;
+    }
+}
+
+@keyframes heroSymbolGlow {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heroOrganicFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    25% {
+        translate: var(--drift-x, 12px) 0;
+    }
+
+    50% {
+        translate:
+            var(--drift-x, 12px)
+            var(--drift-y, -15px);
+    }
+
+    75% {
+        translate: 0 var(--drift-y, -15px);
+    }
+}
 
 /* =========================================================
-   22. LARGE DESKTOP
+21. LARGE DESKTOP & LAPTOP
 ========================================================= */
 
 @media (min-width: 1441px) {
@@ -881,11 +991,6 @@
         font-size: 82px;
     }
 }
-
-
-/* =========================================================
-   23. LAPTOP
-========================================================= */
 
 @media (max-width: 1200px) {
     .hero-grid {
@@ -912,9 +1017,8 @@
     }
 }
 
-
 /* =========================================================
-   24. TABLET
+22. TABLET & MOBILE PERFORMANCE
 ========================================================= */
 
 @media (max-width: 850px) {
@@ -980,13 +1084,52 @@
     .hero-tech-badge {
         width: 42px;
         height: 42px;
+        animation-duration: calc(var(--float-duration, 9s) * 1.15);
+    }
+
+    .hero-code-panel {
+        font-size: 8px;
+        opacity: 0.42;
+    }
+
+    .hero-code-left {
+        left: 0;
+    }
+
+    .hero-code-right {
+        right: 0;
+    }
+
+    .hero-code-symbol {
+        top: 8%;
+        font-size: 22px;
     }
 }
 
+@media (max-width: 767px) {
+    .hero-section::before,
+    .hero-glow,
+    .hero-img-blur {
+        display: none;
+    }
 
-/* =========================================================
-   25. MOBILE
-========================================================= */
+    .hero-badge,
+    .hero-floating-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .hero-floating-card {
+        background: rgba(23, 18, 39, 0.97);
+    }
+
+    .hero-ring,
+    .hero-floating-card,
+    .hero-tech-badge,
+    .availability-orbit {
+        animation: none;
+    }
+}
 
 @media (max-width: 600px) {
     .hero-section {
@@ -1069,13 +1212,17 @@
     }
 
     .hero-tech-badge {
-        width: 36px;
-        height: 36px;
+        width: 36px !important;
+        height: 36px !important;
     }
 
     .hero-tech-badge img {
         width: 20px;
         height: 20px;
+    }
+
+    .hero-tech-badges-back .hero-tech-badge {
+        opacity: 0.7;
     }
 
     .hero-floating-card {
@@ -1106,11 +1253,32 @@
         font-size: 8px;
         letter-spacing: 1.4px;
     }
+
+    .hero-code-background {
+        opacity: 0.48;
+    }
+
+    .hero-code-panel {
+        font-size: 6px;
+        line-height: 1.7;
+    }
+
+    .hero-code-left {
+        top: 3%;
+    }
+
+    .hero-code-right {
+        bottom: 5%;
+    }
+
+    .hero-code-symbol {
+        top: 5%;
+        font-size: 19px;
+    }
 }
 
-
 /* =========================================================
-   26. SMALL MOBILE
+23. SMALL MOBILE
 ========================================================= */
 
 @media (max-width: 380px) {
@@ -1142,9 +1310,8 @@
     }
 }
 
-
 /* =========================================================
-   27. REDUCED MOTION
+24. REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1154,6 +1321,7 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 
     .hero-img-blur {
@@ -1162,382 +1330,5 @@
 
     .hero-img {
         transform: none !important;
-        transition: none !important;
-    }
-}
-
-
-/* =========================================
-   ULTRA SMOOTH FLOATING BUBBLES
-========================================= */
-
-.hero-tech-badge {
-    position: absolute;
-
-    width: 46px;
-    height: 46px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.97);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.25),
-        0 0 18px rgba(144, 93, 255, 0.16);
-
-    /* Smooth floating */
-    animation: bubbleFloat 5s ease-in-out infinite;
-
-    will-change: transform;
-    backface-visibility: hidden;
-}
-
-.hero-tech-badge:nth-child(2n) {
-    animation-duration: 6s;
-}
-
-.hero-tech-badge:nth-child(3n) {
-    animation-duration: 7s;
-}
-
-@keyframes bubbleFloat {
-    0%, 100% {
-        translate: 0 0;
-    }
-
-    50% {
-        translate: 0 -9px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-tech-badge {
-        animation: none !important;
-    }
-}
-
-
-/* =========================================================
-   HERO V6 — CODING BACKGROUND + ORGANIC FLOATING BUBBLES
-========================================================= */
-
-/* =========================================
-   01. CODING BACKGROUND
-========================================= */
-
-.hero-code-background {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-
-    overflow: hidden;
-    pointer-events: none;
-
-    opacity: 0.82;
-}
-
-.hero-code-panel {
-    position: absolute;
-
-    margin: 0;
-    padding: 0;
-
-    color: rgba(105, 204, 230, 0.62);
-
-    font-family: "Courier New", monospace;
-    font-size: 9px;
-    font-weight: 500;
-    line-height: 1.9;
-
-    white-space: pre;
-    user-select: none;
-
-    text-shadow: 0 0 10px rgba(61, 197, 255, 0.15);
-
-    animation: heroCodeGlow 6s ease-in-out infinite alternate;
-}
-
-.hero-code-left {
-    top: 7%;
-    left: 1%;
-
-    transform: rotate(-3deg);
-
-    opacity: 0.65;
-}
-
-.hero-code-right {
-    right: 0;
-    bottom: 9%;
-
-    color: rgba(180, 140, 255, 0.62);
-
-    transform: rotate(2deg);
-
-    opacity: 0.65;
-}
-
-.hero-code-symbol {
-    position: absolute;
-
-    top: 13%;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    color: #59e7ff;
-
-    font-family: "Courier New", monospace;
-    font-size: 27px;
-    font-weight: 900;
-
-    text-shadow:
-        0 0 10px rgba(65, 221, 255, 0.8),
-        0 0 30px rgba(65, 221, 255, 0.4);
-
-    animation: heroSymbolGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes heroCodeGlow {
-    from {
-        opacity: 0.42;
-    }
-
-    to {
-        opacity: 0.78;
-    }
-}
-
-@keyframes heroSymbolGlow {
-    from {
-        opacity: 0.65;
-        filter: brightness(0.9);
-    }
-
-    to {
-        opacity: 1;
-        filter: brightness(1.3);
-    }
-}
-
-
-/* =========================================
-   02. FRONT / BACK BUBBLE LAYERS
-========================================= */
-
-.hero-tech-badges {
-    position: absolute;
-    inset: 0;
-
-    pointer-events: none;
-    overflow: visible;
-}
-
-.hero-tech-badges-back {
-    z-index: 2;
-}
-
-.hero-ring {
-    position: relative;
-    z-index: 3;
-}
-
-.hero-tech-badges-front {
-    z-index: 6;
-}
-
-
-/* =========================================
-   03. PREMIUM TECH BUBBLES
-========================================= */
-
-.hero-tech-badge {
-    position: absolute;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.98),
-            rgba(222, 218, 255, 0.94)
-        );
-
-    border: 1px solid rgba(255, 255, 255, 0.85);
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.28),
-        0 0 16px rgba(144, 93, 255, 0.20),
-        inset 0 2px 5px rgba(255, 255, 255, 0.9);
-
-    /* Independent smooth floating */
-    animation:
-        heroOrganicFloat
-        var(--float-duration, 9s)
-        ease-in-out
-        var(--float-delay, 0s)
-        infinite;
-
-    will-change: translate;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-
-    transform: translateZ(0);
-}
-
-.hero-tech-badge img {
-    display: block;
-
-    width: 55%;
-    height: 55%;
-
-    object-fit: contain;
-
-    pointer-events: none;
-}
-
-.hero-tech-badge span {
-    color: #171323;
-
-    font-size: 11px;
-    font-weight: 900;
-}
-
-
-/* =========================================
-   04. NATURAL FLOATING MOTION
-========================================= */
-    
-@keyframes heroOrganicFloat {
-    0%, 100% {
-        translate: 0 0;
-    }
-
-    25% {
-        translate: var(--drift-x, 12px) 0;
-    }
-
-    50% {
-        translate:
-            var(--drift-x, 12px)
-            var(--drift-y, -15px);
-    }
-
-    75% {
-        translate: 0 var(--drift-y, -15px);
-    }
-}
-
-
-/* =========================================
-   05. LAYER DEPTH
-========================================= */
-
-.hero-tech-badges-back .hero-tech-badge {
-    opacity: 0.78;
-
-    filter: blur(0.3px);
-
-    box-shadow:
-        0 5px 18px rgba(0, 0, 0, 0.22),
-        0 0 12px rgba(144, 93, 255, 0.14);
-}
-
-.hero-tech-badges-front .hero-tech-badge {
-    opacity: 1;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.28),
-        0 0 18px rgba(144, 93, 255, 0.22),
-        inset 0 2px 5px rgba(255, 255, 255, 0.9);
-}
-
-
-/* =========================================
-   06. MOBILE ADJUSTMENTS
-========================================= */
-
-@media (max-width: 850px) {
-    .hero-code-panel {
-        font-size: 8px;
-        opacity: 0.42;
-    }
-
-    .hero-code-left {
-        left: 0;
-    }
-
-    .hero-code-right {
-        right: 0;
-    }
-
-    .hero-code-symbol {
-        top: 8%;
-        font-size: 22px;
-    }
-
-    .hero-tech-badge {
-        animation-duration:
-            calc(var(--float-duration, 9s) * 1.15);
-    }
-}
-
-@media (max-width: 600px) {
-    .hero-code-background {
-        opacity: 0.48;
-    }
-
-    .hero-code-panel {
-        font-size: 6px;
-        line-height: 1.7;
-    }
-
-    .hero-code-left {
-        top: 3%;
-    }
-
-    .hero-code-right {
-        bottom: 5%;
-    }
-
-    .hero-code-symbol {
-        top: 5%;
-        font-size: 19px;
-    }
-
-    .hero-tech-badge {
-        width: 36px !important;
-        height: 36px !important;
-    }
-
-    .hero-tech-badge img {
-        width: 20px;
-        height: 20px;
-    }
-
-    .hero-tech-badges-back .hero-tech-badge {
-        opacity: 0.7;
-    }
-}
-
-
-/* =========================================
-   07. REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-tech-badge,
-    .hero-code-panel,
-    .hero-code-symbol {
-        animation: none !important;
     }
 }

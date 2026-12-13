@@ -1,21 +1,21 @@
 /* =========================================================
    MD SAGOR HOSSAIN — FUTURISTIC FLOWING WAVE BACKGROUND
-   File: js/sections/background.js
+   File: js/sections/background.js (Mobile Optimized)
 ========================================================= */
 
 (() => {
     "use strict";
 
     /* =========================================
-       01. ELEMENTS & INITIALIZATION
+       1. ELEMENTS & INITIALIZATION
     ========================================= */
 
     const bgLayer = document.querySelector(".bg-layer");
     const canvas = document.getElementById("particle-canvas");
 
-    if (!bgLayer || !canvas) return;
-
-    if (bgLayer.dataset.initialized === "true") return;
+    if (!bgLayer || !canvas || bgLayer.dataset.initialized === "true") {
+        return;
+    }
 
     const ctx = canvas.getContext("2d", { alpha: true });
 
@@ -23,44 +23,35 @@
 
     bgLayer.dataset.initialized = "true";
 
-    const motionQuery = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const mobile = window.innerWidth <= 768;
+    const PALETTE = [
+        "#00D9FF",
+        "#168BFF",
+        "#7357FF",
+        "#A855F7",
+        "#D5F5FF"
+    ];
 
-    const CONFIG = {
-        particleCount: mobile ? 35 : 75,
-        connectionDistance: mobile ? 85 : 125,
-
-        colors: [
-            "#00D9FF",
-            "#168BFF",
-            "#7357FF",
-            "#A855F7",
-            "#D5F5FF"
-        ],
-
-        mouseInfluence: 12
-    };
+    const MOUSE_INFLUENCE = 12;
 
     let width = 0;
     let height = 0;
+    let isMobile = window.innerWidth <= 768;
+    let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
 
-    let dpr = Math.min(
-        window.devicePixelRatio || 1,
-        1.5
-    );
+    let particleCount = isMobile ? 28 : 70;
+    let connectionDistance = isMobile ? 75 : 120;
+    let maxDistanceSq = connectionDistance * connectionDistance;
 
     let particles = [];
     let animationFrame = null;
     let previousTime = 0;
     let visible = !document.hidden;
-
     let reducedMotion = motionQuery.matches;
 
     /* =========================================
-       02. MOUSE PARALLAX
+       2. MOUSE PARALLAX (DESKTOP / POINTER)
     ========================================= */
 
     const mouse = {
@@ -70,13 +61,16 @@
         targetY: 0
     };
 
-    window.addEventListener("pointermove", (event) => {
-        mouse.targetX =
-            (event.clientX / width - 0.5) * 2;
+    window.addEventListener(
+        "pointermove",
+        (event) => {
+            if (isMobile || !width || !height) return;
 
-        mouse.targetY =
-            (event.clientY / height - 0.5) * 2;
-    }, { passive: true });
+            mouse.targetX = (event.clientX / width - 0.5) * 2;
+            mouse.targetY = (event.clientY / height - 0.5) * 2;
+        },
+        { passive: true }
+    );
 
     window.addEventListener("pointerleave", () => {
         mouse.targetX = 0;
@@ -84,17 +78,22 @@
     });
 
     /* =========================================
-       03. CANVAS RESIZE
+       3. CANVAS RESIZE
     ========================================= */
 
-    function resize() {
+    function updateViewportMetrics() {
         width = window.innerWidth;
         height = window.innerHeight;
+        isMobile = width <= 768;
 
-        dpr = Math.min(
-            window.devicePixelRatio || 1,
-            1.5
-        );
+        dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+        particleCount = isMobile ? 28 : 70;
+        connectionDistance = isMobile ? 75 : 120;
+        maxDistanceSq = connectionDistance * connectionDistance;
+    }
+
+    function resize() {
+        updateViewportMetrics();
 
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
@@ -106,204 +105,156 @@
     }
 
     /* =========================================
-       04. CREATE PARTICLES
+       4. CREATE PARTICLES
     ========================================= */
 
     function createParticles() {
         particles = [];
 
-        for (let i = 0; i < CONFIG.particleCount; i++) {
-            const color = CONFIG.colors[
-                Math.floor(Math.random() * CONFIG.colors.length)
-            ];
+        for (let i = 0; i < particleCount; i++) {
+            const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+            const x = Math.random() * width;
+            const y = Math.random() * height;
 
             particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-
-                baseX: Math.random() * width,
-                baseY: Math.random() * height,
-
-                radius: Math.random() * 1.6 + 0.5,
-
-                alpha: Math.random() * 0.55 + 0.2,
-
+                x,
+                y,
+                displayX: x,
+                displayY: y,
+                radius: Math.random() * 1.5 + 0.5,
+                alpha: Math.random() * 0.5 + 0.2,
                 speedX: (Math.random() - 0.5) * 0.22,
                 speedY: (Math.random() - 0.5) * 0.18,
-
                 phase: Math.random() * Math.PI * 2,
-
-                pulseSpeed: Math.random() * 0.0015 + 0.0005,
-
+                pulseSpeed: Math.random() * 0.0014 + 0.0005,
                 color
             });
         }
     }
 
     /* =========================================
-       05. PARTICLE MOVEMENT
+       5. PARTICLE MOVEMENT
     ========================================= */
 
     function updateParticles(delta, time) {
         const movement = Math.min(delta, 40) / 16.67;
+        const waveX = time * 0.00035;
+        const waveY = time * 0.0003;
+        const amplitude = isMobile ? 4 : 7;
 
-        particles.forEach(particle => {
-            particle.x += particle.speedX * movement;
-            particle.y += particle.speedY * movement;
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
 
-            particle.phase += particle.pulseSpeed * delta;
+            p.x += p.speedX * movement;
+            p.y += p.speedY * movement;
+            p.phase += p.pulseSpeed * delta;
 
-            /* Wrap around screen */
+            if (p.x < -10) p.x = width + 10;
+            else if (p.x > width + 10) p.x = -10;
 
-            if (particle.x < -10) particle.x = width + 10;
-            if (particle.x > width + 10) particle.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            else if (p.y > height + 10) p.y = -10;
 
-            if (particle.y < -10) particle.y = height + 10;
-            if (particle.y > height + 10) particle.y = -10;
-
-            /* Subtle organic movement */
-
-            particle.displayX =
-                particle.x +
-                Math.sin(time * 0.00035 + particle.phase) * 7;
-
-            particle.displayY =
-                particle.y +
-                Math.cos(time * 0.0003 + particle.phase) * 7;
-        });
+            p.displayX = p.x + Math.sin(waveX + p.phase) * amplitude;
+            p.displayY = p.y + Math.cos(waveY + p.phase) * amplitude;
+        }
     }
 
     /* =========================================
-       06. PARTICLE CONNECTIONS
+       6. PARTICLE CONNECTIONS (BATCHED)
     ========================================= */
 
     function drawConnections() {
-        const maxDistance = CONFIG.connectionDistance;
+        ctx.save();
+        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = "#38BDF8";
 
         for (let i = 0; i < particles.length; i++) {
             const a = particles[i];
 
             for (let j = i + 1; j < particles.length; j++) {
                 const b = particles[j];
-
                 const dx = a.displayX - b.displayX;
                 const dy = a.displayY - b.displayY;
+                const distSq = dx * dx + dy * dy;
 
-                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distSq > maxDistanceSq) continue;
 
-                if (distance > maxDistance) continue;
-
-                const opacity =
-                    (1 - distance / maxDistance) * 0.12;
-
-                ctx.save();
-
-                ctx.globalAlpha = opacity;
-
-                const gradient = ctx.createLinearGradient(
-                    a.displayX,
-                    a.displayY,
-                    b.displayX,
-                    b.displayY
-                );
-
-                gradient.addColorStop(0, "#00D9FF");
-                gradient.addColorStop(1, "#A855F7");
-
-                ctx.strokeStyle = gradient;
-                ctx.lineWidth = 0.7;
+                const distance = Math.sqrt(distSq);
+                ctx.globalAlpha = (1 - distance / connectionDistance) * 0.12;
 
                 ctx.beginPath();
                 ctx.moveTo(a.displayX, a.displayY);
                 ctx.lineTo(b.displayX, b.displayY);
                 ctx.stroke();
-
-                ctx.restore();
             }
         }
+
+        ctx.restore();
     }
 
     /* =========================================
-       07. GLOW PARTICLES
+       7. GLOW PARTICLES
     ========================================= */
 
-    function drawParticles(time) {
-        particles.forEach(particle => {
-            const pulse = reducedMotion
-                ? 1
-                : 0.65 + Math.sin(particle.phase) * 0.35;
+    function drawParticles() {
+        ctx.save();
 
-            const alpha = particle.alpha * pulse;
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const pulse = reducedMotion ? 1 : 0.65 + Math.sin(p.phase) * 0.35;
 
-            ctx.save();
+            ctx.globalAlpha = p.alpha * pulse;
+            ctx.fillStyle = p.color;
 
-            ctx.globalAlpha = alpha;
-
-            ctx.fillStyle = particle.color;
-
-            ctx.shadowColor = particle.color;
-            ctx.shadowBlur = particle.radius * 8;
+            if (!isMobile) {
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = p.radius * 7;
+            }
 
             ctx.beginPath();
-
-            ctx.arc(
-                particle.displayX ?? particle.x,
-                particle.displayY ?? particle.y,
-                particle.radius,
-                0,
-                Math.PI * 2
-            );
-
+            ctx.arc(p.displayX, p.displayY, p.radius, 0, Math.PI * 2);
             ctx.fill();
+        }
 
-            ctx.restore();
-        });
+        ctx.restore();
     }
 
     /* =========================================
-       08. BRIGHT LIGHT POINTS
+       8. BRIGHT LIGHT POINTS
     ========================================= */
 
     function drawLightPoints(time) {
-        particles.forEach((particle, index) => {
-            if (index % 9 !== 0) return;
+        if (isMobile) return;
 
-            const x = particle.displayX ?? particle.x;
-            const y = particle.displayY ?? particle.y;
+        ctx.save();
+        ctx.fillStyle = "#B9F7FF";
 
+        for (let i = 0; i < particles.length; i += 9) {
+            const p = particles[i];
             const pulse = reducedMotion
                 ? 1
-                : 0.5 + Math.sin(
-                    time * 0.001 + particle.phase
-                ) * 0.5;
-
-            const radius = 2.2 * pulse;
-
-            ctx.save();
+                : 0.5 + Math.sin(time * 0.001 + p.phase) * 0.5;
+            const radius = 2.1 * pulse;
 
             ctx.globalAlpha = 0.55 * pulse;
-
-            ctx.fillStyle = "#B9F7FF";
-
-            ctx.shadowColor = particle.color;
-            ctx.shadowBlur = 18;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 16;
 
             ctx.beginPath();
-            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.arc(p.displayX, p.displayY, radius, 0, Math.PI * 2);
             ctx.fill();
 
-            /* Horizontal light flare */
-
+            ctx.shadowBlur = 0;
             ctx.globalAlpha = 0.25 * pulse;
+            ctx.fillRect(p.displayX - 7, p.displayY - 0.5, 14, 1);
+        }
 
-            ctx.fillRect(x - 7, y - 0.5, 14, 1);
-
-            ctx.restore();
-        });
+        ctx.restore();
     }
 
     /* =========================================
-       09. MAIN RENDER
+       9. MAIN RENDER
     ========================================= */
 
     function render(time) {
@@ -312,30 +263,25 @@
             return;
         }
 
-        const delta = previousTime
-            ? Math.min(time - previousTime, 40)
-            : 16.67;
-
+        const delta = previousTime ? Math.min(time - previousTime, 40) : 16.67;
         previousTime = time;
 
         ctx.clearRect(0, 0, width, height);
 
-        /* Smooth mouse movement */
-
-        mouse.x += (mouse.targetX - mouse.x) * 0.025;
-        mouse.y += (mouse.targetY - mouse.y) * 0.025;
+        if (!isMobile) {
+            mouse.x += (mouse.targetX - mouse.x) * 0.025;
+            mouse.y += (mouse.targetY - mouse.y) * 0.025;
+        } else {
+            mouse.x = 0;
+            mouse.y = 0;
+        }
 
         ctx.save();
-
-        ctx.translate(
-            mouse.x * CONFIG.mouseInfluence,
-            mouse.y * CONFIG.mouseInfluence
-        );
+        ctx.translate(mouse.x * MOUSE_INFLUENCE, mouse.y * MOUSE_INFLUENCE);
 
         updateParticles(delta, time);
-
         drawConnections();
-        drawParticles(time);
+        drawParticles();
         drawLightPoints(time);
 
         ctx.restore();
@@ -350,13 +296,13 @@
     function renderStatic() {
         ctx.clearRect(0, 0, width, height);
 
-        particles.forEach(particle => {
-            particle.displayX = particle.x;
-            particle.displayY = particle.y;
-        });
+        for (let i = 0; i < particles.length; i++) {
+            particles[i].displayX = particles[i].x;
+            particles[i].displayY = particles[i].y;
+        }
 
         drawConnections();
-        drawParticles(0);
+        drawParticles();
         drawLightPoints(0);
     }
 
@@ -373,7 +319,6 @@
         if (animationFrame !== null) return;
 
         previousTime = 0;
-
         animationFrame = requestAnimationFrame(render);
     }
 
@@ -385,12 +330,11 @@
     }
 
     /* =========================================
-       12. REDUCED MOTION CHANGE
+       12. EVENTS & LIFECYCLE
     ========================================= */
 
     function handleMotionChange(event) {
         reducedMotion = event.matches;
-
         stop();
 
         if (reducedMotion) {
@@ -401,17 +345,10 @@
     }
 
     if (motionQuery.addEventListener) {
-        motionQuery.addEventListener(
-            "change",
-            handleMotionChange
-        );
+        motionQuery.addEventListener("change", handleMotionChange);
     } else {
         motionQuery.addListener(handleMotionChange);
     }
-
-    /* =========================================
-       13. VISIBILITY CONTROL
-    ========================================= */
 
     document.addEventListener("visibilitychange", () => {
         visible = !document.hidden;
@@ -423,40 +360,37 @@
         }
     });
 
-    /* =========================================
-       14. RESIZE CONTROL
-    ========================================= */
-
     let resizeTimer = null;
 
-    window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
+    window.addEventListener(
+        "resize",
+        () => {
+            clearTimeout(resizeTimer);
 
-        resizeTimer = setTimeout(() => {
-            resize();
-            createParticles();
+            resizeTimer = setTimeout(() => {
+                resize();
+                createParticles();
 
-            if (reducedMotion) {
-                renderStatic();
-            }
-        }, 120);
-
-    }, { passive: true });
-
-    /* =========================================
-       15. PAGE LIFECYCLE
-    ========================================= */
+                if (reducedMotion) {
+                    renderStatic();
+                } else if (visible) {
+                    stop();
+                    start();
+                }
+            }, 140);
+        },
+        { passive: true }
+    );
 
     window.addEventListener("pagehide", stop);
 
     window.addEventListener("pageshow", () => {
         visible = !document.hidden;
-
         if (visible) start();
     });
 
     /* =========================================
-       16. INITIALIZE
+       13. INITIALIZE
     ========================================= */
 
     resize();
@@ -467,5 +401,4 @@
     } else {
         start();
     }
-
 })();

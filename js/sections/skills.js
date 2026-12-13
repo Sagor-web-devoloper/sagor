@@ -1,6 +1,9 @@
 (() => {
+  'use strict';
+
   const section = document.getElementById('skills');
-  if (!section) return;
+  if (!section || section.dataset.initialized === 'true') return;
+  section.dataset.initialized = 'true';
 
   const tabsContainer = document.getElementById('skills-filter-tabs');
   const universe = document.getElementById('shOrbUniverse');
@@ -8,14 +11,32 @@
 
   if (!tabsContainer || !universe || !inspector) return;
 
+  const controller = new AbortController();
+  const { signal } = controller;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileView = () => window.innerWidth <= 767;
+
+  const escapeHTML = (value) =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char]));
+
   // Hide or remove inner/stray ring lines around the central core photo
-  universe.querySelectorAll('.sh-orb-ring-deco, .sh-orb-empty-ring, .sh-orb-ring-1').forEach((el) => el.remove());
+  universe
+    .querySelectorAll('.sh-orb-ring-deco, .sh-orb-empty-ring, .sh-orb-ring-1')
+    .forEach((el) => el.remove());
+
   universe.querySelectorAll('svg circle, svg ellipse').forEach((shape, index) => {
     const r = Number(shape.getAttribute('r') || shape.getAttribute('rx') || 0);
     if (index === 0 || (r > 0 && r < 140)) {
       shape.style.display = 'none';
     }
   });
+
   const firstRing = universe.querySelector('.sh-orb-ring');
   if (firstRing) firstRing.style.display = 'none';
 
@@ -92,21 +113,25 @@
 
   const totalSkills = 30;
   tabsContainer.innerHTML = `
-    <button type="button" class="sh-orb-tab is-active" data-filter="all">All (${totalSkills})</button>
-    ${categories.map((c) => `<button type="button" class="sh-orb-tab" data-filter="${c.id}">${c.title.split(' ')[0]}</button>`).join('')}
+    <button type="button" class="sh-orb-tab is-active" data-filter="all" aria-pressed="true">All (${totalSkills})</button>
+    ${categories
+      .map(
+        (c) =>
+          `<button type="button" class="sh-orb-tab" data-filter="${escapeHTML(c.id)}" aria-pressed="false">${escapeHTML(c.title.split(' ')[0])}</button>`
+      )
+      .join('')}
   `;
 
-  // Enlarged core avatar without duplicate text overlay
   const coreEl = universe.querySelector('.sh-orb-core');
   if (coreEl) {
     coreEl.innerHTML = `
-      <img src="images/core-avatar.png" alt="Md. Sagor Hossain" class="sh-orb-core-img" />
+      <img src="images/core-avatar.png" alt="Md. Sagor Hossain" class="sh-orb-core-img" loading="eager" decoding="async" />
     `;
   }
 
-  // Spread nodes evenly across 2 balanced rings
   const orbitalNodes = [];
   let flatIdx = 0;
+
   categories.forEach((cat) => {
     cat.skills.forEach((sk) => {
       orbitalNodes.push({
@@ -133,18 +158,27 @@
   let selectedIndex = orbitalNodes.findIndex((n) => n.short === 'WordPress');
   if (selectedIndex < 0) selectedIndex = 0;
 
+  let isPaused = false;
+  let isVisible = false;
+  let isDestroyed = false;
+  let orbitOffset = 0;
+  let lastTime = performance.now();
+  let rafId = null;
+
   function renderInspector(node) {
     const cat = categories.find((c) => c.id === node.catId);
+    if (!cat) return;
+
     inspector.innerHTML = `
       <div class="sh-ins-kicker">SKILL INSPECTOR</div>
       <div class="sh-ins-cat-row">
-        <h3 class="sh-ins-cat-title"><span>${node.catNum} /</span> ${node.catTitle}</h3>
-        <span class="sh-ins-cat-icon"><i class="${node.catIcon}"></i></span>
+        <h3 class="sh-ins-cat-title"><span>${escapeHTML(node.catNum)} /</span> ${escapeHTML(node.catTitle)}</h3>
+        <span class="sh-ins-cat-icon"><i class="${escapeHTML(node.catIcon)}" aria-hidden="true"></i></span>
       </div>
 
       <div class="sh-ins-skill-head">
-        <h4 class="sh-ins-skill-name">${node.name}</h4>
-        <span class="sh-ins-skill-level">— ${node.level}% ${node.status}</span>
+        <h4 class="sh-ins-skill-name">${escapeHTML(node.name)}</h4>
+        <span class="sh-ins-skill-level">— ${escapeHTML(node.level)}% ${escapeHTML(node.status)}</span>
       </div>
 
       <div class="sh-ins-bar-track">
@@ -152,33 +186,35 @@
       </div>
 
       <div class="sh-ins-pills">
-        ${node.tags.map((t) => `<span class="sh-ins-pill">${t}</span>`).join('')}
+        ${node.tags.map((t) => `<span class="sh-ins-pill">${escapeHTML(t)}</span>`).join('')}
       </div>
 
       <div class="sh-ins-pills" style="margin-bottom:16px;">
         ${cat.skills
           .map(
             (s) => `
-          <button type="button" class="sh-ins-pill ${s.name === node.name ? 'is-active' : ''}" data-skill-name="${s.name}">
-            ${s.short} (${s.level}%)
+          <button type="button" class="sh-ins-pill ${s.name === node.name ? 'is-active' : ''}" data-skill-name="${escapeHTML(s.name)}">
+            ${escapeHTML(s.short)} (${escapeHTML(s.level)}%)
           </button>`
           )
           .join('')}
       </div>
 
       <div class="sh-ins-footer">
-        <i class="fas fa-info-circle"></i>
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
         <span><strong>Interactive Mode:</strong> Click or hover any orbital node to inspect tech stack details.</span>
       </div>
     `;
-
-    inspector.querySelectorAll('[data-skill-name]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = orbitalNodes.findIndex((n) => n.name === btn.dataset.skillName);
-        if (idx >= 0) selectNode(idx);
-      });
-    });
   }
+
+  inspector.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-skill-name]');
+    if (!btn) return;
+    const idx = orbitalNodes.findIndex((n) => n.name === btn.dataset.skillName);
+    if (idx >= 0) selectNode(idx);
+  });
+
+  const nodeFragment = document.createDocumentFragment();
 
   const nodeElements = orbitalNodes.map((node, idx) => {
     const btn = document.createElement('button');
@@ -188,24 +224,35 @@
     btn.setAttribute('aria-label', `${node.short} - ${node.level}%`);
 
     btn.innerHTML = `
-      <span class="sh-orb-node-icon"><i class="${node.icon}"></i></span>
-      <span class="sh-orb-node-tag">${node.short} - ${node.level}%</span>
+      <span class="sh-orb-node-icon"><i class="${escapeHTML(node.icon)}" aria-hidden="true"></i></span>
+      <span class="sh-orb-node-tag">${escapeHTML(node.short)} - ${escapeHTML(node.level)}%</span>
     `;
 
     btn.addEventListener('click', () => selectNode(idx));
-    btn.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
-        isPaused = true;
-        selectNode(idx);
-      }
-    });
-    btn.addEventListener('pointerleave', () => {
-      isPaused = false;
-    });
+    btn.addEventListener(
+      'pointerenter',
+      (e) => {
+        if (e.pointerType === 'mouse' && !isMobileView()) {
+          isPaused = true;
+          selectNode(idx);
+        }
+      },
+      { passive: true }
+    );
+    btn.addEventListener(
+      'pointerleave',
+      () => {
+        isPaused = false;
+        syncLoopState();
+      },
+      { passive: true }
+    );
 
-    universe.appendChild(btn);
+    nodeFragment.appendChild(btn);
     return btn;
   });
+
+  universe.appendChild(nodeFragment);
 
   function selectNode(idx) {
     selectedIndex = idx;
@@ -215,11 +262,15 @@
 
   renderInspector(orbitalNodes[selectedIndex]);
 
-  const tabs = tabsContainer.querySelectorAll('.sh-orb-tab');
+  const tabs = Array.from(tabsContainer.querySelectorAll('.sh-orb-tab'));
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      tabs.forEach((t) => t.classList.remove('is-active'));
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-pressed', 'false');
+      });
       tab.classList.add('is-active');
+      tab.setAttribute('aria-pressed', 'true');
       const filter = tab.dataset.filter;
 
       let firstMatch = -1;
@@ -235,19 +286,25 @@
     });
   });
 
-  let isPaused = false;
-  let isVisible = false;
-  let orbitOffset = 0;
-  let lastTime = performance.now();
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   function positionNodes() {
     const w = universe.clientWidth;
     const h = universe.clientHeight;
+    if (!w || !h) return;
+
+    const mobile = isMobileView();
+    const speedScale = mobile ? 0.65 : 1;
 
     const radii = {
-      1: { rx: w * 0.30, ry: h * 0.28, speed: 0.22 },
-      2: { rx: w * 0.42, ry: h * 0.38, speed: -0.15 }
+      1: {
+        rx: w * (mobile ? 0.34 : 0.3),
+        ry: h * (mobile ? 0.3 : 0.28),
+        speed: 0.22 * speedScale
+      },
+      2: {
+        rx: w * (mobile ? 0.44 : 0.42),
+        ry: h * (mobile ? 0.4 : 0.38),
+        speed: -0.15 * speedScale
+      }
     };
 
     orbitalNodes.forEach((node, i) => {
@@ -260,26 +317,71 @@
   }
 
   function animate(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
+    if (isDestroyed) return;
 
-    if (isVisible && !isPaused && !prefersReduced) {
-      orbitOffset += dt;
-      positionNodes();
+    if (!isVisible || isPaused || prefersReduced) {
+      rafId = null;
+      return;
     }
-    requestAnimationFrame(animate);
+
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    orbitOffset += dt;
+    positionNodes();
+
+    rafId = requestAnimationFrame(animate);
+  }
+
+  function syncLoopState() {
+    if (isDestroyed) return;
+    if (isVisible && !isPaused && !prefersReduced && rafId === null) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    }
   }
 
   const visObserver = new IntersectionObserver(
     (entries) => {
-      isVisible = entries[0].isIntersecting;
-      if (isVisible) positionNodes();
+      isVisible = Boolean(entries[0]?.isIntersecting);
+      if (isVisible) {
+        positionNodes();
+        syncLoopState();
+      } else if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
     },
     { threshold: 0.05 }
   );
   visObserver.observe(section);
 
-  window.addEventListener('resize', positionNodes, { passive: true });
+  let resizeTimer = null;
+  window.addEventListener(
+    'resize',
+    () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        positionNodes();
+      }, 110);
+    },
+    { signal, passive: true }
+  );
+
+  window.addEventListener(
+    'pagehide',
+    () => {
+      isDestroyed = true;
+      window.clearTimeout(resizeTimer);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      visObserver.disconnect();
+      controller.abort();
+    },
+    { once: true }
+  );
+
   positionNodes();
-  requestAnimationFrame(animate);
+  syncLoopState();
 })();

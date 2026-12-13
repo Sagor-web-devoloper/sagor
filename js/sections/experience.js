@@ -1,13 +1,21 @@
 /* =========================================================
    EXPERIENCE — PROFESSIONAL JOURNEY
-   File: js/sections/experience.js
+   File: js/sections/experience.js (Optimized)
 ========================================================= */
 
 (() => {
   'use strict';
 
+  const timeline = document.getElementById('experience-timeline');
+
+  if (!timeline || timeline.dataset.initialized === 'true') {
+    return;
+  }
+
+  timeline.dataset.initialized = 'true';
+
   /* =========================================
-     01. EXPERIENCE DATA
+     1. EXPERIENCE DATA
   ========================================= */
 
   const areas = [
@@ -50,33 +58,41 @@
   ];
 
   /* =========================================
-     02. RENDER EXPERIENCE TIMELINE
+     2. RENDER EXPERIENCE TIMELINE
   ========================================= */
 
-  const timeline = document.getElementById('experience-timeline');
+  const fragment = document.createDocumentFragment();
 
-  if (!timeline) return;
+  areas.forEach((area) => {
+    const article = document.createElement('article');
+    article.className = 'timeline-item glass-card';
 
-  timeline.innerHTML = areas.map((area) => `
-    <article class="timeline-item glass-card">
+    const header = document.createElement('div');
+    header.className = 'timeline-item-header';
 
-      <div class="timeline-item-header">
+    const numberSpan = document.createElement('span');
+    numberSpan.className = 'timeline-item-number';
+    numberSpan.textContent = area.number;
 
-        <span class="timeline-item-number">
-          ${area.number}
-        </span>
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'timeline-item-icon';
 
-        <span class="timeline-item-icon">
-          <i class="${area.icon}" aria-hidden="true"></i>
-        </span>
+    const iconEl = document.createElement('i');
+    iconEl.className = area.icon;
+    iconEl.setAttribute('aria-hidden', 'true');
+    iconSpan.appendChild(iconEl);
 
-      </div>
+    header.append(numberSpan, iconSpan);
 
-      <h3>${area.title}</h3>
+    const heading = document.createElement('h3');
+    heading.textContent = area.title;
 
-      <p>${area.desc}</p>
+    const description = document.createElement('p');
+    description.textContent = area.desc;
 
-    </article>
-  `).join('');
+    article.append(header, heading, description);
+    fragment.appendChild(article);
+  });
 
+  timeline.replaceChildren(fragment);
 })();

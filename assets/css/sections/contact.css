@@ -26,10 +26,10 @@
     border: 1px solid var(--border-color, rgba(255,255,255,.1));
     border-radius: var(--radius-xl, 22px);
     background:
-        linear-gradient(145deg, rgba(17,24,39,.88), rgba(10,15,26,.94));
-    box-shadow: var(--shadow-card, 0 15px 40px rgba(0,0,0,.2));
+        linear-gradient(145deg, rgba(17,24,39,.92), rgba(10,15,26,.96));
+    box-shadow: var(--shadow-card, 0 15px 36px rgba(0,0,0,.2));
     overflow: hidden;
-    transition: border-color .35s ease, box-shadow .35s ease;
+    transition: border-color .3s ease, box-shadow .3s ease;
 }
 
 .contact-info::before,
@@ -42,7 +42,7 @@
     right: -100px;
     background: var(--accent-primary, #35D69A);
     opacity: .07;
-    filter: blur(80px);
+    filter: blur(70px);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -98,7 +98,7 @@
     color: var(--text-body, #CBD5E1);
     font-size: 14px;
     overflow-wrap: anywhere;
-    transition: background .3s ease, border-color .3s ease, transform .3s ease;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
 }
 
 .contact-meta li:hover {
@@ -134,12 +134,12 @@
     border: 1px solid var(--border-color, rgba(255,255,255,.1));
     border-radius: 12px;
     outline: none;
-    background: rgba(8,11,18,.72);
+    background: rgba(8,11,18,.75);
     color: var(--text-heading, #F8FAFC);
     font-family: inherit;
     font-size: 15px;
     line-height: 1.6;
-    transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
 }
 
 .contact-form input::placeholder,
@@ -170,7 +170,7 @@
     font-size: 14px;
     line-height: 1.6;
     color: var(--accent-primary, #35D69A);
-    transition: opacity .3s ease;
+    transition: opacity .25s ease;
 }
 
 .form-feedback:empty {
@@ -189,10 +189,16 @@
         gap: 18px;
     }
 
+    .contact-info::before,
+    .contact-form::before {
+        display: none;
+    }
+
     .contact-info,
     .contact-form {
         padding: 22px 18px;
         border-radius: 18px;
+        box-shadow: 0 10px 24px rgba(0,0,0,.22);
     }
 
     .contact-info h3,

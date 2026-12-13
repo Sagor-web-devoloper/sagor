@@ -1,11 +1,19 @@
 /* =========================================================
    MD SAGOR HOSSAIN — WORK PROCESS
    Design: Creative Timeline
-   File: js/sections/process.js
+   File: js/sections/process.js (Mobile Optimized)
 ========================================================= */
 
 (() => {
     'use strict';
+
+    const grid = document.getElementById('process-grid');
+
+    if (!grid || grid.dataset.initialized === 'true') {
+        return;
+    }
+
+    grid.dataset.initialized = 'true';
 
     /* PROCESS DATA */
 
@@ -32,29 +40,34 @@
         }
     ];
 
-    const grid = document.getElementById('process-grid');
-
-    if (!grid) return;
+    const isMobileView = () => window.innerWidth <= 767;
+    const stepDelayInterval = isMobileView() ? 50 : 120;
 
     /* GENERATE TIMELINE */
 
-    grid.innerHTML = steps.map((step, index) => `
-        <article
-            class="process-card"
-            data-step="${step.num}"
-            style="--step-delay: ${index * 120}ms"
-        >
+    const fragment = document.createDocumentFragment();
 
-            <div class="process-step">
-                ${step.num}
-            </div>
+    steps.forEach((step, index) => {
+        const card = document.createElement('article');
+        card.className = 'process-card';
+        card.dataset.step = step.num;
+        card.style.setProperty('--step-delay', `${index * stepDelayInterval}ms`);
 
-            <h3>${step.title}</h3>
+        const stepBadge = document.createElement('div');
+        stepBadge.className = 'process-step';
+        stepBadge.textContent = step.num;
 
-            <p>${step.desc}</p>
+        const heading = document.createElement('h3');
+        heading.textContent = step.title;
 
-        </article>
-    `).join('');
+        const description = document.createElement('p');
+        description.textContent = step.desc;
+
+        card.append(stepBadge, heading, description);
+        fragment.appendChild(card);
+    });
+
+    grid.replaceChildren(fragment);
 
     /* SCROLL REVEAL */
 
@@ -68,24 +81,33 @@
         processCards.forEach((card) => {
             card.classList.add('process-visible');
         });
-
         return;
     }
 
-    const processObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
+    const processObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
 
-            entry.target.classList.add('process-visible');
-            observer.unobserve(entry.target);
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -30px 0px'
-    });
+                entry.target.classList.add('process-visible');
+                observer.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: '0px 0px -24px 0px'
+        }
+    );
 
     processCards.forEach((card) => {
         processObserver.observe(card);
     });
 
+    window.addEventListener(
+        'pagehide',
+        () => {
+            processObserver.disconnect();
+        },
+        { once: true }
+    );
 })();

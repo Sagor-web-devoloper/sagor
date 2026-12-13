@@ -1,6 +1,6 @@
 /* =========================================================
    MD SAGOR HOSSAIN — PREMIUM HERO INTERACTIONS
-   Version: 6.0
+   Version: 6.1 (Mobile & Motion Optimized)
    Design: Coding Background + Organic Floating Tech Bubbles
    File: js/sections/hero.js
 ========================================================= */
@@ -9,7 +9,7 @@
     "use strict";
 
     /* =========================================
-       01. ELEMENTS
+       1. ELEMENTS & ENVIRONMENT
     ========================================= */
 
     const hero = document.querySelector(".hero-section");
@@ -27,12 +27,22 @@
     const controller = new AbortController();
     const signal = controller.signal;
 
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const supportsHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const isMobileView = () => window.innerWidth <= 767;
+
     let typingTimer = null;
     let tiltFrame = null;
     let isDestroyed = false;
 
     /* =========================================
-       02. TYPING ANIMATION
+       2. TYPING ANIMATION
     ========================================= */
 
     const roles = [
@@ -51,13 +61,8 @@
         if (!typedRole || isDestroyed) return;
 
         const currentRole = roles[roleIndex];
-
         characterIndex += deleting ? -1 : 1;
-
-        typedRole.textContent = currentRole.substring(
-            0,
-            characterIndex
-        );
+        typedRole.textContent = currentRole.substring(0, characterIndex);
 
         let delay = deleting ? 42 : 85;
 
@@ -74,55 +79,58 @@
     }
 
     if (typedRole) {
-        typedRole.textContent = "";
-        typeRole();
+        if (prefersReducedMotion) {
+            typedRole.textContent = roles[0];
+        } else {
+            typedRole.textContent = "";
+            typeRole();
+        }
     }
 
     /* =========================================
-       03. PORTRAIT BLUR LAYER
+       3. PORTRAIT BLUR LAYER
     ========================================= */
+
+    let blurImage = null;
 
     function createPortraitBlur() {
         if (!heroImage) return;
 
         const existingBlur = heroVisual.querySelector(".hero-img-blur");
-
         if (existingBlur) {
             existingBlur.remove();
         }
 
-        const blurImage = heroImage.cloneNode(false);
+        const cloned = heroImage.cloneNode(false);
+        cloned.removeAttribute("id");
+        cloned.removeAttribute("fetchpriority");
+        cloned.removeAttribute("alt");
+        cloned.className = "hero-img-blur";
+        cloned.setAttribute("aria-hidden", "true");
+        cloned.setAttribute("draggable", "false");
 
-        blurImage.removeAttribute("id");
-        blurImage.removeAttribute("fetchpriority");
-        blurImage.removeAttribute("alt");
-
-        blurImage.className = "hero-img-blur";
-        blurImage.setAttribute("aria-hidden", "true");
-        blurImage.setAttribute("draggable", "false");
-
-        heroImage.insertAdjacentElement("afterend", blurImage);
+        heroImage.insertAdjacentElement("afterend", cloned);
+        blurImage = cloned;
     }
 
     createPortraitBlur();
 
     /* =========================================
-       04. CODING BACKGROUND
+       4. CODING BACKGROUND
     ========================================= */
 
     function createCodingBackground() {
         const existing = heroVisual.querySelector(".hero-code-background");
-
-        if (existing) existing.remove();
+        if (existing) {
+            existing.remove();
+        }
 
         const background = document.createElement("div");
-
         background.className = "hero-code-background";
         background.setAttribute("aria-hidden", "true");
 
         const codeLeft = document.createElement("pre");
         codeLeft.className = "hero-code-panel hero-code-left";
-
         codeLeft.textContent = [
             "01  <!DOCTYPE html>",
             "02  <html lang=\"en\">",
@@ -144,7 +152,6 @@
 
         const codeRight = document.createElement("pre");
         codeRight.className = "hero-code-panel hero-code-right";
-
         codeRight.textContent = [
             "const developer = {",
             "  name: 'Sagor Hossain',",
@@ -170,14 +177,13 @@
         codeTop.textContent = "</>";
 
         background.append(codeLeft, codeRight, codeTop);
-
         heroVisual.prepend(background);
     }
 
     createCodingBackground();
 
     /* =========================================
-       05. TECHNOLOGY DATA
+       5. TECHNOLOGY DATA
     ========================================= */
 
     const technologies = [
@@ -305,14 +311,13 @@
     ];
 
     /* =========================================
-       06. CREATE FRONT / BACK LAYERS
+       6. CREATE FRONT / BACK LAYERS
     ========================================= */
 
     const oldContainers = heroVisual.querySelectorAll(
         ".hero-tech-badges, .hero-tech-badges-back, .hero-tech-badges-front"
     );
-
-    oldContainers.forEach(container => container.remove());
+    oldContainers.forEach((container) => container.remove());
 
     const backContainer = document.createElement("div");
     backContainer.className = "hero-tech-badges hero-tech-badges-back";
@@ -323,7 +328,6 @@
     frontContainer.setAttribute("aria-hidden", "true");
 
     const ring = heroVisual.querySelector(".hero-ring");
-
     if (ring) {
         ring.insertAdjacentElement("beforebegin", backContainer);
         ring.insertAdjacentElement("afterend", frontContainer);
@@ -332,100 +336,102 @@
     }
 
     /* =========================================
-       07. CREATE FLOATING TECHNOLOGY BUBBLES
+       7. CREATE FLOATING TECHNOLOGY BUBBLES
     ========================================= */
 
-    technologies.forEach(technology => {
-        const badge = document.createElement("div");
+    const backFragment = document.createDocumentFragment();
+    const frontFragment = document.createDocumentFragment();
 
+    technologies.forEach((technology) => {
+        const badge = document.createElement("div");
         badge.className = "hero-tech-badge";
 
         badge.style.left = `${technology.left}%`;
         badge.style.top = `${technology.top}%`;
-
         badge.style.width = `${technology.size}px`;
         badge.style.height = `${technology.size}px`;
 
-        badge.style.setProperty(
-            "--float-duration",
-            `${technology.duration}s`
-        );
-
-        badge.style.setProperty(
-            "--float-delay",
-            `${technology.delay}s`
-        );
-
-        badge.style.setProperty(
-            "--drift-x",
-            technology.driftX
-        );
-
-        badge.style.setProperty(
-            "--drift-y",
-            technology.driftY
-        );
+        badge.style.setProperty("--float-duration", `${technology.duration}s`);
+        badge.style.setProperty("--float-delay", `${technology.delay}s`);
+        badge.style.setProperty("--drift-x", technology.driftX);
+        badge.style.setProperty("--drift-y", technology.driftY);
 
         const image = document.createElement("img");
-
-        image.src = technology.url ||
-            `https://cdn.simpleicons.org/${technology.icon}`;
-
+        image.src =
+            technology.url || `https://cdn.simpleicons.org/${technology.icon}`;
         image.alt = "";
         image.loading = "lazy";
         image.decoding = "async";
 
         const fallback = document.createElement("span");
-
-        fallback.textContent = technology.name
-            .substring(0, 2)
-            .toUpperCase();
-
+        fallback.textContent = technology.name.substring(0, 2).toUpperCase();
         fallback.hidden = true;
 
-        image.addEventListener("error", () => {
-            image.hidden = true;
-            fallback.hidden = false;
-        }, { signal });
+        image.addEventListener(
+            "error",
+            () => {
+                image.hidden = true;
+                fallback.hidden = false;
+            },
+            { signal, once: true }
+        );
 
         badge.append(image, fallback);
 
-        const target = technology.layer === "back"
-            ? backContainer
-            : frontContainer;
-
-        target.appendChild(badge);
+        if (technology.layer === "back") {
+            backFragment.appendChild(badge);
+        } else {
+            frontFragment.appendChild(badge);
+        }
     });
 
-    /* =========================================
-       08. MOUSE TILT EFFECT
-    ========================================= */
+    backContainer.appendChild(backFragment);
+    frontContainer.appendChild(frontFragment);
 
-    const blurImage = heroVisual.querySelector(".hero-img-blur");
+    /* =========================================
+       8. MOUSE TILT EFFECT (DESKTOP ONLY)
+    ========================================= */
 
     let mouseX = 0;
     let mouseY = 0;
-
     let currentX = 0;
     let currentY = 0;
+
+    function clearTiltStyles() {
+        if (heroImage) {
+            heroImage.style.transform = "";
+        }
+        if (blurImage) {
+            blurImage.style.transform = "";
+        }
+    }
 
     function updateTilt() {
         if (isDestroyed) return;
 
+        if (isMobileView() || prefersReducedMotion) {
+            mouseX = 0;
+            mouseY = 0;
+            currentX = 0;
+            currentY = 0;
+            clearTiltStyles();
+            tiltFrame = null;
+            return;
+        }
+
         currentX += (mouseX - currentX) * 0.08;
         currentY += (mouseY - currentY) * 0.08;
 
-        const rotateX = currentY * -5;
-        const rotateY = currentX * 6;
+        const rotateX = (currentY * -5).toFixed(2);
+        const rotateY = (currentX * 6).toFixed(2);
+        const transformValue = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 
         if (heroImage) {
-            heroImage.style.transform =
-                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            heroImage.style.transform = transformValue;
         }
 
         if (blurImage) {
-            blurImage.style.transform =
-                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            blurImage.style.transform = transformValue;
         }
 
         if (
@@ -439,15 +445,13 @@
     }
 
     function handleMouseMove(event) {
+        if (isMobileView() || prefersReducedMotion) return;
+
         const rect = heroVisual.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
 
-        mouseX = (
-            (event.clientX - rect.left) / rect.width - 0.5
-        ) * 2;
-
-        mouseY = (
-            (event.clientY - rect.top) / rect.height - 0.5
-        ) * 2;
+        mouseX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        mouseY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
 
         if (!tiltFrame) {
             tiltFrame = requestAnimationFrame(updateTilt);
@@ -463,22 +467,12 @@
         }
     }
 
-    const supportsHover = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
-
-    if (supportsHover) {
-        heroVisual.addEventListener(
-            "mousemove",
-            handleMouseMove,
-            { signal }
-        );
-
-        heroVisual.addEventListener(
-            "mouseleave",
-            resetTilt,
-            { signal }
-        );
+    if (supportsHover && !prefersReducedMotion) {
+        heroVisual.addEventListener("mousemove", handleMouseMove, {
+            signal,
+            passive: true
+        });
+        heroVisual.addEventListener("mouseleave", resetTilt, { signal });
     }
 
     window.addEventListener("blur", resetTilt, { signal });
@@ -492,13 +486,17 @@
     );
 
     /* =========================================
-       09. DOWNLOAD CV BUTTON
+       9. DOWNLOAD CV BUTTON
     ========================================= */
 
     if (cvButton) {
-        cvButton.addEventListener("click", () => {
-            window.print();
-        }, { signal });
+        cvButton.addEventListener(
+            "click",
+            () => {
+                window.print();
+            },
+            { signal }
+        );
     }
 
     /* =========================================
@@ -509,28 +507,20 @@
         if (isDestroyed) return;
 
         isDestroyed = true;
-
         controller.abort();
 
-        window.clearTimeout(typingTimer);
+        if (typingTimer !== null) {
+            window.clearTimeout(typingTimer);
+            typingTimer = null;
+        }
 
-        if (tiltFrame) {
+        if (tiltFrame !== null) {
             cancelAnimationFrame(tiltFrame);
+            tiltFrame = null;
         }
 
-        if (heroImage) {
-            heroImage.style.transform = "";
-        }
-
-        if (blurImage) {
-            blurImage.style.transform = "";
-        }
+        clearTiltStyles();
     }
 
-    window.addEventListener(
-        "pagehide",
-        destroyHero,
-        { once: true }
-    );
-
+    window.addEventListener("pagehide", destroyHero, { once: true });
 })();
