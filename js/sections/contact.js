@@ -1,7 +1,7 @@
-/* =========================================
+/* =========================================================
    CONTACT SECTION
    FORM VALIDATION & FEEDBACK (OPTIMIZED)
-========================================= */
+========================================================= */
 
 (() => {
     'use strict';
@@ -25,11 +25,24 @@
     form.dataset.initialized = 'true';
 
     const fields = [nameInput, emailInput, subjectInput, messageInput];
+    const submitButton = form.querySelector('button[type="submit"]');
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function clearFieldStates() {
-        fields.forEach((field) => {
-            field.removeAttribute('aria-invalid');
-        });
+        for (let i = 0; i < fields.length; i += 1) {
+            fields[i].removeAttribute('aria-invalid');
+        }
+    }
+
+    function clearFeedback() {
+        if (!feedback.textContent && !feedback.classList.contains('is-error') && !feedback.classList.contains('is-valid')) {
+            return;
+        }
+        feedback.textContent = '';
+        feedback.classList.remove('is-error', 'is-valid');
+        feedback.style.color = '';
+        feedback.setAttribute('role', 'status');
+        feedback.setAttribute('aria-live', 'polite');
     }
 
     function showFeedback(message, type = 'success', invalidField = null) {
@@ -42,52 +55,61 @@
         feedback.setAttribute('role', type === 'error' ? 'alert' : 'status');
         feedback.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
 
-        if (invalidField) {
+        if (invalidField && typeof invalidField.focus === 'function') {
             invalidField.setAttribute('aria-invalid', 'true');
-            invalidField.focus();
+            invalidField.focus({ preventScroll: false });
         }
     }
 
     function isValidEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        return EMAIL_REGEX.test(email);
+    }
+
+    function buildMailtoUrl({ name, email, subject, message }) {
+        const cleanSubject = encodeURIComponent(`Portfolio Inquiry: ${subject}`);
+        const cleanBody = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        );
+        return `mailto:sagorking909@gmail.com?subject=${cleanSubject}&body=${cleanBody}`;
     }
 
     form.addEventListener('input', (event) => {
-        if (event.target instanceof HTMLElement) {
-            event.target.removeAttribute('aria-invalid');
+        const target = event.target;
+        if (target instanceof HTMLElement) {
+            target.removeAttribute('aria-invalid');
         }
-
-        if (feedback.textContent) {
-            feedback.textContent = '';
-            feedback.classList.remove('is-error', 'is-valid');
-        }
-    });
+        clearFeedback();
+    }, { passive: true });
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();
 
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim();
-        const subject = subjectInput.value.trim();
-        const message = messageInput.value.trim();
+        const values = {
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            subject: subjectInput.value.trim(),
+            message: messageInput.value.trim()
+        };
 
-        const firstEmpty = [
-            { value: name, el: nameInput },
-            { value: email, el: emailInput },
-            { value: subject, el: subjectInput },
-            { value: message, el: messageInput }
-        ].find((item) => !item.value);
+        const entries = [
+            { value: values.name, el: nameInput, label: 'name' },
+            { value: values.email, el: emailInput, label: 'email' },
+            { value: values.subject, el: subjectInput, label: 'subject' },
+            { value: values.message, el: messageInput, label: 'message' }
+        ];
 
-        if (firstEmpty) {
-            showFeedback(
-                'Please fill in all fields before sending.',
-                'error',
-                firstEmpty.el
-            );
-            return;
+        for (let i = 0; i < entries.length; i += 1) {
+            if (!entries[i].value) {
+                showFeedback(
+                    'Please fill in all fields before sending.',
+                    'error',
+                    entries[i].el
+                );
+                return;
+            }
         }
 
-        if (!isValidEmail(email)) {
+        if (!isValidEmail(values.email)) {
             showFeedback(
                 'Please enter a valid email address.',
                 'error',
@@ -96,7 +118,7 @@
             return;
         }
 
-        if (message.length < 10) {
+        if (values.message.length < 10) {
             showFeedback(
                 'Your message must contain at least 10 characters.',
                 'error',
@@ -105,9 +127,23 @@
             return;
         }
 
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
+        const mailtoLink = buildMailtoUrl(values);
+
         showFeedback(
-            'Validation successful! Live email sending is not connected yet.',
+            'Details look good! Opening your email client to send to sagorking909@gmail.com, or you can message directly via WhatsApp (+880 1704-907401).',
             'success'
         );
+
+        window.location.href = mailtoLink;
+
+        window.setTimeout(() => {
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
+        }, 1200);
     });
 })();
