@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/bismilla/portfolio.bismillastore.xyz/
+    - /bin/cp -R * $DEPLOYPATH

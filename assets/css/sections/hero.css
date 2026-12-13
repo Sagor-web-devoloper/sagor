@@ -1,0 +1,1334 @@
+/* =========================================================
+   MD SAGOR HOSSAIN — PREMIUM HERO SECTION
+   Version: 6.0 (Clean + Mobile Optimized)
+   File: assets/css/sections/hero.css
+========================================================= */
+
+/* =========================================================
+1. ROOT VARIABLES
+========================================================= */
+
+:root {
+    --hero-purple: #9865ff;
+    --hero-purple-light: #b18aff;
+    --hero-purple-dark: #7040db;
+
+    --hero-white: #f8f8ff;
+    --hero-muted: #a5a3b4;
+
+    --hero-glow: rgba(132, 77, 255, 0.22);
+    --hero-bg: #080b12;
+}
+
+/* =========================================================
+02. MAIN SECTION
+========================================================= */
+
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    z-index: 2;
+
+    min-height: 680px;
+    padding: 75px 0 65px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 48%,
+            rgba(101, 52, 190, 0.17),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 45% 100%,
+            rgba(84, 45, 150, 0.08),
+            transparent 40%
+        );
+}
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 650px;
+    height: 650px;
+
+    top: 50%;
+    right: -180px;
+
+    transform: translate3d(0, -50%, 0);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(124, 75, 255, 0.15),
+        rgba(124, 75, 255, 0.05) 42%,
+        transparent 70%
+    );
+
+    filter: blur(24px);
+    pointer-events: none;
+}
+
+/* =========================================================
+03. HERO GRID
+========================================================= */
+
+.hero-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+    align-items: center;
+    gap: 45px;
+}
+
+/* =========================================================
+04. LEFT CONTENT
+========================================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+
+    min-width: 0;
+}
+
+/* =========================================================
+05. WELCOME BADGE
+========================================================= */
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 17px;
+    margin-bottom: 27px;
+
+    border: 1px solid rgba(161, 115, 255, 0.28);
+    border-radius: 50px;
+
+    background: rgba(115, 70, 195, 0.14);
+
+    color: var(--hero-purple-light);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 5px 20px rgba(106, 61, 198, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hero-status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #7fffc0;
+
+    box-shadow: 0 0 10px rgba(127, 255, 192, 0.7);
+
+    animation: heroStatusPulse 2.2s ease-in-out infinite;
+}
+
+/* =========================================================
+06. EYEBROW
+========================================================= */
+
+.hero-eyebrow {
+    margin: 0 0 15px;
+
+    color: #aaa7b7;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+07. MAIN TITLE
+========================================================= */
+
+.hero-title {
+    max-width: 760px;
+
+    margin: 0 0 22px;
+
+    color: var(--hero-white);
+
+    font-size: clamp(48px, 5.2vw, 82px);
+    font-weight: 850;
+
+    line-height: 1.07;
+    letter-spacing: -3.8px;
+
+    overflow-wrap: normal;
+}
+
+.hero-title-line {
+    display: block;
+    white-space: normal;
+}
+
+.hero-gradient {
+    display: inline-block;
+
+    color: var(--hero-purple);
+
+    background: linear-gradient(
+        110deg,
+        #8754f5 5%,
+        #b48aff 48%,
+        #8d62ff 95%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+08. SUBTITLE / TYPING
+========================================================= */
+
+.hero-subtitle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0 0 20px;
+
+    color: var(--hero-white);
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.hero-role {
+    color: var(--hero-purple-light);
+}
+
+.cursor-blink {
+    color: var(--hero-purple-light);
+    animation: heroCursorBlink 0.9s infinite;
+}
+
+/* =========================================================
+09. DESCRIPTION
+========================================================= */
+
+.hero-desc {
+    max-width: 590px;
+
+    margin: 0 0 29px;
+
+    color: var(--hero-muted);
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: 0.1px;
+}
+
+.hero-desc strong {
+    color: #d9c7ff;
+    font-weight: 700;
+}
+
+/* =========================================================
+10. BUTTONS
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-bottom: 27px;
+}
+
+.hero-buttons .btn {
+    min-height: 52px;
+    padding: 0 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.hero-btn-primary {
+    color: #fff !important;
+
+    background: linear-gradient(
+        115deg,
+        #8250ef,
+        #b27aff
+    ) !important;
+
+    border: 1px solid transparent !important;
+
+    box-shadow: 0 8px 24px rgba(133, 78, 255, 0.28);
+}
+
+.hero-btn-primary:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 30px rgba(133, 78, 255, 0.42);
+}
+
+.hero-btn-secondary {
+    color: #f7f4ff !important;
+
+    background: rgba(255, 255, 255, 0.055) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+}
+
+.hero-btn-secondary:hover {
+    transform: translateY(-4px);
+
+    background: rgba(135, 85, 230, 0.15) !important;
+
+    border-color: rgba(161, 115, 255, 0.55) !important;
+}
+
+.hero-cv-btn {
+    color: #d3c9e9 !important;
+
+    background: transparent !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+
+    cursor: pointer;
+}
+
+.hero-cv-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--hero-purple) !important;
+}
+
+/* =========================================================
+11. SOCIAL LINKS
+========================================================= */
+
+.hero-socials {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-bottom: 30px;
+}
+
+.hero-socials a {
+    width: 41px;
+    height: 41px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #c6c2d3;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.hero-socials a:hover {
+    color: #fff;
+
+    background: rgba(145, 90, 255, 0.2);
+    border-color: var(--hero-purple);
+
+    box-shadow: 0 0 18px rgba(145, 90, 255, 0.2);
+
+    transform: translateY(-4px);
+}
+
+/* =========================================================
+12. STATS
+========================================================= */
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin: 0;
+    padding: 23px 0 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hero-stat {
+    min-width: 100px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hero-stat strong {
+    color: #fff;
+
+    font-size: 22px;
+    font-weight: 850;
+}
+
+.hero-stat span {
+    color: #9995a9;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================================
+13. CODING BACKGROUND
+========================================================= */
+
+.hero-code-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    opacity: 0.8;
+}
+
+.hero-code-panel {
+    position: absolute;
+
+    margin: 0;
+    padding: 0;
+
+    color: rgba(105, 204, 230, 0.62);
+
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.9;
+
+    white-space: pre;
+    user-select: none;
+
+    animation: heroCodeGlow 6s ease-in-out infinite alternate;
+}
+
+.hero-code-left {
+    top: 7%;
+    left: 1%;
+
+    transform: rotate(-3deg);
+
+    opacity: 0.65;
+}
+
+.hero-code-right {
+    right: 0;
+    bottom: 9%;
+
+    color: rgba(180, 140, 255, 0.62);
+
+    transform: rotate(2deg);
+
+    opacity: 0.65;
+}
+
+.hero-code-symbol {
+    position: absolute;
+
+    top: 13%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #59e7ff;
+
+    font-family: "Courier New", monospace;
+    font-size: 27px;
+    font-weight: 900;
+
+    text-shadow: 0 0 12px rgba(65, 221, 255, 0.55);
+
+    animation: heroSymbolGlow 3.5s ease-in-out infinite alternate;
+}
+
+/* =========================================================
+14. RIGHT VISUAL
+========================================================= */
+
+.hero-visual {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+    min-height: 540px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+
+    background: radial-gradient(
+        ellipse at 50% 78%,
+        rgba(105, 62, 183, 0.12),
+        transparent 68%
+    );
+}
+
+/* =========================================================
+15. PURPLE GLOW
+========================================================= */
+
+.hero-glow {
+    position: absolute;
+    z-index: 0;
+
+    width: min(430px, 90%);
+    height: min(430px, 90%);
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate3d(-50%, -50%, 0);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(140, 82, 255, 0.28) 0%,
+        rgba(111, 65, 220, 0.13) 40%,
+        transparent 72%
+    );
+
+    filter: blur(24px);
+    pointer-events: none;
+
+    animation: heroGlowPulse 5s ease-in-out infinite alternate;
+}
+
+/* =========================================================
+16. PORTRAIT CONTAINER & IMAGE
+========================================================= */
+
+.hero-ring {
+    position: relative;
+    isolation: isolate;
+    z-index: 3;
+
+    width: min(100%, 450px);
+    height: 520px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+
+    animation: heroPortraitFloat 5.5s ease-in-out infinite alternate;
+}
+
+.hero-img {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    border-radius: 0;
+    background: transparent;
+
+    transform-origin: center 65%;
+    transition: transform 0.25s ease-out;
+
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.25));
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 65%,
+        rgba(0, 0, 0, 0.88) 76%,
+        rgba(0, 0, 0, 0.48) 88%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 65%,
+        rgba(0, 0, 0, 0.88) 76%,
+        rgba(0, 0, 0, 0.48) 88%,
+        transparent 100%
+    );
+}
+
+.hero-img-blur {
+    position: absolute !important;
+    inset: 0;
+
+    z-index: 3;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    pointer-events: none;
+
+    filter: blur(12px);
+    opacity: 0.36;
+
+    clip-path: inset(65% -8% -5% -8%);
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 60%,
+        rgba(0, 0, 0, 0.35) 72%,
+        #000 88%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 60%,
+        rgba(0, 0, 0, 0.35) 72%,
+        #000 88%,
+        transparent 100%
+    );
+}
+
+/* =========================================================
+17. TECHNOLOGY ORBIT / FLOATING BUBBLES
+========================================================= */
+
+.hero-tech-badges {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: visible;
+}
+
+.hero-tech-badges-back {
+    z-index: 2;
+}
+
+.hero-tech-badges-front {
+    z-index: 6;
+}
+
+.hero-tech-badge {
+    position: absolute;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(222, 218, 255, 0.94)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.25),
+        0 0 14px rgba(144, 93, 255, 0.18),
+        inset 0 2px 5px rgba(255, 255, 255, 0.9);
+
+    animation:
+        heroOrganicFloat
+        var(--float-duration, 9s)
+        ease-in-out
+        var(--float-delay, 0s)
+        infinite;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.hero-tech-badge img {
+    display: block;
+
+    width: 55%;
+    height: 55%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+.hero-tech-badge span {
+    color: #171323;
+
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.hero-tech-badges-back .hero-tech-badge {
+    opacity: 0.78;
+}
+
+.hero-tech-badges-front .hero-tech-badge {
+    opacity: 1;
+}
+
+/* =========================================================
+18. FLOATING DEVELOPER CARD
+========================================================= */
+
+.hero-floating-card {
+    position: absolute;
+    z-index: 12;
+
+    right: 0;
+    bottom: 25%;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 17px;
+
+    border: 1px solid rgba(164, 119, 255, 0.28);
+    border-radius: 17px;
+
+    background: rgba(23, 18, 39, 0.92);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.32),
+        0 0 20px rgba(133, 78, 255, 0.10);
+
+    animation: heroCardFloat 4.8s ease-in-out infinite alternate;
+}
+
+.hero-card-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #8951f5,
+        #bb80ff
+    );
+
+    color: #fff;
+
+    font-size: 17px;
+    font-weight: 900;
+
+    box-shadow: 0 0 16px rgba(151, 91, 255, 0.22);
+}
+
+.hero-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hero-card-content strong {
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.hero-card-content span {
+    color: #aaa3bb;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+19. AVAILABILITY STATUS
+========================================================= */
+
+.hero-availability {
+    position: absolute;
+    z-index: 12;
+
+    right: 12%;
+    bottom: 8%;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #c0b8d2;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+.availability-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #75eab1;
+
+    box-shadow: 0 0 10px rgba(117, 234, 177, 0.65);
+
+    animation: heroStatusPulse 2.2s ease-in-out infinite;
+}
+
+.availability-orbit {
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    left: -5px;
+
+    border: 1px solid rgba(117, 234, 177, 0.35);
+    border-radius: 50%;
+
+    animation: availabilityOrbit 3.2s linear infinite;
+}
+
+/* =========================================================
+20. ANIMATIONS
+========================================================= */
+
+@keyframes heroStatusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.55;
+        transform: scale(0.75);
+    }
+}
+
+@keyframes heroCursorBlink {
+    0%, 45% {
+        opacity: 1;
+    }
+
+    46%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes heroGlowPulse {
+    from {
+        opacity: 0.65;
+        transform: translate3d(-50%, -50%, 0) scale(0.95);
+    }
+
+    to {
+        opacity: 0.95;
+        transform: translate3d(-50%, -50%, 0) scale(1.06);
+    }
+}
+
+@keyframes heroPortraitFloat {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, -8px, 0);
+    }
+}
+
+@keyframes heroCardFloat {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+@keyframes availabilityOrbit {
+    from {
+        transform: scale(0.7);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+}
+
+@keyframes heroCodeGlow {
+    from {
+        opacity: 0.45;
+    }
+
+    to {
+        opacity: 0.75;
+    }
+}
+
+@keyframes heroSymbolGlow {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heroOrganicFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    25% {
+        translate: var(--drift-x, 12px) 0;
+    }
+
+    50% {
+        translate:
+            var(--drift-x, 12px)
+            var(--drift-y, -15px);
+    }
+
+    75% {
+        translate: 0 var(--drift-y, -15px);
+    }
+}
+
+/* =========================================================
+21. LARGE DESKTOP & LAPTOP
+========================================================= */
+
+@media (min-width: 1441px) {
+    .hero-grid {
+        gap: 65px;
+    }
+
+    .hero-title {
+        font-size: 82px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 25px;
+    }
+
+    .hero-title {
+        font-size: clamp(45px, 5vw, 68px);
+        letter-spacing: -3px;
+    }
+
+    .hero-ring {
+        width: 410px;
+        height: 490px;
+    }
+
+    .hero-visual {
+        min-height: 510px;
+    }
+
+    .hero-floating-card {
+        right: -2%;
+    }
+}
+
+/* =========================================================
+22. TABLET & MOBILE PERFORMANCE
+========================================================= */
+
+@media (max-width: 850px) {
+    .hero-section {
+        padding: 65px 0 55px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-badge {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-title {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-subtitle {
+        justify-content: center;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-socials,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        min-height: 500px;
+        overflow: visible;
+    }
+
+    .hero-ring {
+        width: 390px;
+        max-width: 100%;
+        height: 480px;
+    }
+
+    .hero-floating-card {
+        right: 7%;
+    }
+
+    .hero-availability {
+        right: 13%;
+    }
+
+    .hero-tech-badge {
+        width: 42px;
+        height: 42px;
+        animation-duration: calc(var(--float-duration, 9s) * 1.15);
+    }
+
+    .hero-code-panel {
+        font-size: 8px;
+        opacity: 0.42;
+    }
+
+    .hero-code-left {
+        left: 0;
+    }
+
+    .hero-code-right {
+        right: 0;
+    }
+
+    .hero-code-symbol {
+        top: 8%;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-section::before,
+    .hero-glow,
+    .hero-img-blur {
+        display: none;
+    }
+
+    .hero-badge,
+    .hero-floating-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .hero-floating-card {
+        background: rgba(23, 18, 39, 0.97);
+    }
+
+    .hero-ring,
+    .hero-floating-card,
+    .hero-tech-badge,
+    .availability-orbit {
+        animation: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-section {
+        min-height: auto;
+        padding: 55px 0 45px;
+    }
+
+    .hero-grid {
+        gap: 20px;
+    }
+
+    .hero-badge {
+        padding: 9px 13px;
+        margin-bottom: 22px;
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 10vw, 54px);
+        line-height: 1.12;
+        letter-spacing: -2.5px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        gap: 6px;
+    }
+
+    .hero-desc {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        min-height: 47px;
+        padding: 0 16px;
+        font-size: 11px;
+    }
+
+    .hero-socials {
+        margin-bottom: 25px;
+    }
+
+    .hero-stats {
+        gap: 18px 24px;
+        padding-top: 20px;
+    }
+
+    .hero-stat {
+        min-width: 110px;
+    }
+
+    .hero-stat strong {
+        font-size: 20px;
+    }
+
+    .hero-stat span {
+        font-size: 9px;
+    }
+
+    .hero-visual {
+        min-height: 410px;
+        overflow: hidden;
+    }
+
+    .hero-ring {
+        width: 310px;
+        max-width: 100%;
+        height: 410px;
+    }
+
+    .hero-tech-badge {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .hero-tech-badge img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .hero-tech-badges-back .hero-tech-badge {
+        opacity: 0.7;
+    }
+
+    .hero-floating-card {
+        right: 0;
+        bottom: 22%;
+
+        gap: 9px;
+        padding: 10px 12px;
+    }
+
+    .hero-card-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .hero-card-content strong {
+        font-size: 11px;
+    }
+
+    .hero-card-content span {
+        font-size: 9px;
+    }
+
+    .hero-availability {
+        right: 5%;
+        bottom: 4%;
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    .hero-code-background {
+        opacity: 0.48;
+    }
+
+    .hero-code-panel {
+        font-size: 6px;
+        line-height: 1.7;
+    }
+
+    .hero-code-left {
+        top: 3%;
+    }
+
+    .hero-code-right {
+        bottom: 5%;
+    }
+
+    .hero-code-symbol {
+        top: 5%;
+        font-size: 19px;
+    }
+}
+
+/* =========================================================
+23. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+    .hero-title {
+        font-size: 37px;
+        letter-spacing: -2px;
+    }
+
+    .hero-visual {
+        min-height: 370px;
+    }
+
+    .hero-ring {
+        width: 270px;
+        height: 360px;
+    }
+
+    .hero-floating-card {
+        right: 0;
+        bottom: 20%;
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .hero-stat {
+        min-width: 100px;
+    }
+}
+
+/* =========================================================
+24. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-section *,
+    .hero-section *::before,
+    .hero-section *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-img-blur {
+        display: none !important;
+    }
+
+    .hero-img {
+        transform: none !important;
+    }
+}

@@ -1,0 +1,788 @@
+/* =========================================================
+   PORTFOLIO — PREMIUM 3D COVERFLOW SHOWCASE
+   File: assets/css/sections/portfolio.css
+========================================================= */
+
+#portfolio {
+    position: relative;
+    overflow: hidden;
+}
+
+#portfolio .container {
+    position: relative;
+    z-index: 1;
+    width: min(1440px, calc(100% - 40px));
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+/* =========================================
+1. CATEGORY FILTERS
+========================================= */
+
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 48px;
+}
+
+.filter-btn {
+    padding: 10px 19px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background: rgba(48, 51, 67, .45);
+    color: var(--text-body);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease,
+        border-color .25s ease, transform .25s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-heading);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: var(--accent-primary);
+    color: var(--btn-text);
+    border-color: var(--accent-primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+}
+
+/* =========================================
+02. CAROUSEL
+========================================= */
+
+.portfolio-grid {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.portfolio-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.portfolio-stage {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 650px;
+    margin-inline: auto;
+    perspective: 1500px;
+    perspective-origin: 50% 45%;
+    transform-style: preserve-3d;
+    isolation: isolate;
+    overflow: visible;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.portfolio-stage.is-grabbing,
+.portfolio-stage.is-dragging {
+    cursor: grabbing;
+}
+
+/* =========================================
+03. PROJECT CARDS
+========================================= */
+
+.project-card {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    right: auto;
+    width: min(820px, 72%);
+    min-height: 510px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 24px;
+
+    background: #151824;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .32);
+
+    transform:
+        translate3d(
+            calc(-50% + var(--translate-x, 0px)),
+            0,
+            0
+        )
+        rotateY(var(--rotate-y, 0deg))
+        scale(var(--card-scale, 1));
+
+    transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    transition:
+        transform .5s cubic-bezier(.2, .75, .25, 1),
+        opacity .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.project-card.is-visible {
+    visibility: visible;
+    opacity: .52;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.project-card.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 100;
+    pointer-events: auto;
+    cursor: default;
+    border-color: rgba(255, 255, 255, .28);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, .42);
+}
+
+.project-card.is-side {
+    opacity: .56;
+    visibility: visible;
+    z-index: 3;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.project-card.is-far {
+    opacity: .16;
+    visibility: visible;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.project-card.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.project-card:hover.is-visible:not(.is-active) {
+    opacity: .72;
+}
+
+/* =========================================
+04. WEBSITE PREVIEW
+========================================= */
+
+.project-thumb {
+    position: relative;
+    display: block;
+    height: 330px;
+    padding: 16px;
+    overflow: hidden;
+    border: 0;
+
+    background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,.12), transparent 35%),
+        linear-gradient(135deg, #222b43, #111827);
+}
+
+.project-preview {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 13px;
+
+    background: #f7f8fc;
+    box-shadow: 0 12px 28px rgba(0,0,0,.25);
+
+    transform: translate3d(0, 8px, 0);
+    transition: transform .45s ease;
+}
+
+.project-card.is-active .project-preview {
+    transform: translate3d(0, 0, 0);
+}
+
+.preview-browser {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    background: #e9ebf1;
+}
+
+.preview-browser span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b5bac7;
+}
+
+.preview-address {
+    width: 34%;
+    height: 9px;
+    margin-left: 12px;
+    border-radius: 20px;
+    background: #d5d8e1;
+}
+
+.preview-content {
+    position: relative;
+    height: calc(100% - 28px);
+    padding: 25px 7%;
+    overflow: hidden;
+    color: #192033;
+    background: linear-gradient(145deg, #fff, #eef1f8);
+}
+
+.preview-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 27px;
+}
+
+.preview-logo {
+    width: 65px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--preview-accent, #6759e8);
+}
+
+.preview-nav-lines {
+    display: flex;
+    gap: 8px;
+}
+
+.preview-nav-lines i {
+    display: block;
+    width: 24px;
+    height: 5px;
+    border-radius: 5px;
+    background: #c7ccda;
+}
+
+.preview-hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.preview-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.preview-kicker {
+    width: 65px;
+    height: 6px;
+    border-radius: 5px;
+    background: var(--preview-accent, #6759e8);
+}
+
+.preview-heading {
+    width: 100%;
+    max-width: 230px;
+    height: 17px;
+    border-radius: 4px;
+    background: #263047;
+}
+
+.preview-heading.short {
+    width: 72%;
+}
+
+.preview-description {
+    width: 90%;
+    height: 5px;
+    border-radius: 5px;
+    background: #cbd0dc;
+}
+
+.preview-description.short {
+    width: 62%;
+}
+
+.preview-button {
+    width: 74px;
+    height: 21px;
+    margin-top: 7px;
+    border-radius: 5px;
+    background: var(--preview-accent, #6759e8);
+}
+
+.preview-art {
+    position: relative;
+    min-height: 135px;
+    border-radius: 13px;
+
+    background:
+        radial-gradient(circle at 65% 30%, rgba(255,255,255,.8), transparent 30%),
+        linear-gradient(145deg, var(--preview-accent, #6759e8), #263047);
+
+    overflow: hidden;
+}
+
+.preview-art::before,
+.preview-art::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 50%;
+}
+
+.preview-art::before {
+    width: 105px;
+    height: 105px;
+    top: 20px;
+    left: 20px;
+}
+
+.preview-art::after {
+    width: 65px;
+    height: 65px;
+    top: 40px;
+    left: 40px;
+    background: rgba(255,255,255,.13);
+}
+
+.preview-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.preview-bottom span {
+    height: 43px;
+    border-radius: 7px;
+    background: #e5e8f0;
+}
+
+/* Preview themes */
+
+.preview-theme-1 { --preview-accent: #536df0; }
+.preview-theme-2 { --preview-accent: #159b82; }
+.preview-theme-3 { --preview-accent: #e58a38; }
+.preview-theme-4 { --preview-accent: #d94f73; }
+.preview-theme-5 { --preview-accent: #7758dc; }
+.preview-theme-6 { --preview-accent: #2589bd; }
+
+.preview-theme-3 .preview-art {
+    background: linear-gradient(145deg, #f0a64c, #d75c35);
+}
+
+.preview-theme-5 .preview-content {
+    background: linear-gradient(145deg, #171c32, #303454);
+}
+
+.preview-theme-5 .preview-heading {
+    background: #f1f2ff;
+}
+
+.preview-theme-5 .preview-description {
+    background: #8d95b3;
+}
+
+.preview-theme-5 .preview-bottom span {
+    background: #42496c;
+}
+
+/* =========================================
+05. PROJECT INFORMATION
+========================================= */
+
+.project-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    padding: 24px 28px 26px;
+    background: linear-gradient(145deg, #191e2d, #121622);
+}
+
+.project-info-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+.project-cat {
+    margin: 0;
+    color: var(--accent-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.project-number {
+    color: rgba(255,255,255,.38);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.project-body h3 {
+    margin: 0 0 8px;
+    color: var(--text-heading, #fff);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(18px, 2vw, 23px);
+    line-height: 1.3;
+}
+
+.project-body p {
+    max-width: 540px;
+    margin: 0;
+    color: var(--text-muted, #a7adbd);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.project-actions .btn {
+    min-height: 36px;
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+/* =========================================
+06. CAROUSEL CONTROLS
+========================================= */
+
+.portfolio-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 8px;
+}
+
+.portfolio-arrow {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.045);
+    color: var(--text-heading);
+
+    font-size: 20px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.portfolio-arrow:hover {
+    color: var(--btn-text);
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    transform: scale(1.08);
+}
+
+.portfolio-arrow:focus-visible,
+.portfolio-dot:focus-visible,
+.filter-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+.portfolio-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.portfolio-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: rgba(255,255,255,.28);
+    cursor: pointer;
+    transition: width .25s ease, background .25s ease;
+}
+
+.portfolio-dot.active {
+    width: 27px;
+    background: var(--accent-primary);
+}
+
+.portfolio-counter {
+    min-width: 48px;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================================
+07. EMPTY STATE
+========================================= */
+
+.portfolio-empty {
+    padding: 55px 20px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* =========================================
+08. TABLET & MOBILE PERFORMANCE
+========================================= */
+
+@media (max-width: 1100px) {
+    .portfolio-stage {
+        height: 620px;
+    }
+
+    .project-card {
+        width: min(760px, 76%);
+        min-height: 490px;
+    }
+
+    .project-thumb {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    #portfolio .container {
+        width: calc(100% - 36px);
+    }
+
+    .portfolio-filters {
+        gap: 8px;
+        margin-bottom: 35px;
+    }
+
+    .filter-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .portfolio-stage {
+        height: 550px;
+        perspective: none;
+        transform-style: flat;
+    }
+
+    .project-card {
+        top: 10px;
+        width: 84%;
+        min-height: 455px;
+        border-radius: 19px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .28);
+        transform:
+            translate3d(
+                calc(-50% + var(--translate-x, 0px)),
+                0,
+                0
+            )
+            scale(var(--card-scale, 1));
+        transition:
+            transform .35s ease,
+            opacity .3s ease;
+    }
+
+    .project-card.is-active {
+        box-shadow: 0 16px 32px rgba(0, 0, 0, .35);
+    }
+
+    .project-preview {
+        box-shadow: none;
+    }
+
+    .project-thumb {
+        height: 260px;
+        padding: 12px;
+    }
+
+    .preview-content {
+        padding: 20px 6%;
+    }
+
+    .preview-nav {
+        margin-bottom: 19px;
+    }
+
+    .preview-art {
+        min-height: 110px;
+    }
+
+    .preview-bottom {
+        margin-top: 17px;
+    }
+
+    .project-body {
+        min-height: 190px;
+        padding: 18px 20px 20px;
+    }
+
+    .portfolio-controls {
+        gap: 16px;
+    }
+
+    .portfolio-arrow {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* =========================================
+09. MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+    .portfolio-stage {
+        height: 490px;
+    }
+
+    .project-card {
+        top: 5px;
+        width: 92%;
+        min-height: 430px;
+        border-radius: 17px;
+    }
+
+    .project-thumb {
+        height: 225px;
+        padding: 9px;
+    }
+
+    .preview-browser {
+        height: 23px;
+    }
+
+    .preview-content {
+        height: calc(100% - 23px);
+        padding: 15px 6%;
+    }
+
+    .preview-nav {
+        margin-bottom: 15px;
+    }
+
+    .preview-hero {
+        gap: 8px;
+    }
+
+    .preview-heading {
+        height: 12px;
+    }
+
+    .preview-art {
+        min-height: 95px;
+    }
+
+    .preview-art::before {
+        width: 75px;
+        height: 75px;
+    }
+
+    .preview-art::after {
+        width: 45px;
+        height: 45px;
+        top: 35px;
+        left: 35px;
+    }
+
+    .preview-bottom {
+        gap: 6px;
+        margin-top: 13px;
+    }
+
+    .preview-bottom span {
+        height: 30px;
+    }
+
+    .project-body {
+        min-height: 205px;
+        padding: 17px 17px 19px;
+    }
+
+    .project-body h3 {
+        font-size: 18px;
+    }
+
+    .project-body p {
+        font-size: 12px;
+    }
+
+    .project-actions {
+        gap: 7px;
+    }
+
+    .project-actions .btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .portfolio-controls {
+        margin-top: 4px;
+        gap: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .project-card {
+        width: 96%;
+    }
+
+    .portfolio-stage {
+        height: 455px;
+    }
+
+    .project-actions .btn {
+        padding-inline: 9px;
+    }
+}
+
+/* =========================================
+10. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-preview,
+    .filter-btn,
+    .portfolio-arrow,
+    .portfolio-dot {
+        transition: none !important;
+        animation: none !important;
+    }
+}
