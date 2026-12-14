@@ -1,24 +1,60 @@
 /* =========================================================
-   MD SAGOR HOSSAIN — PREMIUM 3D PORTFOLIO
+   MD SAGOR HOSSAIN — CLEAN PREMIUM PORTFOLIO
    File: assets/css/sections/portfolio.css
 
-   Features:
-   - 3D Circular Perspective
-   - Smooth Coverflow
-   - Glassmorphism
+   DESIGN:
+   - Clean 3D Coverflow
+   - Minimal Glass Cards
+   - Balanced Card Spacing
+   - Smooth Transitions
    - Responsive Desktop / Tablet / Mobile
-   - Optimized Animations
+   - Lightweight Visual Effects
 ========================================================= */
 
 
 /* =========================================================
-   01. SECTION
+   01. PORTFOLIO SECTION
 ========================================================= */
 
 #portfolio {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+
+    --portfolio-accent: #00f5a0;
+    --portfolio-cyan: #00d9f5;
+    --portfolio-purple: #8b5cf6;
+
+    --portfolio-bg: #0d1422;
+    --portfolio-card: #111827;
+    --portfolio-border: rgba(255, 255, 255, .09);
+
+    --portfolio-text: #f7f9ff;
+    --portfolio-muted: #a7b0c2;
+}
+
+#portfolio::before {
+    content: "";
+    position: absolute;
+
+    width: min(700px, 90vw);
+    height: 500px;
+
+    top: 18%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(0, 245, 160, .07),
+        rgba(0, 217, 245, .035) 42%,
+        transparent 72%
+    );
+
+    pointer-events: none;
+    z-index: -1;
 }
 
 #portfolio .container {
@@ -44,25 +80,29 @@
 
     gap: 10px;
 
-    margin: 0 auto 55px;
+    margin: 0 auto 30px;
 }
 
 .filter-btn {
-    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    padding: 10px 19px;
+    min-height: 40px;
+    padding: 9px 17px;
 
-    border: 1px solid var(--border-color);
-    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 50px;
 
-    background: rgba(255,255,255,.035);
+    background: rgba(255, 255, 255, .035);
 
-    color: var(--text-body);
+    color: #aeb8c9;
 
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 
+    white-space: nowrap;
     cursor: pointer;
 
     transition:
@@ -73,26 +113,31 @@
 }
 
 .filter-btn:hover {
-    color: var(--text-heading);
+    color: #fff;
 
-    border-color: var(--accent-primary);
+    background: rgba(0, 245, 160, .07);
+    border-color: rgba(0, 245, 160, .35);
 
     transform: translateY(-2px);
 }
 
 .filter-btn.active {
-    color: var(--btn-text);
+    color: #061811;
 
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    background: linear-gradient(
+        120deg,
+        #00f5a0,
+        #00d9f5
+    );
 
-    box-shadow:
-        0 5px 22px rgba(0,245,160,.16);
+    border-color: transparent;
+
+    box-shadow: 0 4px 16px rgba(0, 245, 160, .15);
 }
 
 .filter-btn:focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 4px;
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
 }
 
 
@@ -102,13 +147,19 @@
 
 .portfolio-grid {
     display: block;
+
     width: 100%;
+    min-width: 0;
+
+    opacity: 1;
+    transform: none;
 }
 
 .portfolio-carousel {
     position: relative;
 
     width: 100%;
+    max-width: 1250px;
 
     margin-inline: auto;
 }
@@ -117,22 +168,31 @@
     position: relative;
 
     width: 100%;
-    height: 670px;
+    height: 475px;
 
-    perspective: 1600px;
-    perspective-origin: 50% 43%;
+    perspective: 1400px;
+    perspective-origin: 50% 42%;
 
     transform-style: preserve-3d;
-
     isolation: isolate;
 
     overflow: visible;
 
     cursor: grab;
-
     touch-action: pan-y;
+
     user-select: none;
     -webkit-user-select: none;
+}
+
+.portfolio-stage:focus {
+    outline: none;
+}
+
+.portfolio-stage:focus-visible {
+    outline: 2px solid rgba(0, 245, 160, .65);
+    outline-offset: 5px;
+    border-radius: 18px;
 }
 
 .portfolio-stage.is-grabbing,
@@ -142,31 +202,39 @@
 
 
 /* =========================================================
-   04. 3D PROJECT CARDS
+   04. PROJECT CARDS
 ========================================================= */
 
 .project-card {
     position: absolute;
 
-    top: 10px;
+    top: 8px;
     left: 50%;
 
-    width: min(790px, 68%);
-    min-height: 510px;
+    display: flex;
+    flex-direction: column;
+
+    width: min(360px, 34%);
+    height: 445px;
 
     margin: 0;
     padding: 0;
 
     overflow: hidden;
 
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 25px;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 19px;
 
-    background: #151824;
+    background: var(--portfolio-card);
 
     box-shadow:
-        0 20px 60px rgba(0,0,0,.35),
-        inset 0 1px 0 rgba(255,255,255,.06);
+        0 16px 42px rgba(0, 0, 0, .32),
+        inset 0 1px 0 rgba(255, 255, 255, .035);
+
+    /*
+       JavaScript controls all card transforms.
+       Keep this as the only transform system.
+    */
 
     transform:
         translate3d(
@@ -178,7 +246,6 @@
         scale(var(--card-scale, 1));
 
     transform-origin: center center;
-
     transform-style: preserve-3d;
 
     backface-visibility: hidden;
@@ -193,64 +260,79 @@
     will-change: transform, opacity;
 
     transition:
-        transform .72s cubic-bezier(.22,.72,.2,1),
-        opacity .55s ease,
-        border-color .4s ease,
-        box-shadow .5s ease;
+        transform .7s cubic-bezier(.22, 1, .36, 1),
+        opacity .45s ease,
+        filter .45s ease,
+        border-color .35s ease,
+        box-shadow .45s ease;
 }
+
+
+/* ACTIVE CARD */
 
 .project-card.is-active {
     opacity: 1;
     visibility: visible;
-
     pointer-events: auto;
 
     z-index: 100;
 
-    border-color: rgba(0,245,160,.38);
+    border-color: rgba(0, 245, 160, .42);
+
+    filter: brightness(1);
 
     box-shadow:
-        0 30px 85px rgba(0,0,0,.48),
-        0 0 35px rgba(0,245,160,.09),
-        inset 0 1px 0 rgba(255,255,255,.08);
+        0 22px 55px rgba(0, 0, 0, .42),
+        0 0 22px rgba(0, 245, 160, .075);
 }
 
-.project-card.is-side {
-    opacity: .75;
-    visibility: visible;
 
+/* SIDE CARDS */
+
+.project-card.is-side {
+    opacity: .78;
+    visibility: visible;
     pointer-events: auto;
 
     z-index: 50;
 
+    filter: brightness(.76) saturate(.85);
+
     cursor: pointer;
 }
 
-.project-card.is-far {
-    opacity: .32;
-    visibility: visible;
+.project-card.is-side:hover {
+    opacity: .95;
+    filter: brightness(.95) saturate(1);
+}
 
+
+/* FAR CARDS */
+
+.project-card.is-far {
+    opacity: .42;
+    visibility: visible;
     pointer-events: auto;
 
     z-index: 10;
 
+    filter: brightness(.55) saturate(.7);
+
     cursor: pointer;
 }
+
+
+/* HIDDEN CARDS */
 
 .project-card.is-hidden {
     opacity: 0;
     visibility: hidden;
-
     pointer-events: none;
-}
-
-.project-card.is-side:hover {
-    opacity: .9;
 }
 
 
 /* =========================================================
-   05. CARD GLOW
+   05. ACTIVE CARD DETAIL
 ========================================================= */
 
 .project-card.is-active::before {
@@ -262,45 +344,64 @@
     z-index: 3;
 
     border-radius: inherit;
-
     pointer-events: none;
 
-    background:
-        linear-gradient(
-            125deg,
-            rgba(0,245,160,.055),
-            transparent 35%,
-            transparent 70%,
-            rgba(0,217,245,.045)
-        );
+    background: linear-gradient(
+        135deg,
+        rgba(0, 245, 160, .035),
+        transparent 45%,
+        rgba(0, 217, 245, .025)
+    );
+}
+
+.project-card.is-active::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 12%;
+
+    width: 76%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 245, 160, .7),
+        transparent
+    );
+
+    pointer-events: none;
+    z-index: 4;
 }
 
 
 /* =========================================================
-   06. PROJECT PREVIEW
+   06. PROJECT THUMBNAIL
 ========================================================= */
 
 .project-thumb {
     position: relative;
 
     display: block;
+    flex: 0 0 auto;
 
-    height: 320px;
-
-    padding: 16px;
+    height: 205px;
+    padding: 10px;
 
     overflow: hidden;
 
     background:
         radial-gradient(
-            circle at 80% 10%,
-            rgba(0,245,160,.14),
-            transparent 35%
+            circle at 15% 15%,
+            rgba(0, 245, 160, .10),
+            transparent 40%
         ),
         linear-gradient(
-            135deg,
-            #222b43,
-            #111827
+            145deg,
+            #192638,
+            #101827
         );
 }
 
@@ -312,20 +413,21 @@
 
     overflow: hidden;
 
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 9px;
 
     background: #f7f8fc;
 
-    box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
 
-    transform: translate3d(0,5px,0);
+    transform: translate3d(0, 5px, 0);
 
-    transition: transform .55s ease;
+    transition:
+        transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 
 .project-card.is-active .project-preview {
-    transform: translate3d(0,0,0);
+    transform: translate3d(0, 0, 0);
 }
 
 
@@ -340,29 +442,40 @@
     align-items: center;
 
     gap: 5px;
-
-    padding: 0 12px;
+    padding: 0 11px;
 
     background: #e9ebf1;
 }
 
 .preview-browser span {
-    width: 6px;
-    height: 6px;
+    flex: 0 0 auto;
+
+    width: 7px;
+    height: 7px;
 
     border-radius: 50%;
-
     background: #b5bac7;
 }
 
-.preview-address {
-    width: 34%;
-    height: 9px;
+.preview-browser span:first-child {
+    background: #ff6b70;
+}
 
-    margin-left: 12px;
+.preview-browser span:nth-child(2) {
+    background: #ffca58;
+}
+
+.preview-browser span:nth-child(3) {
+    background: #42cb88;
+}
+
+.preview-address {
+    width: 36%;
+    height: 8px;
+
+    margin-left: 9px;
 
     border-radius: 20px;
-
     background: #d5d8e1;
 }
 
@@ -375,15 +488,17 @@
     position: relative;
 
     height: calc(100% - 28px);
-
-    padding: 25px 7%;
+    padding: 23px 7%;
 
     overflow: hidden;
 
     color: #192033;
 
-    background:
-        linear-gradient(145deg,#fff,#eef1f8);
+    background: linear-gradient(
+        145deg,
+        #fff,
+        #eef1f8
+    );
 }
 
 .preview-nav {
@@ -391,31 +506,30 @@
     align-items: center;
     justify-content: space-between;
 
-    margin-bottom: 27px;
+    margin-bottom: 23px;
 }
 
 .preview-logo {
-    width: 65px;
-    height: 10px;
+    width: 68px;
+    height: 11px;
 
     border-radius: 5px;
 
-    background: var(--preview-accent,#6759e8);
+    background: var(--preview-accent, #6759e8);
 }
 
 .preview-nav-lines {
     display: flex;
-    gap: 8px;
+    gap: 7px;
 }
 
 .preview-nav-lines i {
     display: block;
 
-    width: 24px;
+    width: 23px;
     height: 5px;
 
     border-radius: 5px;
-
     background: #c7ccda;
 }
 
@@ -423,8 +537,7 @@
     display: grid;
 
     grid-template-columns: 1.1fr .9fr;
-
-    gap: 15px;
+    gap: 13px;
 
     align-items: center;
 }
@@ -434,7 +547,7 @@
     flex-direction: column;
     align-items: flex-start;
 
-    gap: 9px;
+    gap: 8px;
 }
 
 .preview-kicker {
@@ -443,17 +556,15 @@
 
     border-radius: 5px;
 
-    background: var(--preview-accent,#6759e8);
+    background: var(--preview-accent, #6759e8);
 }
 
 .preview-heading {
     width: 100%;
     max-width: 230px;
-
-    height: 17px;
+    height: 16px;
 
     border-radius: 4px;
-
     background: #263047;
 }
 
@@ -466,7 +577,6 @@
     height: 5px;
 
     border-radius: 5px;
-
     background: #cbd0dc;
 }
 
@@ -475,36 +585,29 @@
 }
 
 .preview-button {
-    width: 74px;
-    height: 21px;
+    width: 75px;
+    height: 22px;
 
-    margin-top: 7px;
+    margin-top: 6px;
 
-    border-radius: 5px;
+    border-radius: 6px;
 
-    background: var(--preview-accent,#6759e8);
+    background: var(--preview-accent, #6759e8);
 }
 
 .preview-art {
     position: relative;
 
-    min-height: 135px;
+    min-height: 130px;
 
     overflow: hidden;
+    border-radius: 12px;
 
-    border-radius: 13px;
-
-    background:
-        radial-gradient(
-            circle at 65% 30%,
-            rgba(255,255,255,.8),
-            transparent 30%
-        ),
-        linear-gradient(
-            145deg,
-            var(--preview-accent,#6759e8),
-            #263047
-        );
+    background: linear-gradient(
+        145deg,
+        var(--preview-accent, #6759e8),
+        #263047
+    );
 }
 
 .preview-art::before,
@@ -513,8 +616,7 @@
 
     position: absolute;
 
-    border: 1px solid rgba(255,255,255,.45);
-
+    border: 1px solid rgba(255, 255, 255, .4);
     border-radius: 50%;
 }
 
@@ -522,7 +624,7 @@
     width: 105px;
     height: 105px;
 
-    top: 20px;
+    top: 18px;
     left: 20px;
 }
 
@@ -530,27 +632,25 @@
     width: 65px;
     height: 65px;
 
-    top: 40px;
+    top: 38px;
     left: 40px;
 
-    background: rgba(255,255,255,.13);
+    background: rgba(255, 255, 255, .12);
 }
 
 .preview-bottom {
     display: grid;
 
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
 
-    gap: 10px;
-
-    margin-top: 24px;
+    margin-top: 21px;
 }
 
 .preview-bottom span {
-    height: 43px;
+    height: 40px;
 
     border-radius: 7px;
-
     background: #e5e8f0;
 }
 
@@ -559,19 +659,19 @@
    09. PREVIEW THEMES
 ========================================================= */
 
-.preview-theme-1 { --preview-accent:#536df0; }
-.preview-theme-2 { --preview-accent:#159b82; }
-.preview-theme-3 { --preview-accent:#e58a38; }
-.preview-theme-4 { --preview-accent:#d94f73; }
-.preview-theme-5 { --preview-accent:#7758dc; }
-.preview-theme-6 { --preview-accent:#2589bd; }
+.preview-theme-1 { --preview-accent: #536df0; }
+.preview-theme-2 { --preview-accent: #159b82; }
+.preview-theme-3 { --preview-accent: #e58a38; }
+.preview-theme-4 { --preview-accent: #d94f73; }
+.preview-theme-5 { --preview-accent: #7758dc; }
+.preview-theme-6 { --preview-accent: #2589bd; }
 
 .preview-theme-3 .preview-art {
-    background: linear-gradient(145deg,#f0a64c,#d75c35);
+    background: linear-gradient(145deg, #f0a64c, #d75c35);
 }
 
 .preview-theme-5 .preview-content {
-    background: linear-gradient(145deg,#171c32,#303454);
+    background: linear-gradient(145deg, #171c32, #303454);
 }
 
 .preview-theme-5 .preview-heading {
@@ -592,16 +692,22 @@
 ========================================================= */
 
 .project-body {
+    position: relative;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
-    min-height: 205px;
+    flex: 1 1 auto;
+    min-height: 0;
 
-    padding: 23px 28px 25px;
+    padding: 18px 19px 19px;
 
-    background:
-        linear-gradient(145deg,#191e2d,#121622);
+    background: linear-gradient(
+        145deg,
+        #172033,
+        #101724
+    );
 }
 
 .project-info-top {
@@ -609,7 +715,7 @@
     align-items: center;
     justify-content: space-between;
 
-    gap: 12px;
+    gap: 10px;
 
     margin-bottom: 9px;
 }
@@ -617,33 +723,36 @@
 .project-cat {
     margin: 0;
 
-    color: var(--accent-primary);
+    color: var(--portfolio-accent);
 
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
 
     letter-spacing: 1.2px;
     text-transform: uppercase;
 }
 
 .project-number {
-    color: rgba(255,255,255,.42);
+    flex: 0 0 auto;
 
-    font-family: 'Space Grotesk',sans-serif;
+    color: rgba(255, 255, 255, .4);
 
-    font-size: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
     font-weight: 700;
 }
 
 .project-body h3 {
-    margin: 0 0 8px;
+    margin: 0 0 9px;
 
-    color: var(--text-heading,#fff);
+    color: var(--portfolio-text);
 
-    font-family: 'Space Grotesk',sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
 
-    font-size: clamp(18px,2vw,23px);
     line-height: 1.3;
+    letter-spacing: -.4px;
 }
 
 .project-body p {
@@ -651,27 +760,36 @@
 
     margin: 0;
 
-    color: var(--text-muted,#a7adbd);
+    color: var(--portfolio-muted);
 
-    font-size: 13px;
-    line-height: 1.7;
+    font-size: 12px;
+    line-height: 1.65;
 }
 
 .project-actions {
     display: flex;
     flex-wrap: wrap;
 
-    gap: 10px;
-
-    margin-top: 17px;
+    gap: 9px;
+    margin-top: 14px;
 }
 
 .project-actions .btn {
     min-height: 36px;
 
-    padding: 8px 16px;
+    padding: 9px 14px;
 
-    font-size: 12px;
+    font-size: 11px;
+    white-space: nowrap;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.project-actions .btn:hover {
+    transform: translateY(-2px);
 }
 
 
@@ -681,13 +799,12 @@
 
 .portfolio-controls {
     display: flex;
-
     justify-content: center;
     align-items: center;
 
-    gap: 22px;
+    gap: 19px;
 
-    margin-top: 18px;
+    margin-top: 9px;
 }
 
 .portfolio-arrow {
@@ -696,17 +813,16 @@
 
     flex: 0 0 auto;
 
-    width: 45px;
-    height: 45px;
+    width: 42px;
+    height: 42px;
 
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(255, 255, 255, .11);
     border-radius: 50%;
 
-    background: rgba(255,255,255,.045);
+    background: rgba(255, 255, 255, .045);
 
-    color: var(--text-heading);
-
-    font-size: 20px;
+    color: #fff;
+    font-size: 17px;
 
     cursor: pointer;
 
@@ -718,19 +834,28 @@
 }
 
 .portfolio-arrow:hover {
-    color: var(--btn-text);
+    color: #071b15;
 
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    background: var(--portfolio-accent);
+    border-color: var(--portfolio-accent);
 
-    transform: scale(1.08);
+    transform: scale(1.06);
+}
+
+.portfolio-arrow:active {
+    transform: scale(.94);
 }
 
 .portfolio-arrow:focus-visible,
 .portfolio-dot:focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 4px;
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
 }
+
+
+/* =========================================================
+   12. PAGINATION
+========================================================= */
 
 .portfolio-pagination {
     display: flex;
@@ -741,15 +866,15 @@
 }
 
 .portfolio-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
 
     padding: 0;
 
     border: 0;
     border-radius: 20px;
 
-    background: rgba(255,255,255,.28);
+    background: rgba(255, 255, 255, .25);
 
     cursor: pointer;
 
@@ -759,64 +884,71 @@
 }
 
 .portfolio-dot.active {
-    width: 27px;
+    width: 23px;
 
-    background: var(--accent-primary);
+    background: var(--portfolio-accent);
 }
 
 .portfolio-counter {
-    min-width: 48px;
+    min-width: 46px;
 
-    color: var(--text-muted);
+    color: #a7b0c2;
 
-    font-family: 'Space Grotesk',sans-serif;
-
-    font-size: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
     font-weight: 600;
 
     text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 
 /* =========================================================
-   12. EMPTY STATE
+   13. EMPTY STATE
 ========================================================= */
 
 .portfolio-empty {
-    padding: 55px 20px;
+    padding: 45px 20px;
 
-    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 16px;
 
+    background: rgba(255, 255, 255, .025);
+
+    color: var(--portfolio-muted);
     text-align: center;
 }
 
 
 /* =========================================================
-   13. TABLET
+   14. SMALL DESKTOP
 ========================================================= */
 
 @media (max-width: 1100px) {
 
     .portfolio-stage {
-        height: 640px;
-
-        perspective: 1300px;
+        height: 455px;
+        perspective: 1250px;
     }
 
     .project-card {
-        width: min(730px,76%);
-        min-height: 495px;
+        width: 42%;
+        height: 425px;
     }
 
     .project-thumb {
-        height: 295px;
+        height: 190px;
+    }
+
+    .project-body {
+        padding: 16px 17px;
     }
 
 }
 
 
 /* =========================================================
-   14. MOBILE / TABLET
+   15. TABLET
 ========================================================= */
 
 @media (max-width: 768px) {
@@ -827,79 +959,67 @@
 
     .portfolio-filters {
         gap: 8px;
-
-        margin-bottom: 38px;
+        margin-bottom: 24px;
     }
 
     .filter-btn {
-        padding: 9px 13px;
-
-        font-size: 12px;
+        min-height: 37px;
+        padding: 8px 13px;
+        font-size: 11px;
     }
 
     .portfolio-stage {
-        height: 555px;
-
+        height: 445px;
         perspective: 1050px;
-        perspective-origin: 50% 42%;
     }
 
     .project-card {
-        top: 5px;
+        top: 8px;
 
-        width: 82%;
-        min-height: 465px;
+        width: 68%;
+        height: 420px;
 
-        border-radius: 20px;
-
-        transition:
-            transform .6s cubic-bezier(.22,.72,.2,1),
-            opacity .4s ease,
-            border-color .3s ease;
+        border-radius: 17px;
     }
 
     .project-thumb {
-        height: 265px;
-
-        padding: 12px;
+        height: 180px;
+        padding: 9px;
     }
 
     .preview-content {
-        padding: 19px 6%;
+        padding: 18px 6%;
     }
 
     .preview-nav {
-        margin-bottom: 19px;
+        margin-bottom: 17px;
     }
 
     .preview-art {
-        min-height: 110px;
+        min-height: 105px;
     }
 
     .preview-bottom {
-        margin-top: 17px;
+        margin-top: 15px;
     }
 
     .project-body {
-        min-height: 195px;
+        padding: 16px;
+    }
 
-        padding: 18px 20px 20px;
+    .project-body h3 {
+        font-size: 17px;
     }
 
     .portfolio-controls {
-        gap: 15px;
-    }
-
-    .portfolio-arrow {
-        width: 41px;
-        height: 41px;
+        gap: 14px;
     }
 
 }
 
 
 /* =========================================================
-   15. SMALL MOBILE
+   16. MOBILE
 ========================================================= */
 
 @media (max-width: 520px) {
@@ -910,16 +1030,17 @@
 
     .portfolio-filters {
         justify-content: flex-start;
-
         flex-wrap: nowrap;
 
         overflow-x: auto;
         overflow-y: hidden;
 
-        padding: 4px 2px 12px;
+        gap: 8px;
+
+        margin-bottom: 21px;
+        padding: 4px 2px 10px;
 
         scrollbar-width: none;
-
         -webkit-overflow-scrolling: touch;
     }
 
@@ -930,46 +1051,61 @@
     .filter-btn {
         flex: 0 0 auto;
 
-        white-space: nowrap;
+        min-height: 36px;
+        padding: 8px 13px;
+
+        font-size: 10px;
     }
 
     .portfolio-stage {
-        height: 490px;
+        height: 430px;
 
         perspective: 900px;
+        perspective-origin: 50% 42%;
     }
 
     .project-card {
-        top: 4px;
+        top: 5px;
 
-        width: 88%;
-        min-height: 430px;
+        width: 72%;
+        height: 405px;
 
-        border-radius: 17px;
+        border-radius: 16px;
     }
 
     .project-thumb {
-        height: 225px;
+        height: 170px;
+        padding: 8px;
+    }
 
-        padding: 9px;
+    .project-preview {
+        border-radius: 8px;
     }
 
     .preview-browser {
-        height: 23px;
+        height: 22px;
+    }
+
+    .preview-browser span {
+        width: 6px;
+        height: 6px;
     }
 
     .preview-content {
-        height: calc(100% - 23px);
-
-        padding: 15px 6%;
+        height: calc(100% - 22px);
+        padding: 14px 6%;
     }
 
     .preview-nav {
-        margin-bottom: 15px;
+        margin-bottom: 14px;
     }
 
     .preview-hero {
-        gap: 8px;
+        gap: 7px;
+    }
+
+    .preview-copy {
+        gap: 7px;
     }
 
     .preview-heading {
@@ -977,68 +1113,82 @@
     }
 
     .preview-art {
-        min-height: 95px;
+        min-height: 88px;
+        border-radius: 8px;
     }
 
     .preview-art::before {
-        width: 75px;
-        height: 75px;
+        width: 72px;
+        height: 72px;
+
+        top: 12px;
+        left: 12px;
     }
 
     .preview-art::after {
-        width: 45px;
-        height: 45px;
+        width: 44px;
+        height: 44px;
 
-        top: 35px;
-        left: 35px;
+        top: 26px;
+        left: 26px;
     }
 
     .preview-bottom {
         gap: 6px;
-
-        margin-top: 13px;
+        margin-top: 12px;
     }
 
     .preview-bottom span {
-        height: 30px;
+        height: 27px;
     }
 
     .project-body {
-        min-height: 205px;
+        padding: 15px 14px 16px;
+    }
 
-        padding: 17px 16px 18px;
+    .project-info-top {
+        margin-bottom: 7px;
+    }
+
+    .project-cat {
+        font-size: 9px;
+        letter-spacing: .9px;
+    }
+
+    .project-number {
+        font-size: 10px;
     }
 
     .project-body h3 {
-        font-size: 17px;
+        font-size: 16px;
+        line-height: 1.3;
     }
 
     .project-body p {
-        font-size: 12px;
-        line-height: 1.6;
+        font-size: 11px;
+        line-height: 1.55;
     }
 
     .project-actions {
         gap: 7px;
+        margin-top: 12px;
     }
 
     .project-actions .btn {
-        padding: 8px 11px;
-
-        font-size: 11px;
+        min-height: 33px;
+        padding: 8px 10px;
+        font-size: 10px;
     }
 
     .portfolio-controls {
-        gap: 11px;
-
-        margin-top: 9px;
+        gap: 10px;
+        margin-top: 8px;
     }
 
     .portfolio-arrow {
-        width: 37px;
-        height: 37px;
-
-        font-size: 17px;
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
     }
 
     .portfolio-pagination {
@@ -1051,39 +1201,11 @@
     }
 
     .portfolio-dot.active {
-        width: 21px;
+        width: 19px;
     }
 
     .portfolio-counter {
-        min-width: 43px;
-
-        font-size: 11px;
-    }
-
-}
-
-
-/* =========================================================
-   16. EXTRA SMALL DEVICES
-========================================================= */
-
-@media (max-width: 360px) {
-
-    .portfolio-stage {
-        height: 470px;
-    }
-
-    .project-card {
-        width: 91%;
-        min-height: 420px;
-    }
-
-    .project-body {
-        padding-inline: 13px;
-    }
-
-    .project-actions .btn {
-        padding-inline: 8px;
+        min-width: 40px;
         font-size: 10px;
     }
 
@@ -1091,7 +1213,50 @@
 
 
 /* =========================================================
-   17. REDUCED MOTION
+   17. EXTRA SMALL DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .portfolio-stage {
+        height: 415px;
+    }
+
+    .project-card {
+        width: 76%;
+        height: 395px;
+    }
+
+    .project-thumb {
+        height: 160px;
+    }
+
+    .project-body {
+        padding: 14px 12px;
+    }
+
+    .project-body h3 {
+        font-size: 15px;
+    }
+
+    .project-actions {
+        gap: 6px;
+    }
+
+    .project-actions .btn {
+        padding-inline: 8px;
+        font-size: 9px;
+    }
+
+    .portfolio-controls {
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================================
+   18. REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {

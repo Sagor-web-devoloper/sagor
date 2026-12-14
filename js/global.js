@@ -1,19 +1,21 @@
 /* =========================================
    MD SAGOR HOSSAIN PORTFOLIO
-   GLOBAL JAVASCRIPT (OPTIMIZED)
+   GLOBAL JAVASCRIPT — OPTIMIZED & FIXED
 ========================================= */
 
 (() => {
     "use strict";
 
     const rootEl = document.documentElement;
+
     if (rootEl.dataset.globalJsReady === "true") {
         return;
     }
+
     rootEl.dataset.globalJsReady = "true";
 
     /* =====================================
-       1. GLOBAL SETTINGS
+       01. GLOBAL SETTINGS
     ===================================== */
 
     const controller = new AbortController();
@@ -29,8 +31,10 @@
 
     const isMobileViewport = () => window.innerWidth <= 767;
 
+    let isDestroyed = false;
+
     /* =====================================
-       2. SCROLL PROGRESS, ACTIVE NAV & BACK TO TOP
+       02. SCROLL PROGRESS & NAVIGATION
     ===================================== */
 
     const progressBar = document.getElementById("scroll-progress");
@@ -45,11 +49,10 @@
     ];
 
     const navTargets = new Set(
-        navLinks.map((link) => link.getAttribute("href"))
+        navLinks.map(link => link.getAttribute("href"))
     );
 
     let scrollTicking = false;
-    let isDestroyed = false;
 
     function updateScrollUI() {
         if (isDestroyed) {
@@ -58,40 +61,65 @@
         }
 
         const scrollTop = window.scrollY;
+
         const docHeight =
-            document.documentElement.scrollHeight - window.innerHeight;
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        /* Scroll Progress */
 
         if (progressBar) {
             const progress = docHeight > 0
                 ? (scrollTop / docHeight) * 100
                 : 0;
-            const clamped = Math.min(100, Math.max(0, progress));
-            progressBar.style.width = `${clamped.toFixed(2)}%`;
+
+            progressBar.style.width =
+                `${Math.min(100, Math.max(0, progress)).toFixed(2)}%`;
         }
+
+        /* Back To Top */
 
         if (backToTop) {
-            backToTop.classList.toggle("show", scrollTop > 400);
+            backToTop.classList.toggle(
+                "show",
+                scrollTop > 400
+            );
         }
 
-        if (navLinks.length) {
-            let current = sections.length ? `#${sections[0].id}` : "";
+        /* Active Navigation */
 
-            for (let i = 0; i < sections.length; i++) {
-                const section = sections[i];
+        if (navLinks.length) {
+            let current = sections.length
+                ? `#${sections[0].id}`
+                : "";
+
+            for (const section of sections) {
                 const sectionId = `#${section.id}`;
-                if (navTargets.has(sectionId) && scrollTop >= section.offsetTop - 160) {
+
+                if (
+                    navTargets.has(sectionId) &&
+                    scrollTop >= section.offsetTop - 160
+                ) {
                     current = sectionId;
                 }
             }
 
-            if (docHeight > 0 && scrollTop >= docHeight - 4) {
-                current = navLinks[navLinks.length - 1]?.getAttribute("href") || current;
+            if (
+                docHeight > 0 &&
+                scrollTop >= docHeight - 4
+            ) {
+                current =
+                    navLinks[navLinks.length - 1]?.getAttribute("href") ||
+                    current;
             }
 
-            navLinks.forEach((link) => {
-                const isActive = link.getAttribute("href") === current;
-                link.classList.toggle("active", isActive);
-                if (isActive) {
+            navLinks.forEach(link => {
+                const active =
+                    link.getAttribute("href") === current;
+
+                link.classList.toggle("active", active);
+
+                if (active) {
                     link.setAttribute("aria-current", "location");
                 } else {
                     link.removeAttribute("aria-current");
@@ -104,14 +132,27 @@
 
     function requestScrollUpdate() {
         if (isDestroyed || scrollTicking) return;
+
         scrollTicking = true;
+
         requestAnimationFrame(updateScrollUI);
     }
 
-    window.addEventListener("scroll", requestScrollUpdate, { signal, passive: true });
-    window.addEventListener("resize", requestScrollUpdate, { signal, passive: true });
+    window.addEventListener(
+        "scroll",
+        requestScrollUpdate,
+        { signal, passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        requestScrollUpdate,
+        { signal, passive: true }
+    );
 
     updateScrollUI();
+
+    /* Back To Top Click */
 
     if (backToTop) {
         backToTop.addEventListener(
@@ -119,7 +160,9 @@
             () => {
                 window.scrollTo({
                     top: 0,
-                    behavior: prefersReducedMotion ? "auto" : "smooth"
+                    behavior: prefersReducedMotion
+                        ? "auto"
+                        : "smooth"
                 });
             },
             { signal }
@@ -127,14 +170,17 @@
     }
 
     /* =====================================
-       3. SCROLL REVEAL ANIMATION
+       03. GLOBAL SCROLL REVEAL
+       
+       IMPORTANT:
+       .project-card is intentionally excluded.
+       Portfolio has its own 3D transform engine.
     ===================================== */
 
     const CARD_SELECTOR = [
         ".service-card",
         ".skill-card",
         ".process-card",
-        ".project-card",
         ".timeline-item",
         ".edu-card",
         ".tool-pill",
@@ -145,12 +191,13 @@
 
     if ("IntersectionObserver" in window) {
         revealObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        revealObserver.unobserve(entry.target);
-                    }
+            entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(entry.target);
                 });
             },
             {
@@ -161,24 +208,32 @@
     }
 
     function registerReveals(root = document) {
+        if (isDestroyed || !root) return;
+
         const cards = root.querySelectorAll(CARD_SELECTOR);
+
         const stepMs = isMobileViewport() ? 40 : 80;
 
-        cards.forEach((card) => {
-            if (card.dataset.revealReady === "true") return;
+        cards.forEach(card => {
+            if (card.dataset.revealReady === "true") {
+                return;
+            }
 
             card.dataset.revealReady = "true";
+
             card.classList.add("reveal");
 
             const siblings = card.parentElement
                 ? [...card.parentElement.children]
                 : [];
+
             const index = siblings.indexOf(card);
 
-            card.style.transitionDelay = `${(index % 4) * stepMs}ms`;
+            card.style.transitionDelay =
+                `${(index % 4) * stepMs}ms`;
         });
 
-        root.querySelectorAll(".reveal:not(.visible)").forEach((element) => {
+        root.querySelectorAll(".reveal:not(.visible)").forEach(element => {
             if (prefersReducedMotion || !revealObserver) {
                 element.classList.add("visible");
             } else {
@@ -190,21 +245,25 @@
     registerReveals();
 
     /* =====================================
-       4. DYNAMIC CONTENT OBSERVER
+       04. DYNAMIC CONTENT OBSERVER
     ===================================== */
 
     const main = document.querySelector("main");
+
     let contentObserver = null;
+    let mutationPending = false;
 
     if (main && "MutationObserver" in window) {
-        let mutationPending = false;
-
         contentObserver = new MutationObserver(() => {
             if (isDestroyed || mutationPending) return;
+
             mutationPending = true;
 
             requestAnimationFrame(() => {
+                if (isDestroyed) return;
+
                 registerReveals(main);
+
                 mutationPending = false;
             });
         });
@@ -216,13 +275,19 @@
     }
 
     /* =====================================
-       5. CUSTOM CURSOR (DESKTOP POINTER ONLY)
+       05. CUSTOM CURSOR
     ===================================== */
 
-    if (isFinePointer && !prefersReducedMotion && !isMobileViewport()) {
+    if (
+        isFinePointer &&
+        !prefersReducedMotion &&
+        !isMobileViewport()
+    ) {
         const cursor = document.createElement("div");
+
         cursor.className = "custom-cursor";
         cursor.setAttribute("aria-hidden", "true");
+
         document.body.appendChild(cursor);
 
         let mouseX = -100;
@@ -231,32 +296,43 @@
 
         window.addEventListener(
             "mousemove",
-            (event) => {
+            event => {
                 if (isDestroyed || isMobileViewport()) return;
+
                 mouseX = event.clientX;
                 mouseY = event.clientY;
 
-                if (!cursorTicking) {
-                    cursorTicking = true;
-                    requestAnimationFrame(() => {
-                        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-                        cursorTicking = false;
-                    });
-                }
+                if (cursorTicking) return;
+
+                cursorTicking = true;
+
+                requestAnimationFrame(() => {
+                    if (!isDestroyed) {
+                        cursor.style.transform =
+                            `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+                    }
+
+                    cursorTicking = false;
+                });
             },
             { signal, passive: true }
         );
 
         document.addEventListener(
             "mouseover",
-            (event) => {
+            event => {
                 const target = event.target;
+
                 if (!(target instanceof Element)) return;
 
                 const interactive = target.closest(
                     "a, button, input, textarea, select, .glass-card"
                 );
-                cursor.classList.toggle("hovering", Boolean(interactive));
+
+                cursor.classList.toggle(
+                    "hovering",
+                    Boolean(interactive)
+                );
             },
             { signal, passive: true }
         );
@@ -275,31 +351,40 @@
     }
 
     /* =====================================
-       6. SMOOTH ANCHOR SCROLL
+       06. SMOOTH ANCHOR SCROLL
     ===================================== */
 
     document.addEventListener(
         "click",
-        (event) => {
-            const link = event.target.closest('a[href^="#"]');
+        event => {
+            const target = event.target;
+
+            if (!(target instanceof Element)) return;
+
+            const link = target.closest('a[href^="#"]');
+
             if (!link) return;
 
             const href = link.getAttribute("href");
+
             if (!href || href === "#") return;
 
-            let target;
+            let destination;
+
             try {
-                target = document.querySelector(href);
+                destination = document.querySelector(href);
             } catch {
                 return;
             }
 
-            if (!target) return;
+            if (!destination) return;
 
             event.preventDefault();
 
-            target.scrollIntoView({
-                behavior: prefersReducedMotion ? "auto" : "smooth",
+            destination.scrollIntoView({
+                behavior: prefersReducedMotion
+                    ? "auto"
+                    : "smooth",
                 block: "start"
             });
 
@@ -311,15 +396,17 @@
     );
 
     /* =====================================
-       7. ESCAPE KEY SUPPORT
+       07. ESCAPE KEY SUPPORT
     ===================================== */
 
     document.addEventListener(
         "keydown",
-        (event) => {
+        event => {
             if (event.key !== "Escape") return;
 
-            document.querySelectorAll(".modal.active, .modal.show").forEach((modal) => {
+            document.querySelectorAll(
+                ".modal.active, .modal.show"
+            ).forEach(modal => {
                 modal.classList.remove("active", "show");
             });
         },
@@ -327,28 +414,40 @@
     );
 
     /* =====================================
-       8. CURRENT YEAR
+       08. CURRENT YEAR
     ===================================== */
 
-    const currentYear = String(new Date().getFullYear());
-    document.querySelectorAll("[data-current-year]").forEach((element) => {
+    const currentYear = String(
+        new Date().getFullYear()
+    );
+
+    document.querySelectorAll(
+        "[data-current-year]"
+    ).forEach(element => {
         element.textContent = currentYear;
     });
 
     /* =====================================
-       9. PAGE READY & CLEANUP
+       09. PAGE READY
     ===================================== */
 
     document.body.classList.add("page-ready");
+
+    /* =====================================
+       10. CLEANUP
+    ===================================== */
 
     window.addEventListener(
         "pagehide",
         () => {
             isDestroyed = true;
+
             revealObserver?.disconnect();
             contentObserver?.disconnect();
+
             controller.abort();
         },
         { once: true }
     );
+
 })();
