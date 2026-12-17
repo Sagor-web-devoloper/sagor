@@ -1,23 +1,718 @@
-/* assets/css/sections/testimonials.css */
+/* =========================================================
+   TESTIMONIALS & FREELANCE PLATFORMS
+   PREMIUM CLIENT COLLABORATION SHOWCASE
+   Version 3.0
+========================================================= */
+
+#testimonials {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#testimonials .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= MAIN BOX ================= */
+
 .testimonial-box {
-  max-width: 780px;
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 36px;
+  padding: 34px;
+  overflow: hidden;
+
+  border: 1px solid transparent;
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(10, 23, 43, 0.98),
+      rgba(8, 14, 29, 0.98)
+    ) padding-box,
+    linear-gradient(
+      110deg,
+      #00DDB0,
+      #168DCA,
+      #8B5CF6
+    ) border-box;
+
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.25),
+    inset 0 0 35px rgba(53, 214, 154, 0.025);
+}
+
+/* ================= BACKGROUND GLOW ================= */
+
+.testimonial-glow {
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.testimonial-glow-left {
+  top: 0;
+  left: -130px;
+  background: #00DDB0;
+}
+
+.testimonial-glow-right {
+  right: -130px;
+  bottom: -100px;
+  background: #8B5CF6;
+}
+
+/* ================= TWO COLUMN LAYOUT ================= */
+
+.testimonial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 65px);
+}
+
+/* ================= LEFT VISUAL ================= */
+
+.testimonial-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 430px;
+  padding: 20px;
+  overflow: hidden;
+
+  border: 1px solid rgba(53, 214, 154, 0.18);
+  border-radius: 21px;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 195, 190, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(12, 39, 62, 0.75),
+      rgba(14, 17, 43, 0.85)
+    );
+}
+
+.testimonial-visual::before,
+.testimonial-visual::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(53, 214, 154, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.testimonial-visual::before {
+  top: 65px;
+  left: -90px;
+}
+
+.testimonial-visual::after {
+  right: -110px;
+  bottom: 30px;
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+/* VISUAL TOP */
+
+.testimonial-visual-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.testimonial-visual-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35D69A;
+  opacity: 0.8;
+}
+
+.testimonial-visual-dot:nth-child(2) {
+  background: #38BDF8;
+}
+
+.testimonial-visual-dot:nth-child(3) {
+  background: #8B5CF6;
+}
+
+.testimonial-visual-label {
+  margin-left: 8px;
+  color: #91A6BD;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+/* WORLD ICON */
+
+.testimonial-world {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(53, 214, 154, 0.13);
+}
+
+.testimonial-world i {
+  font-size: 165px;
+}
+
+/* LAPTOP */
+
+.testimonial-laptop {
+  position: relative;
+  z-index: 2;
+  width: min(85%, 310px);
+  margin: 75px auto 55px;
+  transform: perspective(700px) rotateY(-7deg) rotateX(3deg);
+  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.3));
+  animation: testimonialFloat 5s ease-in-out infinite;
+}
+
+.testimonial-laptop-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 205px;
+  padding: 22px 15px;
+
+  border: 3px solid #536C99;
+  border-bottom-width: 7px;
+  border-radius: 13px 13px 5px 5px;
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(53, 214, 154, 0.16),
+      transparent 48%
+    ),
+    linear-gradient(145deg, #10264A, #080E20);
+  box-shadow:
+    inset 0 0 25px rgba(53, 214, 154, 0.07),
+    0 0 25px rgba(53, 214, 154, 0.08);
+}
+
+.testimonial-screen-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 13px;
+  border: 1px solid rgba(53, 214, 154, 0.35);
+  border-radius: 17px;
+  background: rgba(53, 214, 154, 0.10);
+  color: #35D69A;
+  font-size: 25px;
+}
+
+.testimonial-screen-title {
+  color: #F8FAFC;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
   text-align: center;
 }
-.marketplace-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 22px;
+
+.testimonial-screen-line {
+  width: 65px;
+  height: 2px;
+  margin-top: 13px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #35D69A, #8B5CF6);
 }
-.market-pill {
-  padding: 10px 20px;
-  border-radius: 30px;
-  border: 1px solid var(--border-color);
-  background: rgba(32, 35, 49, 0.75);
-  color: var(--text-heading);
-  font-weight: 600;
+
+.testimonial-screen-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: #9FB4C9;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.testimonial-screen-status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #35D69A;
+  box-shadow: 0 0 8px #35D69A;
+}
+
+.testimonial-laptop-base {
+  position: relative;
+  width: 112%;
+  height: 12px;
+  margin-left: -6%;
+  border-radius: 0 0 15px 15px;
+  background: linear-gradient(
+    90deg,
+    #465F91,
+    #A6B5D4,
+    #3C4D7B
+  );
+  box-shadow: 0 12px 25px rgba(53, 214, 154, 0.15);
+}
+
+.testimonial-laptop-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 38%;
+  width: 24%;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: #263C66;
+}
+
+/* FLOATING CARD */
+
+.testimonial-float-card {
+  position: absolute;
+  z-index: 3;
+  right: 10px;
+  bottom: 80px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(53, 214, 154, 0.3);
+  border-radius: 13px;
+  background: rgba(9, 21, 42, 0.94);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+  animation: testimonialFloat 4s ease-in-out infinite reverse;
+}
+
+.testimonial-float-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  color: #35D69A;
+  background: rgba(53, 214, 154, 0.12);
+}
+
+.testimonial-float-card strong,
+.testimonial-float-card small {
+  display: block;
+}
+
+.testimonial-float-card strong {
+  color: #F8FAFC;
+  font-size: 11px;
+}
+
+.testimonial-float-card small {
+  margin-top: 4px;
+  color: #91A6BD;
+  font-size: 9px;
+}
+
+/* VISUAL FOOTER */
+
+.testimonial-visual-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8FA7BD;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.testimonial-visual-line {
+  width: 30px;
+  height: 2px;
+  background: #35D69A;
+}
+
+/* ================= RIGHT CONTENT ================= */
+
+.testimonial-content {
+  min-width: 0;
+}
+
+.testimonial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #35D69A;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.testimonial-content h3 {
+  color: #F8FAFC;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(24px, 3vw, 35px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+}
+
+.testimonial-content h3 span {
+  color: #35D69A;
+}
+
+.testimonial-description {
+  color: #B8C1D1;
   font-size: 14px;
+  line-height: 1.85;
+  margin: 0 0 23px;
+}
+
+/* ================= MARKETPLACE CARDS ================= */
+
+.marketplace-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 25px;
+}
+
+.market-pill {
+  --market-color: #35D69A;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 13px;
+
+  border: 1px solid rgba(120, 150, 190, 0.22);
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 42, 68, 0.85),
+    rgba(12, 23, 44, 0.92)
+  );
+
+  color: #F8FAFC;
+  transition: 0.3s ease;
+}
+
+.market-pill:hover {
+  transform: translateY(-4px);
+  border-color: var(--market-color);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.market-pill-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--market-color) 13%, #101827);
+  color: var(--market-color);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.market-pill-name {
+  min-width: 0;
+  color: #EAF0FA;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ================= TRUST LIST ================= */
+
+.trust-list {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #DCE5F1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.trust-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #35D69A;
+  color: #07130F;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* ================= CTA ================= */
+
+.testimonial-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.testimonial-cta-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(53, 214, 154, 0.65)
+  );
+}
+
+.testimonial-cta-line:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0.65),
+    transparent
+  );
+}
+
+.testimonial-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 14px 23px;
+  border-radius: 30px;
+  background: linear-gradient(100deg, #00DDB0, #38BDF8, #9333EA);
+  color: #07131E;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 850;
+  white-space: nowrap;
+  box-shadow: 0 8px 25px rgba(53, 214, 154, 0.15);
+  transition: 0.3s ease;
+}
+
+.testimonial-btn i {
+  transition: transform 0.3s ease;
+}
+
+.testimonial-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25);
+}
+
+.testimonial-btn:hover i {
+  transform: translateX(5px);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes testimonialFloat {
+  0%, 100% {
+    transform: perspective(700px) translateY(0) rotateY(-7deg) rotateX(3deg);
+  }
+  50% {
+    transform: perspective(700px) translateY(-9px) rotateY(-7deg) rotateX(3deg);
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 992px) {
+  .testimonial-box {
+    padding: 25px;
+  }
+
+  .testimonial-layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 25px;
+  }
+
+  .testimonial-visual {
+    min-height: 390px;
+    padding: 15px;
+  }
+
+  .testimonial-laptop {
+    width: 90%;
+  }
+
+  .testimonial-float-card {
+    right: 4px;
+    bottom: 75px;
+    padding: 9px;
+  }
+
+  .testimonial-content h3 {
+    font-size: 25px;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+  .testimonial-box {
+    padding: 18px;
+    border-radius: 21px;
+  }
+
+  .testimonial-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .testimonial-visual {
+    min-height: 350px;
+  }
+
+  .testimonial-laptop {
+    width: min(75%, 300px);
+    margin-top: 55px;
+    margin-bottom: 45px;
+  }
+
+  .testimonial-laptop-screen {
+    min-height: 185px;
+  }
+
+  .testimonial-float-card {
+    right: 12px;
+    bottom: 67px;
+  }
+
+  .testimonial-content h3 {
+    font-size: 26px;
+  }
+
+  .testimonial-description {
+    font-size: 13px;
+  }
+
+  .marketplace-pills {
+    gap: 10px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 420px) {
+  .testimonial-box {
+    padding: 14px;
+  }
+
+  .testimonial-visual {
+    min-height: 310px;
+    padding: 13px;
+  }
+
+  .testimonial-laptop {
+    width: 80%;
+    margin-top: 45px;
+    margin-bottom: 42px;
+  }
+
+  .testimonial-laptop-screen {
+    min-height: 165px;
+  }
+
+  .testimonial-screen-title {
+    font-size: 19px;
+  }
+
+  .testimonial-float-card {
+    right: 5px;
+    bottom: 55px;
+    gap: 7px;
+  }
+
+  .testimonial-float-card strong {
+    font-size: 10px;
+  }
+
+  .testimonial-float-card small {
+    font-size: 8px;
+  }
+
+  .testimonial-content h3 {
+    font-size: 23px;
+  }
+
+  .market-pill {
+    min-height: 65px;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  .market-pill-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .market-pill-name {
+    font-size: 11px;
+  }
+
+  .trust-item {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .testimonial-cta {
+    gap: 8px;
+  }
+
+  .testimonial-btn {
+    padding: 12px 15px;
+    font-size: 11px;
+  }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  #testimonials *,
+  #testimonials *::before,
+  #testimonials *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
