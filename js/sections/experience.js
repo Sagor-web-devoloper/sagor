@@ -1,98 +1,118 @@
-/* =========================================================
-   EXPERIENCE — PROFESSIONAL JOURNEY
-   File: js/sections/experience.js (Optimized)
-========================================================= */
+/* =====================================================
+   EXPERIENCE — INTERACTIVE ENGINE
+   Scroll Reveal / Counter / Mouse Glow
+===================================================== */
 
 (() => {
   'use strict';
 
-  const timeline = document.getElementById('experience-timeline');
+  const section = document.getElementById('experience');
 
-  if (!timeline || timeline.dataset.initialized === 'true') {
-    return;
+  if (!section || section.dataset.initialized === 'true') return;
+
+  section.dataset.initialized = 'true';
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  /* REVEAL */
+
+  const revealItems = section.querySelectorAll('.reveal');
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -35px 0px'
+    });
+
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${(index % 3) * 90}ms`;
+      revealObserver.observe(item);
+    });
+
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
-  timeline.dataset.initialized = 'true';
+  /* COUNTER */
 
-  /* =========================================
-     1. EXPERIENCE DATA
-  ========================================= */
+  function countUp(element) {
+    if (element.dataset.counted === 'true') return;
 
-  const areas = [
-    {
-      number: '01',
-      icon: 'fa-brands fa-wordpress',
-      title: 'WordPress Website Development',
-      desc: 'Building custom, scalable, and user-friendly WordPress websites tailored to business goals and client requirements.'
-    },
-    {
-      number: '02',
-      icon: 'fa-solid fa-pen-ruler',
-      title: 'Elementor Pro Design',
-      desc: 'Creating responsive, pixel-accurate website layouts using Elementor Pro, custom CSS, and modern design principles.'
-    },
-    {
-      number: '03',
-      icon: 'fa-solid fa-cart-shopping',
-      title: 'WooCommerce Projects',
-      desc: 'Developing online stores with organized product catalogs, custom shop layouts, and smooth shopping experiences.'
-    },
-    {
-      number: '04',
-      icon: 'fa-solid fa-code',
-      title: 'Frontend Development',
-      desc: 'Crafting clean and responsive interfaces using HTML5, CSS3, and JavaScript with cross-browser compatibility.'
-    },
-    {
-      number: '05',
-      icon: 'fa-solid fa-gauge-high',
-      title: 'Website Customization & Maintenance',
-      desc: 'Handling theme and plugin customization, website performance optimization, security improvements, and ongoing maintenance.'
-    },
-    {
-      number: '06',
-      icon: 'fa-solid fa-handshake',
-      title: 'Freelance Client Projects',
-      desc: 'Collaborating with local and international clients through Fiverr, Freelancer.com, Upwork, and PeoplePerHour.'
+    const target = Number(element.dataset.count);
+    const suffix = element.dataset.suffix || '';
+
+    if (!Number.isFinite(target)) return;
+
+    if (reduceMotion) {
+      element.textContent = target + suffix;
+      element.dataset.counted = 'true';
+      return;
     }
-  ];
 
-  /* =========================================
-     2. RENDER EXPERIENCE TIMELINE
-  ========================================= */
+    const duration = 1400;
+    let startTime = null;
 
-  const fragment = document.createDocumentFragment();
+    function animate(time) {
+      if (startTime === null) startTime = time;
 
-  areas.forEach((area) => {
-    const article = document.createElement('article');
-    article.className = 'timeline-item glass-card';
+      const progress = Math.min((time - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
 
-    const header = document.createElement('div');
-    header.className = 'timeline-item-header';
+      element.textContent = Math.round(target * eased) +
+        (progress === 1 ? suffix : '');
 
-    const numberSpan = document.createElement('span');
-    numberSpan.className = 'timeline-item-number';
-    numberSpan.textContent = area.number;
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        element.dataset.counted = 'true';
+      }
+    }
 
-    const iconSpan = document.createElement('span');
-    iconSpan.className = 'timeline-item-icon';
+    requestAnimationFrame(animate);
+  }
 
-    const iconEl = document.createElement('i');
-    iconEl.className = area.icon;
-    iconEl.setAttribute('aria-hidden', 'true');
-    iconSpan.appendChild(iconEl);
+  const counters = section.querySelectorAll('[data-count]');
 
-    header.append(numberSpan, iconSpan);
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
 
-    const heading = document.createElement('h3');
-    heading.textContent = area.title;
+        countUp(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
 
-    const description = document.createElement('p');
-    description.textContent = area.desc;
+    counters.forEach(counter => counterObserver.observe(counter));
+  } else {
+    counters.forEach(countUp);
+  }
 
-    article.append(header, heading, description);
-    fragment.appendChild(article);
-  });
+  /* MOUSE FOLLOWING GLOW */
 
-  timeline.replaceChildren(fragment);
+  const cards = section.querySelectorAll(
+    '.exp-skill-card, .exp-stat-card, .exp-intro-card'
+  );
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    cards.forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
+
 })();

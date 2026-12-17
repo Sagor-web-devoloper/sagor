@@ -85,112 +85,85 @@
 
 <body>
 
-  <!-- =========================================
-       00. ACCESSIBILITY & SCROLL PROGRESS
-  ========================================== -->
-  <a href="#main" class="skip-link">Skip to main content</a>
-
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- =========================================
-       00. ANIMATED BACKGROUND
-  ========================================== -->
-  <div class="bg-layer" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-orb orb-purple"></div>
-    <div class="bg-orb orb-blue"></div>
-    <div class="bg-orb orb-green"></div>
-    <canvas id="particle-canvas"></canvas>
-  </div>
+  
 
 <!-- =========================================
-     SECTION 01: CYBER NEON HEADER
+     MD SAGOR HOSSAIN
+     FLOATING PILL GLASS NAVIGATION
 ========================================== -->
 
 <header class="site-header" id="site-header">
-    <div class="container header-inner">
 
-        <!-- BRAND -->
-        <a href="#home" class="brand-logo" aria-label="Sagor home">
-            <span class="brand-symbol">S</span>
-            <span class="brand-name">SAGOR<span>.</span></span>
+  <div class="header-container">
+
+    <div class="header-inner">
+
+      <!-- BRAND -->
+      <a href="#home" class="brand-logo" aria-label="Sagor Home">
+        SAGOR<span>.</span>
+      </a>
+
+      <!-- SEGMENTED NAVIGATION -->
+      <nav class="main-nav" id="main-nav"
+           aria-label="Main Navigation">
+
+        <span class="active-slider" aria-hidden="true"></span>
+
+        <a href="#home" class="nav-link active" data-nav="home"
+           aria-current="location">Home</a>
+
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+
+        <a href="#services" class="nav-link" data-nav="services">Services</a>
+
+        <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+
+        <a href="#portfolio" class="nav-link" data-nav="portfolio">Portfolio</a>
+
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+
+        <a href="#education" class="nav-link" data-nav="education">Education</a>
+
+        <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
+
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+
+      </nav>
+
+      <!-- HEADER ACTIONS -->
+      <div class="header-actions">
+
+        <a href="#contact" class="header-cta">
+          <span class="status-dot"></span>
+          <span>Hire Me</span>
+          <i class="fa-solid fa-arrow-right"></i>
         </a>
 
-        <!-- NAVIGATION -->
-        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <!-- MOBILE TOGGLE -->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-controls="main-nav"
+          aria-expanded="false">
 
-            <a href="#home" class="nav-link active">
-                <i class="fas fa-house"></i><span>Home</span>
-            </a>
+          <span></span>
+          <span></span>
+          <span></span>
 
-            <a href="#about" class="nav-link">
-                <i class="fas fa-user"></i><span>About</span>
-            </a>
+        </button>
 
-            <a href="#services" class="nav-link">
-                <i class="fas fa-gear"></i><span>Services</span>
-            </a>
-
-            <a href="#skills" class="nav-link">
-                <i class="fas fa-code"></i><span>Skills</span>
-            </a>
-
-            <a href="#portfolio" class="nav-link">
-                <i class="fas fa-images"></i><span>Portfolio</span>
-            </a>
-
-            <a href="#experience" class="nav-link">
-                <i class="fas fa-briefcase"></i><span>Experience</span>
-            </a>
-
-            <a href="#education" class="nav-link">
-                <i class="fas fa-graduation-cap"></i><span>Education</span>
-            </a>
-
-            <a href="#faq" class="nav-link">
-                <i class="fas fa-circle-question"></i><span>FAQ</span>
-            </a>
-
-            <a href="#contact" class="nav-link">
-                <i class="fas fa-paper-plane"></i><span>Contact</span>
-            </a>
-
-        </nav>
-
-        <!-- ACTIONS -->
-        <div class="header-actions">
-
-            <a href="#contact" class="header-hire-btn">
-                Hire Me <i class="fas fa-arrow-right"></i>
-            </a>
-
-            <button
-                type="button"
-                class="theme-toggle"
-                id="theme-toggle"
-                aria-label="Switch color theme"
-                title="Switch color theme"
-            >
-                <i class="fas fa-moon"></i>
-            </button>
-
-            <button
-                type="button"
-                class="menu-toggle"
-                id="menu-toggle"
-                aria-label="Open navigation"
-                aria-expanded="false"
-                aria-controls="main-nav"
-            >
-                <i class="fas fa-bars"></i>
-            </button>
-
-        </div>
+      </div>
 
     </div>
+
+  </div>
+
 </header>
 
-<main id="main">
+
+
 
     <!-- =========================================
          HERO SECTION
@@ -824,144 +797,382 @@
 
 </section>
 
+<!-- Experience Section 8 -->
+    
+<section id="experience" class="section-pad">
 
-    <!-- =========================================
-         SECTION 08: PROFESSIONAL EXPERIENCE & EXPERTISE
-    ========================================== -->
-    <section id="experience" class="section-pad">
-      <div class="container">
+  <div class="container">
 
-        <!-- SECTION HEADER -->
-        <div class="section-head reveal">
-          <span class="section-tag">
-            5+ YEARS OF WEB DEVELOPMENT
+    <!-- SECTION HEADER -->
+    <div class="exp-heading reveal">
+      <span class="exp-eyebrow">
+        <span class="exp-eyebrow-dot"></span>
+        MY PROFESSIONAL JOURNEY
+      </span>
+
+      <h2>
+        Experience That
+        <span class="exp-gradient">Creates Impact.</span>
+      </h2>
+
+      <p>
+        Combining creative thinking, modern technologies and
+        professional expertise to build meaningful digital experiences.
+      </p>
+    </div>
+
+    <!-- EXPERIENCE MAIN GRID -->
+    <div class="exp-main-grid">
+
+      <!-- LEFT: INTRO -->
+      <div class="exp-intro-card reveal">
+
+        <span class="exp-card-label">01 / WHO I AM</span>
+
+        <div class="exp-intro-icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <h3>
+          I Build Digital
+          <span>Experiences</span>
+        </h3>
+
+        <p>
+          I am a Web Developer and WordPress specialist focused on
+          creating modern, responsive and business-focused websites.
+          My work combines design, functionality and performance.
+        </p>
+
+        <div class="exp-specialties">
+          <span><i class="fa-brands fa-wordpress"></i> WordPress</span>
+          <span><i class="fa-solid fa-pen-ruler"></i> Elementor</span>
+          <span><i class="fa-solid fa-cart-shopping"></i> WooCommerce</span>
+        </div>
+
+        <div class="exp-intro-bottom">
+          <span class="exp-status-dot"></span>
+          Available for new projects
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT: 3D DEVELOPER VISUAL -->
+      <div class="exp-visual-card reveal">
+
+        <div class="exp-visual-orb exp-orb-one"></div>
+        <div class="exp-visual-orb exp-orb-two"></div>
+
+        <span class="exp-visual-label">02 / CREATIVE WORKSPACE</span>
+
+        <div class="exp-code-window">
+
+          <div class="exp-window-header">
+            <div class="exp-window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span>developer.workspace</span>
+            <i class="fa-solid fa-ellipsis"></i>
+          </div>
+
+          <div class="exp-code-content">
+
+            <div class="exp-code-sidebar">
+              <i class="fa-solid fa-layer-group"></i>
+              <i class="fa-solid fa-folder"></i>
+              <i class="fa-solid fa-code"></i>
+              <i class="fa-solid fa-gear"></i>
+            </div>
+
+            <div class="exp-code-editor">
+
+              <div class="exp-editor-line">
+                <span>01</span>
+                <code><b>const</b> developer = {</code>
+              </div>
+
+              <div class="exp-editor-line indent">
+                <span>02</span>
+                <code>name: <em>"Sagor"</em>,</code>
+              </div>
+
+              <div class="exp-editor-line indent">
+                <span>03</span>
+                <code>role: <em>"Web Developer"</em>,</code>
+              </div>
+
+              <div class="exp-editor-line indent">
+                <span>04</span>
+                <code>passion: <em>"Creating Ideas"</em></code>
+              </div>
+
+              <div class="exp-editor-line">
+                <span>05</span>
+                <code>}</code>
+              </div>
+
+              <div class="exp-editor-line exp-editor-comment">
+                <span>06</span>
+                <code>// Turning ideas into reality.</code>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="exp-window-footer">
+            <span><i class="fa-solid fa-circle-check"></i> Ready to create</span>
+            <span>HTML · CSS · JS</span>
+          </div>
+
+        </div>
+
+        <!-- FLOATING TECH ICONS -->
+        <div class="exp-tech-float exp-tech-wp">
+          <i class="fa-brands fa-wordpress"></i>
+        </div>
+
+        <div class="exp-tech-float exp-tech-code">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <div class="exp-tech-float exp-tech-cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <div class="exp-visual-caption">
+          <span></span>
+          Designing. Developing. Delivering.
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="exp-stats reveal">
+
+      <div class="exp-stat-card">
+        <span class="exp-stat-icon"><i class="fa-solid fa-calendar-check"></i></span>
+        <strong data-count="5" data-suffix="+">0</strong>
+        <span>Years of Experience</span>
+      </div>
+
+      <div class="exp-stat-card">
+        <span class="exp-stat-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <strong data-count="6">0</strong>
+        <span>Core Expertise Areas</span>
+      </div>
+
+      <div class="exp-stat-card">
+        <span class="exp-stat-icon"><i class="fa-solid fa-globe"></i></span>
+        <strong data-count="4">0</strong>
+        <span>Freelance Platforms</span>
+      </div>
+
+    </div>
+
+
+    <!-- EXPERTISE -->
+    <div class="exp-expertise-heading reveal">
+
+      <div>
+        <span class="exp-eyebrow">03 / WHAT I DO</span>
+        <h3>My Core <span class="exp-gradient">Expertise</span></h3>
+      </div>
+
+      <p>
+        Skills and services developed through practical
+        projects and client collaboration.
+      </p>
+
+    </div>
+
+
+    <div class="exp-expertise-grid">
+
+      <article class="exp-skill-card reveal">
+        <span class="exp-skill-number">01</span>
+        <div class="exp-skill-icon"><i class="fa-brands fa-wordpress"></i></div>
+        <h4>WordPress Development</h4>
+        <p>Custom, scalable and user-friendly WordPress websites designed around business goals.</p>
+        <span class="exp-skill-tag">CMS DEVELOPMENT</span>
+      </article>
+
+      <article class="exp-skill-card reveal">
+        <span class="exp-skill-number">02</span>
+        <div class="exp-skill-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+        <h4>Elementor Pro Design</h4>
+        <p>Pixel-accurate responsive layouts using Elementor Pro and custom CSS.</p>
+        <span class="exp-skill-tag">WEB DESIGN</span>
+      </article>
+
+      <article class="exp-skill-card reveal">
+        <span class="exp-skill-number">03</span>
+        <div class="exp-skill-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h4>WooCommerce Solutions</h4>
+        <p>Professional online stores with organized products and smooth shopping experiences.</p>
+        <span class="exp-skill-tag">E-COMMERCE</span>
+      </article>
+
+      <article class="exp-skill-card reveal">
+        <span class="exp-skill-number">04</span>
+        <div class="exp-skill-icon"><i class="fa-solid fa-code"></i></div>
+        <h4>Frontend Development</h4>
+        <p>Responsive interfaces built with HTML5, CSS3 and JavaScript.</p>
+        <span class="exp-skill-tag">FRONTEND</span>
+      </article>
+
+      <article class="exp-skill-card reveal">
+        <span class="exp-skill-number">05</span>
+        <div class="exp-skill-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h4>Website Optimization</h4>
+        <p>Performance improvements, customization, maintenance and website reliability.</p>
+        <span class="exp-skill-tag">OPTIMIZATION</span>
+      </article>
+
+      <article class="exp-skill-card reveal">
+        <span class="exp-skill-number">06</span>
+        <div class="exp-skill-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h4>Freelance Projects</h4>
+        <p>Working with local and international clients through leading freelance platforms.</p>
+        <span class="exp-skill-tag">CLIENT COLLABORATION</span>
+      </article>
+
+    </div>
+
+
+    <!-- FREELANCE PLATFORMS -->
+    <div class="exp-platforms reveal">
+
+      <div class="exp-platform-heading">
+        <span class="exp-eyebrow">04 / CLIENT COLLABORATION</span>
+        <h3>Working Across <span class="exp-gradient">Platforms.</span></h3>
+      </div>
+
+      <div class="exp-platform-list">
+        <span><i class="fa-solid fa-briefcase"></i> Fiverr</span>
+        <span><i class="fa-solid fa-globe"></i> Freelancer.com</span>
+        <span><i class="fa-solid fa-up-right-from-square"></i> Upwork</span>
+        <span><i class="fa-solid fa-users"></i> PeoplePerHour</span>
+      </div>
+
+    </div>
+
+
+    <!-- FINAL CTA -->
+    <div class="exp-cta reveal">
+
+      <div class="exp-cta-decoration"></div>
+
+      <div class="exp-cta-content">
+        <span class="exp-eyebrow">LET'S CREATE SOMETHING GREAT</span>
+
+        <h3>
+          Your Vision.
+          <span class="exp-gradient">My Expertise.</span>
+        </h3>
+
+        <p>
+          Have a project in mind? Let's turn your idea into
+          a modern and powerful digital experience.
+        </p>
+      </div>
+
+      <a href="#contact" class="exp-cta-button">
+        Let's Work Together
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================
+     SECTION 09: EDUCATION & QUALIFICATIONS
+========================================== -->
+<section id="education" class="section-pad">
+  <div class="container">
+
+    <!-- SECTION HEADER -->
+    <div class="section-head reveal">
+      <span class="section-tag">MY QUALIFICATIONS</span>
+
+      <h2 class="section-title">
+        Education &
+        <span class="text-accent">Professional Learning</span>
+      </h2>
+
+      <p class="section-desc">
+        My academic background, professional training
+        and technical knowledge that shape my journey.
+      </p>
+    </div>
+
+    <!-- EDUCATION CONTENT -->
+    <div class="edu-wrapper">
+
+      <!-- TOP INTRO -->
+      <div class="edu-intro reveal">
+        <div class="edu-intro-content">
+          <span class="edu-overline">
+            <span class="edu-live-dot"></span>
+            A JOURNEY OF CONTINUOUS LEARNING
           </span>
 
-          <h2 class="section-title">
-            My Professional
-            <span class="text-accent">Experience</span>
-          </h2>
+          <h3>
+            Knowledge Builds
+            <span>Confidence.</span>
+          </h3>
 
-          <p class="section-desc">
-            Over five years of hands-on experience creating modern,
-            responsive, and high-performing websites for businesses
-            and international clients.
+          <p>
+            From academic studies in Accounting to practical
+            IT training, I continuously develop my knowledge
+            and professional capabilities.
           </p>
         </div>
 
-        <!-- EXPERIENCE OVERVIEW -->
-        <div class="experience-overview reveal">
-          <div class="experience-highlight glass-card">
-            <div class="experience-stat-icon" aria-hidden="true">
-              <i class="fa-solid fa-calendar-check"></i>
-            </div>
-            <span class="experience-number">5+</span>
-            <span class="experience-label">Years of Experience</span>
-          </div>
-
-          <div class="experience-highlight glass-card">
-            <div class="experience-stat-icon" aria-hidden="true">
-              <i class="fa-solid fa-code"></i>
-            </div>
-            <span class="experience-number">6</span>
-            <span class="experience-label">Core Expertise Areas</span>
-          </div>
-
-          <div class="experience-highlight glass-card">
-            <div class="experience-stat-icon" aria-hidden="true">
-              <i class="fa-solid fa-globe"></i>
-            </div>
-            <span class="experience-number">4</span>
-            <span class="experience-label">Freelance Platforms</span>
-          </div>
+        <div class="edu-intro-symbol">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span class="edu-symbol-ring"></span>
         </div>
-
-        <!-- PROFESSIONAL EXPERIENCE CONTENT -->
-        <div class="experience-content">
-          <div class="experience-intro reveal">
-            <div class="experience-intro-text">
-              <span class="section-tag">MY PROFESSIONAL JOURNEY</span>
-
-              <h3>
-                Turning Ideas Into
-                <span class="text-accent">Digital Experiences</span>
-              </h3>
-
-              <p>
-                From business websites to complete eCommerce solutions,
-                I focus on creating user-friendly designs, clean code,
-                reliable functionality, and seamless digital experiences.
-              </p>
-            </div>
-
-            <div class="experience-intro-badge">
-              <div class="experience-badge-icon" aria-hidden="true">
-                <i class="fa-solid fa-laptop-code"></i>
-              </div>
-              <div>
-                <strong>Professional Expertise</strong>
-                <span>Design · Development · Optimization</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- DYNAMIC EXPERIENCE TIMELINE -->
-          <div class="timeline reveal" id="experience-timeline"></div>
-        </div>
-
-        <!-- EXPERIENCE FOOTER -->
-        <div class="experience-footer glass-card reveal">
-          <div class="experience-footer-icon" aria-hidden="true">
-            <i class="fa-solid fa-lightbulb"></i>
-          </div>
-
-          <div class="experience-footer-content">
-            <span class="section-tag">WHAT I BRING</span>
-
-            <h3>
-              Experience, Creativity &amp;
-              <span class="text-accent">Technical Expertise</span>
-            </h3>
-
-            <p>
-              Every project is an opportunity to build something meaningful
-              through thoughtful design, modern development, and attention
-              to detail.
-            </p>
-          </div>
-
-          <div class="experience-footer-decoration" aria-hidden="true">
-            <i class="fa-solid fa-code"></i>
-          </div>
-        </div>
-
       </div>
-    </section>
 
-    <!-- =========================================
-         SECTION 09: EDUCATION & CERTIFICATIONS
-    ========================================== -->
-    <section id="education" class="section-pad">
-      <div class="container">
+      <!-- DYNAMIC EDUCATION GRID -->
+      <div class="edu-grid reveal" id="edu-grid"></div>
 
-        <div class="section-head reveal">
-          <span class="section-tag">QUALIFICATIONS</span>
+      <!-- BOTTOM MESSAGE -->
+      <div class="edu-bottom reveal">
+        <div class="edu-bottom-icon">
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
 
-          <h2 class="section-title">
-            Education &amp;
-            <span class="text-accent">Professional Learning</span>
-          </h2>
-
-          <p class="section-desc">
-            Formal education and continuous learning that keep
-            my skills sharp and up to date.
+        <div class="edu-bottom-text">
+          <span>ALWAYS LEARNING</span>
+          <h3>Learning Never Stops.</h3>
+          <p>
+            Every new skill and experience is another step
+            toward becoming better at what I do.
           </p>
         </div>
 
-        <div class="edu-grid reveal" id="edu-grid"></div>
-
+        <a href="#contact" class="edu-bottom-link">
+          Let's Connect
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
-    </section>
+
+    </div>
+
+  </div>
+</section>
+
 
     <!-- =========================================
          SECTION 10: TOOLS & TECHNOLOGIES

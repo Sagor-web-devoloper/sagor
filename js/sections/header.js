@@ -1,249 +1,348 @@
 /* =====================================================
-   MD SAGOR HOSSAIN
-   CYBER NEON HEADER ENGINE
-   Version 4.0
+   MD SAGOR HOSSAIN — PREMIUM PORTFOLIO
+   FLOATING PILL NAVIGATION ENGINE
+   VERSION 5.0
+
+   FEATURES:
+   - Sliding Active Pill
+   - Sticky Header
+   - Mobile Dropdown
+   - Active Section Detection
+   - Outside Click
+   - Escape Key
+   - Responsive Navigation
+   - Existing ID Compatibility
 ===================================================== */
 
 (() => {
-    'use strict';
+  "use strict";
 
-    /* ================= ELEMENTS ================= */
+  /* =========================================
+     ELEMENTS
+  ========================================= */
 
-    const header = document.getElementById('site-header');
-    const nav = document.getElementById('main-nav');
-    const menuBtn = document.getElementById('menu-toggle');
-    const themeBtn = document.getElementById('theme-toggle');
+  const header = document.getElementById("site-header");
+  const nav = document.getElementById("main-nav");
+  const toggle = document.getElementById("menu-toggle");
 
-    if (!header || !nav || !menuBtn) return;
+  if (!header || !nav || !toggle) return;
 
-    if (nav.dataset.initialized === 'true') return;
+  if (header.dataset.initialized === "true") return;
 
-    nav.dataset.initialized = 'true';
+  header.dataset.initialized = "true";
 
-    const links = [...nav.querySelectorAll('.nav-link')];
-    const breakpoint = 992;
+  const links = [...nav.querySelectorAll(".nav-link")];
+  const slider = nav.querySelector(".active-slider");
 
-    const isMobile = () => window.innerWidth <= breakpoint;
+  const desktopMedia = window.matchMedia("(min-width: 1101px)");
 
-
-    /* ================= MENU ICON ================= */
-
-    function updateMenuIcon(open) {
-        const icon = menuBtn.querySelector('i');
-
-        if (!icon) return;
-
-        icon.classList.toggle('fa-bars', !open);
-        icon.classList.toggle('fa-xmark', open);
-    }
+  let menuOpen = false;
+  let scrollTicking = false;
+  let resizeTimer;
 
 
-    /* ================= OPEN MENU ================= */
+  /* =========================================
+     ACTIVE LINK
+  ========================================= */
 
-    function openMenu() {
-        nav.classList.add('open');
+  function setActiveLink(targetId) {
 
-        menuBtn.setAttribute('aria-expanded', 'true');
-        menuBtn.setAttribute('aria-label', 'Close navigation');
-
-        document.body.classList.add('menu-open');
-
-        updateMenuIcon(true);
-    }
-
-
-    /* ================= CLOSE MENU ================= */
-
-    function closeMenu() {
-        nav.classList.remove('open');
-
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Open navigation');
-
-        document.body.classList.remove('menu-open');
-
-        updateMenuIcon(false);
-    }
-
-
-    /* ================= MENU TOGGLE ================= */
-
-    menuBtn.addEventListener('click', (event) => {
-        event.stopPropagation();
-
-        nav.classList.contains('open')
-            ? closeMenu()
-            : openMenu();
-    });
-
-
-    /* ================= NAVIGATION CLICK ================= */
+    let activeLink = null;
 
     links.forEach((link) => {
-        link.addEventListener('click', () => {
-            if (isMobile()) closeMenu();
-        });
+
+      const isActive =
+        link.getAttribute("href") === `#${targetId}`;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        activeLink = link;
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
     });
 
+    updateSlider(activeLink);
 
-    /* ================= OUTSIDE CLICK ================= */
+  }
 
-    document.addEventListener('click', (event) => {
-        if (
-            nav.classList.contains('open') &&
-            !nav.contains(event.target) &&
-            !menuBtn.contains(event.target)
-        ) {
-            closeMenu();
-        }
+
+  /* =========================================
+     SLIDING ACTIVE INDICATOR
+  ========================================= */
+
+  function updateSlider(link) {
+
+    if (!slider || !link || !desktopMedia.matches) return;
+
+    const linkLeft = link.offsetLeft;
+    const linkWidth = link.offsetWidth;
+
+    slider.style.width = `${linkWidth}px`;
+    slider.style.transform =
+      `translateX(${linkLeft - 5}px)`;
+
+  }
+
+
+  function initializeSlider() {
+
+    const activeLink =
+      nav.querySelector(".nav-link.active") || links[0];
+
+    updateSlider(activeLink);
+
+  }
+
+
+  /* =========================================
+     MOBILE MENU OPEN
+  ========================================= */
+
+  function openMenu() {
+
+    if (desktopMedia.matches) return;
+
+    menuOpen = true;
+
+    nav.classList.add("open");
+    toggle.classList.add("active");
+
+    document.body.classList.add("menu-open");
+
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close navigation menu");
+
+  }
+
+
+  /* =========================================
+     MOBILE MENU CLOSE
+  ========================================= */
+
+  function closeMenu() {
+
+    menuOpen = false;
+
+    nav.classList.remove("open");
+    toggle.classList.remove("active");
+
+    document.body.classList.remove("menu-open");
+
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+
+  }
+
+
+  /* =========================================
+     TOGGLE MENU
+  ========================================= */
+
+  toggle.addEventListener("click", (event) => {
+
+    event.stopPropagation();
+
+    menuOpen ? closeMenu() : openMenu();
+
+  });
+
+
+  /* =========================================
+     NAVIGATION CLICK
+  ========================================= */
+
+  links.forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+      const href = link.getAttribute("href");
+
+      if (!href || !href.startsWith("#")) return;
+
+      const targetId = href.substring(1);
+
+      setActiveLink(targetId);
+
+      closeMenu();
+
     });
 
+  });
 
-    /* ================= ESCAPE KEY ================= */
 
-    document.addEventListener('keydown', (event) => {
-        if (
-            event.key === 'Escape' &&
-            nav.classList.contains('open')
-        ) {
-            closeMenu();
-            menuBtn.focus();
-        }
+  /* =========================================
+     OUTSIDE CLICK
+  ========================================= */
+
+  document.addEventListener("click", (event) => {
+
+    if (!menuOpen) return;
+
+    if (
+      !nav.contains(event.target) &&
+      !toggle.contains(event.target)
+    ) {
+      closeMenu();
+    }
+
+  });
+
+
+  /* =========================================
+     ESCAPE KEY
+  ========================================= */
+
+  document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape" && menuOpen) {
+
+      closeMenu();
+
+      toggle.focus();
+
+    }
+
+  });
+
+
+  /* =========================================
+     RESPONSIVE BREAKPOINT
+  ========================================= */
+
+  function handleBreakpoint(event) {
+
+    if (event.matches) {
+      closeMenu();
+      initializeSlider();
+    }
+
+  }
+
+  if (desktopMedia.addEventListener) {
+    desktopMedia.addEventListener("change", handleBreakpoint);
+  } else {
+    desktopMedia.addListener(handleBreakpoint);
+  }
+
+
+  /* =========================================
+     STICKY SCROLL EFFECT
+  ========================================= */
+
+  function updateHeaderScroll() {
+
+    header.classList.toggle(
+      "scrolled",
+      window.scrollY > 40
+    );
+
+    scrollTicking = false;
+
+  }
+
+
+  window.addEventListener("scroll", () => {
+
+    if (!scrollTicking) {
+
+      window.requestAnimationFrame(updateHeaderScroll);
+
+      scrollTicking = true;
+
+    }
+
+  }, { passive: true });
+
+
+  /* =========================================
+     SECTION OBSERVER
+  ========================================= */
+
+  const sections = links
+    .map((link) => {
+
+      const href = link.getAttribute("href");
+
+      if (!href || !href.startsWith("#")) return null;
+
+      return document.getElementById(href.substring(1));
+
+    })
+    .filter(Boolean);
+
+
+  if ("IntersectionObserver" in window && sections.length) {
+
+    const observer = new IntersectionObserver(
+
+      (entries) => {
+
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (!visibleSections.length) return;
+
+        setActiveLink(visibleSections[0].target.id);
+
+      },
+
+      {
+        root: null,
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: [0, 0.15, 0.3, 0.5]
+      }
+
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
     });
 
-
-    /* ================= RESIZE ================= */
-
-    let resizeTimer;
-
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-
-        resizeTimer = setTimeout(() => {
-            if (!isMobile()) closeMenu();
-        }, 120);
-    }, { passive: true });
+  }
 
 
-    /* ================= THEME SWITCH ================= */
+  /* =========================================
+     RESIZE HANDLING
+  ========================================= */
 
-    const root = document.documentElement;
+  window.addEventListener("resize", () => {
 
-    function applyTheme(theme) {
-        root.setAttribute('data-theme', theme);
+    clearTimeout(resizeTimer);
 
-        if (themeBtn) {
-            const icon = themeBtn.querySelector('i');
+    resizeTimer = setTimeout(() => {
 
-            if (icon) {
-                icon.classList.toggle('fa-moon', theme === 'dark');
-                icon.classList.toggle('fa-sun', theme === 'light');
-            }
+      if (desktopMedia.matches) {
+        closeMenu();
+        initializeSlider();
+      }
 
-            themeBtn.setAttribute(
-                'aria-label',
-                theme === 'dark'
-                    ? 'Switch to light theme'
-                    : 'Switch to dark theme'
-            );
-        }
-    }
+    }, 120);
 
-    let savedTheme = 'dark';
-
-    try {
-        const storedTheme = localStorage.getItem('sagor-theme');
-
-        if (storedTheme === 'light' || storedTheme === 'dark') {
-            savedTheme = storedTheme;
-        }
-    } catch (error) {
-        // Local storage may be unavailable.
-    }
-
-    applyTheme(savedTheme);
-
-    if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-            const currentTheme =
-                root.getAttribute('data-theme') || 'dark';
-
-            const nextTheme =
-                currentTheme === 'dark' ? 'light' : 'dark';
-
-            applyTheme(nextTheme);
-
-            try {
-                localStorage.setItem('sagor-theme', nextTheme);
-            } catch (error) {
-                // Theme still works for the current page.
-            }
-        });
-    }
+  }, { passive: true });
 
 
-    /* ================= ACTIVE SECTION ================= */
+  /* =========================================
+     INITIALIZATION
+  ========================================= */
 
-    const sectionMap = links
-        .map((link) => {
-            const selector = link.getAttribute('href');
+  updateHeaderScroll();
 
-            if (!selector || !selector.startsWith('#')) return null;
+  initializeSlider();
 
-            const section = document.querySelector(selector);
+  window.addEventListener("load", initializeSlider, {
+    once: true
+  });
 
-            return section ? { link, section } : null;
-        })
-        .filter(Boolean);
-
-    function setActiveLink(targetId) {
-        links.forEach((link) => {
-            const active =
-                link.getAttribute('href') === `#${targetId}`;
-
-            link.classList.toggle('active', active);
-
-            if (active) {
-                link.setAttribute('aria-current', 'location');
-            } else {
-                link.removeAttribute('aria-current');
-            }
-        });
-    }
-
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            const visibleSections = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-            if (visibleSections.length) {
-                setActiveLink(visibleSections[0].target.id);
-            }
-        }, {
-            root: null,
-            rootMargin: '-20% 0px -60% 0px',
-            threshold: [0, 0.15, 0.3, 0.5, 0.7]
-        });
-
-        sectionMap.forEach(({ section }) => {
-            observer.observe(section);
-        });
-    }
-
-
-    /* ================= INITIAL STATE ================= */
-
-    closeMenu();
-
-    const initialSection = location.hash.slice(1);
-
-    if (initialSection && sectionMap.some(
-        item => item.section.id === initialSection
-    )) {
-        setActiveLink(initialSection);
-    } else {
-        setActiveLink('home');
-    }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(initializeSlider);
+  }
 
 })();
