@@ -634,3 +634,43 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* =========================================================
+   EXPERIENCE → EDUCATION SECTION GAP FIX
+========================================================= */
+
+/* Experience section bottom */
+#experience {
+  padding-bottom: 35px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Education section top */
+#education {
+  padding-top: 35px !important;
+  margin-top: 0 !important;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #experience {
+    padding-bottom: 30px !important;
+  }
+
+  #education {
+    padding-top: 30px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  #experience {
+    padding-bottom: 22px !important;
+  }
+
+  #education {
+    padding-top: 22px !important;
+  }
+}

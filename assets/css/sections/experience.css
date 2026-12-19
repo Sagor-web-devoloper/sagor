@@ -1,851 +1,2735 @@
-/* =====================================================
-   EXPERIENCE — FUTURISTIC NEON GLASS DESIGN
-   MD SAGOR HOSSAIN
-===================================================== */
+/* =========================================================
+   MD SAGOR HOSSAIN — EXPERIENCE SECTION
+   FUTURISTIC NEON GLASS DESIGN
+   Version 8.0
+
+   FEATURES:
+   - Premium Neon Header
+   - 3D Statistics Cards
+   - Profile Portrait Card
+   - Floating Neon Orbits
+   - Connected Experience Timeline
+   - Glassmorphism CTA
+   - Responsive Desktop / Tablet / Mobile
+   - Smooth Reveal Animations
+========================================================= */
+
+
+/* =========================================================
+   01. DESIGN SYSTEM
+========================================================= */
 
 #experience {
   --exp-mint: #35D69A;
   --exp-purple: #8B5CF6;
   --exp-blue: #38BDF8;
+
   --exp-white: #F8FAFC;
-  --exp-muted: #A5B0C2;
+  --exp-text: #D6DEEA;
+  --exp-muted: #94A3B8;
+
+  --exp-bg: #080b1200;
+  --exp-card: rgba(15, 23, 39, .88);
+
   --exp-border: rgba(255,255,255,.09);
+  --exp-border-glow: rgba(53,214,154,.28);
+
+  --exp-radius: 24px;
+  --exp-transition: .35s ease;
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: 110px;
+  padding: 110px 0 100px;
+
   background:
-    radial-gradient(ellipse at 10% 15%, rgba(139,92,246,.10), transparent 35%),
-    radial-gradient(ellipse at 90% 45%, rgba(53,214,154,.08), transparent 35%),
-    #080B12;
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(139,92,246,.13),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 88% 35%,
+      rgba(53,214,154,.09),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 50% 95%,
+      rgba(56,189,248,.055),
+      transparent 35%
+    ),
+    var(--exp-bg);
+}
+
+
+/* =========================================================
+   02. RESET AND CONTAINER
+========================================================= */
+
+#experience *,
+#experience *::before,
+#experience *::after {
+  box-sizing: border-box;
 }
 
 #experience .container {
   position: relative;
   z-index: 2;
+
+  width: min(1440px, calc(100% - 40px));
+  margin-inline: auto;
 }
 
-/* HEADER */
 
-#experience .exp-heading {
-  max-width: 760px;
+/* =========================================================
+   03. SECTION HEADER
+========================================================= */
+
+#experience .exp-header {
+  max-width: 850px;
   margin: 0 auto 65px;
   text-align: center;
 }
 
-#experience .exp-eyebrow {
+#experience .exp-kicker {
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+
+  padding: 10px 17px;
+
+  border: 1px solid rgba(53,214,154,.20);
+  border-radius: 30px;
+
   color: var(--exp-mint);
-  font-size: 11px;
+  background: rgba(53,214,154,.055);
+
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-#experience .exp-eyebrow-dot {
+#experience .exp-kicker-dot {
   width: 7px;
   height: 7px;
+
+  flex-shrink: 0;
+
   border-radius: 50%;
   background: var(--exp-mint);
-  box-shadow: 0 0 14px var(--exp-mint);
+
+  box-shadow: 0 0 13px var(--exp-mint);
+
+  animation: expPulse 2s ease-in-out infinite;
 }
 
-#experience .exp-heading h2 {
-  margin: 22px 0 16px;
+#experience .exp-title {
+  margin: 23px 0 17px;
+
   color: var(--exp-white);
-  font-size: clamp(38px, 5.5vw, 68px);
+
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 800;
+
   line-height: 1.08;
-  letter-spacing: -2.5px;
+  letter-spacing: -2.8px;
 }
 
-#experience .exp-gradient {
+#experience .exp-title span {
+  display: inline-block;
+
   color: transparent;
-  background: linear-gradient(100deg, var(--exp-mint), var(--exp-blue), var(--exp-purple));
+
+  background: linear-gradient(
+    100deg,
+    var(--exp-mint),
+    var(--exp-blue),
+    var(--exp-purple)
+  );
+
   background-clip: text;
   -webkit-background-clip: text;
 }
 
-#experience .exp-heading p {
-  max-width: 620px;
-  margin: auto;
+#experience .exp-description {
+  max-width: 690px;
+  margin: 0 auto;
+
   color: var(--exp-muted);
-  font-size: 15px;
-  line-height: 1.9;
-}
 
-/* MAIN GRID */
-
-#experience .exp-main-grid {
-  display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
-/* INTRO CARD */
-
-#experience .exp-intro-card,
-#experience .exp-visual-card {
-  min-width: 0;
-  min-height: 430px;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--exp-border);
-  border-radius: 26px;
-  background: linear-gradient(145deg, rgba(21,30,47,.96), rgba(12,17,29,.96));
-  box-shadow: 0 25px 70px rgba(0,0,0,.22);
-}
-
-#experience .exp-intro-card {
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-#experience .exp-card-label,
-#experience .exp-visual-label {
-  color: #8290A6;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-}
-
-#experience .exp-intro-icon {
-  width: 65px;
-  height: 65px;
-  margin: 35px 0 24px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(53,214,154,.25);
-  border-radius: 19px;
-  color: var(--exp-mint);
-  background: rgba(53,214,154,.09);
-  font-size: 27px;
-  box-shadow: 0 0 35px rgba(53,214,154,.08);
-}
-
-#experience .exp-intro-card h3 {
-  margin: 0 0 16px;
-  color: var(--exp-white);
-  font-size: clamp(27px, 3vw, 37px);
-  line-height: 1.2;
-}
-
-#experience .exp-intro-card h3 span {
-  display: block;
-  color: var(--exp-mint);
-}
-
-#experience .exp-intro-card p {
-  margin: 0;
-  color: var(--exp-muted);
   font-size: 14px;
   line-height: 1.9;
 }
 
-#experience .exp-specialties {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 24px;
-}
 
-#experience .exp-specialties span {
-  padding: 9px 12px;
-  border: 1px solid var(--exp-border);
-  border-radius: 30px;
-  color: #D6DEEA;
-  background: rgba(255,255,255,.035);
-  font-size: 11px;
-}
-
-#experience .exp-specialties i {
-  margin-right: 5px;
-  color: var(--exp-mint);
-}
-
-#experience .exp-intro-bottom {
-  margin-top: auto;
-  padding-top: 25px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--exp-muted);
-  font-size: 12px;
-}
-
-#experience .exp-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--exp-mint);
-  box-shadow: 0 0 12px var(--exp-mint);
-}
-
-/* VISUAL CARD */
-
-#experience .exp-visual-card {
-  min-height: 430px;
-  display: grid;
-  place-items: center;
-  padding: 55px 30px 45px;
-  perspective: 1000px;
-}
-
-#experience .exp-visual-label {
-  position: absolute;
-  top: 27px;
-  left: 30px;
-}
-
-#experience .exp-visual-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(3px);
-  pointer-events: none;
-}
-
-#experience .exp-orb-one {
-  width: 280px;
-  height: 280px;
-  right: -70px;
-  top: 20px;
-  background: radial-gradient(circle, rgba(139,92,246,.19), transparent 70%);
-}
-
-#experience .exp-orb-two {
-  width: 280px;
-  height: 280px;
-  left: -70px;
-  bottom: -100px;
-  background: radial-gradient(circle, rgba(53,214,154,.16), transparent 70%);
-}
-
-/* CODE WINDOW */
-
-#experience .exp-code-window {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 510px);
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 17px;
-  overflow: hidden;
-  background: rgba(8,13,23,.94);
-  box-shadow:
-    0 30px 70px rgba(0,0,0,.5),
-    0 0 45px rgba(53,214,154,.08);
-  transform: rotateX(3deg) rotateY(-5deg);
-  transition: transform .5s ease, box-shadow .5s ease;
-}
-
-#experience .exp-visual-card:hover .exp-code-window {
-  transform: rotateX(0) rotateY(0) translateY(-5px);
-  box-shadow: 0 35px 80px rgba(0,0,0,.55), 0 0 50px rgba(53,214,154,.13);
-}
-
-#experience .exp-window-header {
-  height: 48px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  color: #7E8CA3;
-  font-size: 11px;
-}
-
-#experience .exp-window-dots {
-  display: flex;
-  gap: 6px;
-}
-
-#experience .exp-window-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #F87171;
-}
-
-#experience .exp-window-dots span:nth-child(2) {
-  background: #FBBF24;
-}
-
-#experience .exp-window-dots span:nth-child(3) {
-  background: var(--exp-mint);
-}
-
-#experience .exp-code-content {
-  min-height: 220px;
-  display: flex;
-}
-
-#experience .exp-code-sidebar {
-  width: 55px;
-  padding: 20px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  border-right: 1px solid rgba(255,255,255,.07);
-  color: #75849B;
-}
-
-#experience .exp-code-sidebar i:first-child {
-  color: var(--exp-mint);
-}
-
-#experience .exp-code-editor {
-  flex: 1;
-  padding: 26px 18px;
-  overflow: hidden;
-}
-
-#experience .exp-editor-line {
-  display: flex;
-  gap: 17px;
-  margin-bottom: 14px;
-  color: #D9E3F2;
-  font-size: clamp(10px, 1.2vw, 13px);
-}
-
-#experience .exp-editor-line > span {
-  color: #59677D;
-}
-
-#experience .exp-editor-line code {
-  white-space: nowrap;
-  font-family: monospace;
-}
-
-#experience .exp-editor-line b {
-  color: #C084FC;
-}
-
-#experience .exp-editor-line em {
-  color: var(--exp-mint);
-  font-style: normal;
-}
-
-#experience .exp-editor-line.indent {
-  padding-left: 18px;
-}
-
-#experience .exp-editor-comment code {
-  color: #73839A;
-}
-
-#experience .exp-window-footer {
-  padding: 13px 17px;
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid rgba(255,255,255,.08);
-  color: #8290A6;
-  font-size: 10px;
-}
-
-#experience .exp-window-footer i {
-  color: var(--exp-mint);
-  margin-right: 5px;
-}
-
-/* FLOATING ICONS */
-
-#experience .exp-tech-float {
-  position: absolute;
-  z-index: 3;
-  width: 53px;
-  height: 53px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 16px;
-  color: var(--exp-mint);
-  background: rgba(17,24,39,.9);
-  box-shadow: 0 12px 35px rgba(0,0,0,.3), 0 0 25px rgba(53,214,154,.08);
-  font-size: 23px;
-  animation: expFloat 5s ease-in-out infinite;
-}
-
-#experience .exp-tech-wp {
-  top: 105px;
-  right: 10%;
-}
-
-#experience .exp-tech-code {
-  bottom: 110px;
-  right: 8%;
-  color: var(--exp-purple);
-  animation-delay: -1.5s;
-}
-
-#experience .exp-tech-cart {
-  bottom: 110px;
-  left: 9%;
-  color: var(--exp-blue);
-  animation-delay: -3s;
-}
-
-#experience .exp-visual-caption {
-  position: absolute;
-  bottom: 22px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #98A6BA;
-  font-size: 11px;
-  letter-spacing: .5px;
-}
-
-#experience .exp-visual-caption span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--exp-mint);
-  box-shadow: 0 0 12px var(--exp-mint);
-}
-
-/* STATS */
+/* =========================================================
+   04. STATISTICS SECTION
+========================================================= */
 
 #experience .exp-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin: 24px 0 105px;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+
+  margin-bottom: 55px;
 }
 
+
+/* STAT CARD */
+
 #experience .exp-stat-card {
+  --stat-accent: var(--exp-mint);
+
   position: relative;
-  min-height: 170px;
-  padding: 25px;
+
+  min-width: 0;
+  min-height: 150px;
+
+  padding: 28px;
+
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
+  gap: 20px;
+
+  overflow: hidden;
+
   border: 1px solid var(--exp-border);
-  border-radius: 19px;
-  background: linear-gradient(145deg, rgba(21,30,47,.8), rgba(12,17,29,.8));
-  transition: transform .35s ease, border-color .35s ease;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(22,32,50,.94),
+    rgba(10,16,29,.95)
+  );
+
+  box-shadow: 0 18px 50px rgba(0,0,0,.20);
+
+  transition:
+    transform var(--exp-transition),
+    border-color var(--exp-transition),
+    box-shadow var(--exp-transition);
+}
+
+#experience .exp-stat-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(53,214,154,.13),
+    transparent 70%
+  );
+
+  transition: opacity .35s ease;
 }
 
 #experience .exp-stat-card:hover {
   transform: translateY(-7px);
-  border-color: rgba(53,214,154,.4);
+
+  border-color: var(--stat-accent);
+
+  box-shadow:
+    0 24px 55px rgba(0,0,0,.3),
+    0 0 25px rgba(53,214,154,.07);
 }
 
-#experience .exp-stat-icon {
-  color: var(--exp-mint);
-  font-size: 20px;
-}
-
-#experience .exp-stat-card strong {
-  color: var(--exp-white);
-  font-size: 39px;
-  line-height: 1;
-}
-
-#experience .exp-stat-card > span:last-child {
-  color: var(--exp-muted);
-  font-size: 12px;
-}
-
-/* EXPERTISE HEADER */
-
-#experience .exp-expertise-heading {
-  margin-bottom: 35px;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-}
-
-#experience .exp-expertise-heading h3,
-#experience .exp-platform-heading h3 {
-  margin: 12px 0 0;
-  color: var(--exp-white);
-  font-size: clamp(29px, 4vw, 43px);
-}
-
-#experience .exp-expertise-heading > p {
-  max-width: 380px;
-  margin: 0;
-  color: var(--exp-muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* EXPERTISE CARDS */
-
-#experience .exp-expertise-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-#experience .exp-skill-card {
-  position: relative;
-  min-width: 0;
-  min-height: 250px;
-  padding: 27px;
-  overflow: hidden;
-  border: 1px solid var(--exp-border);
-  border-radius: 20px;
-  background: linear-gradient(145deg, rgba(19,28,44,.88), rgba(11,16,27,.95));
-  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-}
-
-#experience .exp-skill-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(250px circle at var(--mx, 50%) var(--my, 50%), rgba(53,214,154,.13), transparent 70%);
-  transition: opacity .3s ease;
-}
-
-#experience .exp-skill-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(53,214,154,.35);
-  box-shadow: 0 20px 50px rgba(0,0,0,.25);
-}
-
-#experience .exp-skill-card:hover::before {
+#experience .exp-stat-card:hover::before {
   opacity: 1;
 }
 
-#experience .exp-skill-number {
+
+/* STAT COLOR VARIANTS */
+
+#experience .exp-stat-mint {
+  --stat-accent: var(--exp-mint);
+}
+
+#experience .exp-stat-purple {
+  --stat-accent: var(--exp-purple);
+}
+
+#experience .exp-stat-blue {
+  --stat-accent: var(--exp-blue);
+}
+
+
+/* STAT ICON */
+
+#experience .exp-stat-icon {
+  position: relative;
+  z-index: 1;
+
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid color-mix(in srgb, var(--stat-accent) 30%, transparent);
+  border-radius: 18px;
+
+  color: var(--stat-accent);
+
+  background: rgba(255,255,255,.035);
+
+  font-size: 24px;
+
+  box-shadow: 0 0 25px rgba(53,214,154,.035);
+
+  transition: transform .35s ease;
+}
+
+#experience .exp-stat-card:hover .exp-stat-icon {
+  transform: scale(1.09) rotate(-6deg);
+}
+
+
+/* STAT TEXT */
+
+#experience .exp-stat-info {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+#experience .exp-stat-info strong {
+  color: var(--exp-white);
+
+  font-size: clamp(32px, 3vw, 43px);
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+#experience .exp-stat-info span {
+  color: var(--exp-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+
+/* STAT DECORATION */
+
+#experience .exp-stat-decoration {
   position: absolute;
-  top: 23px;
-  right: 25px;
-  color: rgba(255,255,255,.16);
+
+  right: 15px;
+  bottom: 12px;
+
+  color: rgba(255,255,255,.045);
+
+  font-size: 75px;
+
+  pointer-events: none;
+
+  transform: rotate(-12deg);
+
+  transition:
+    transform .5s ease,
+    color .5s ease;
+}
+
+#experience .exp-stat-card:hover .exp-stat-decoration {
+  color: rgba(255,255,255,.075);
+  transform: rotate(0deg) scale(1.08);
+}
+
+
+/* =========================================================
+   05. MAIN EXPERIENCE GRID
+========================================================= */
+
+#experience .exp-main-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(320px, .80fr)
+    minmax(0, 1.20fr);
+
+  align-items: stretch;
+
+  gap: 30px;
+
+  margin-bottom: 75px;
+}
+
+
+/* =========================================================
+   06. LEFT PROFILE CARD
+========================================================= */
+
+#experience .exp-profile-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  min-height: 700px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 30px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(53,214,154,.18);
+  border-radius: 27px;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 5%,
+      rgba(139,92,246,.16),
+      transparent 38%
+    ),
+    linear-gradient(
+      150deg,
+      rgba(21,31,49,.97),
+      rgba(9,15,27,.98)
+    );
+
+  box-shadow:
+    0 30px 75px rgba(0,0,0,.28),
+    inset 0 1px rgba(255,255,255,.035);
+
+  transition:
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+
+/* PROFILE MOUSE GLOW */
+
+#experience .exp-profile-card::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(53,214,154,.10),
+    transparent 70%
+  );
+
+  transition: opacity .3s ease;
+}
+
+#experience .exp-profile-card:hover::after {
+  opacity: 1;
+}
+
+
+/* PROFILE BACKGROUND */
+
+#experience .exp-profile-background {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+
+/* ORBITS */
+
+#experience .exp-profile-orbit {
+  position: absolute;
+
+  display: block;
+
+  border: 1px solid rgba(53,214,154,.10);
+  border-radius: 50%;
+}
+
+#experience .exp-orbit-one {
+  width: 350px;
+  height: 350px;
+
+  top: 90px;
+  right: -230px;
+
+  box-shadow: 0 0 40px rgba(53,214,154,.035);
+
+  animation: expOrbit 18s linear infinite;
+}
+
+#experience .exp-orbit-two {
+  width: 260px;
+  height: 260px;
+
+  top: 145px;
+  right: -185px;
+
+  border-color: rgba(139,92,246,.16);
+
+  animation: expOrbit 22s linear infinite reverse;
+}
+
+
+/* FLOATING PARTICLES */
+
+#experience .exp-profile-particle {
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--exp-mint);
+
+  box-shadow: 0 0 13px var(--exp-mint);
+
+  animation: expParticle 5s ease-in-out infinite;
+}
+
+#experience .exp-profile-particle:nth-of-type(3) {
+  top: 25%;
+  right: 13%;
+}
+
+#experience .exp-profile-particle:nth-of-type(4) {
+  top: 43%;
+  left: 10%;
+
+  background: var(--exp-purple);
+  box-shadow: 0 0 13px var(--exp-purple);
+
+  animation-delay: -1.5s;
+}
+
+#experience .exp-profile-particle:nth-of-type(5) {
+  bottom: 27%;
+  right: 18%;
+
+  background: var(--exp-blue);
+  box-shadow: 0 0 13px var(--exp-blue);
+
+  animation-delay: -3s;
+}
+
+
+/* =========================================================
+   07. PROFILE TOP / AVAILABILITY
+========================================================= */
+
+#experience .exp-profile-top {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+}
+
+#experience .exp-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 15px;
+
+  border: 1px solid rgba(53,214,154,.25);
+  border-radius: 30px;
+
+  color: var(--exp-mint);
+  background: rgba(53,214,154,.075);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+
+  box-shadow: 0 0 24px rgba(53,214,154,.045);
+}
+
+#experience .exp-live-dot {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--exp-mint);
+
+  box-shadow: 0 0 12px var(--exp-mint);
+
+  animation: expPulse 1.8s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   08. PROFILE PORTRAIT
+========================================================= */
+
+#experience .exp-portrait-frame {
+  position: relative;
+
+  width: min(100%, 265px);
+  height: 265px;
+
+  margin: 28px auto 25px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(53,214,154,.32);
+  border-radius: 29px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(53,214,154,.12),
+    rgba(139,92,246,.13),
+    rgba(17,24,39,.8)
+  );
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.28),
+    0 0 32px rgba(53,214,154,.07);
+
+  isolation: isolate;
+}
+
+
+/* PORTRAIT GLOW */
+
+#experience .exp-portrait-glow {
+  position: absolute;
+
+  inset: -18px;
+
+  z-index: -1;
+
+  border-radius: 35px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(53,214,154,.15),
+    rgba(139,92,246,.18),
+    rgba(56,189,248,.12)
+  );
+
+  filter: blur(30px);
+
+  opacity: .65;
+}
+
+
+/* PORTRAIT IMAGE */
+
+#experience .exp-portrait-frame img {
+  position: relative;
+
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center 20%;
+
+  border-radius: 23px;
+
+  background: #111827;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 75%,
+    rgba(0,0,0,.88) 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 75%,
+    rgba(0,0,0,.88) 100%
+  );
+
+  transition:
+    transform .5s ease,
+    filter .5s ease;
+}
+
+#experience .exp-profile-card:hover .exp-portrait-frame img {
+  transform: scale(1.025);
+  filter: saturate(1.08);
+}
+
+
+/* =========================================================
+   09. PROFILE CONTENT
+========================================================= */
+
+#experience .exp-profile-content {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+}
+
+#experience .exp-profile-content h3 {
+  margin: 0 0 15px;
+
+  color: var(--exp-white);
+
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 800;
+
+  line-height: 1.28;
+  letter-spacing: -.8px;
+}
+
+#experience .exp-profile-content h3 span {
+  display: block;
+
+  color: transparent;
+
+  background: linear-gradient(
+    100deg,
+    var(--exp-mint),
+    var(--exp-blue),
+    var(--exp-purple)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+#experience .exp-profile-content > p {
+  max-width: 480px;
+
+  margin: 0 auto;
+
+  color: var(--exp-muted);
+
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   10. EXPERTISE BADGE
+========================================================= */
+
+#experience .exp-expertise-badge {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-top: 25px;
+  padding: 15px;
+
+  overflow: hidden;
+
+  text-align: left;
+
+  border: 1px solid rgba(53,214,154,.22);
+  border-radius: 16px;
+
+  background: linear-gradient(
+    105deg,
+    rgba(53,214,154,.09),
+    rgba(56,189,248,.045),
+    rgba(139,92,246,.06)
+  );
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+#experience .exp-expertise-badge::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(53,214,154,.12),
+    transparent 70%
+  );
+
+  transition: opacity .3s ease;
+}
+
+#experience .exp-expertise-badge:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(53,214,154,.48);
+
+  box-shadow: 0 12px 30px rgba(53,214,154,.07);
+}
+
+#experience .exp-expertise-badge:hover::before {
+  opacity: 1;
+}
+
+
+/* BADGE ICON */
+
+#experience .exp-expertise-icon {
+  position: relative;
+  z-index: 1;
+
+  width: 47px;
+  height: 47px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(53,214,154,.25);
+  border-radius: 14px;
+
+  color: var(--exp-mint);
+  background: rgba(53,214,154,.10);
+
+  font-size: 19px;
+
+  box-shadow: 0 0 20px rgba(53,214,154,.06);
+}
+
+#experience .exp-expertise-info {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#experience .exp-expertise-info strong {
+  color: var(--exp-white);
+
   font-size: 13px;
   font-weight: 800;
 }
 
-#experience .exp-skill-icon {
-  width: 52px;
-  height: 52px;
-  margin-bottom: 23px;
+#experience .exp-expertise-info span {
+  color: var(--exp-muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#experience .exp-expertise-arrow {
+  position: relative;
+  z-index: 1;
+
+  margin-left: auto;
+
+  color: var(--exp-mint);
+
+  font-size: 13px;
+
+  transition: transform .3s ease;
+}
+
+#experience .exp-expertise-badge:hover .exp-expertise-arrow {
+  transform: translateX(5px);
+}
+
+
+/* =========================================================
+   11. TECHNOLOGY STACK
+========================================================= */
+
+#experience .exp-tech-stack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 11px;
+
+  margin-top: 23px;
+}
+
+#experience .exp-tech-stack span {
+  width: 39px;
+  height: 39px;
+
   display: grid;
   place-items: center;
-  border: 1px solid rgba(53,214,154,.2);
-  border-radius: 15px;
-  color: var(--exp-mint);
-  background: rgba(53,214,154,.08);
-  font-size: 22px;
-  transition: transform .35s ease;
-}
 
-#experience .exp-skill-card:hover .exp-skill-icon {
-  transform: rotate(-7deg) scale(1.08);
-}
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 12px;
 
-#experience .exp-skill-card h4 {
-  margin: 0 0 10px;
-  color: var(--exp-white);
+  color: #B9C7D9;
+  background: rgba(255,255,255,.035);
+
   font-size: 17px;
+
+  transition:
+    transform .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    background .3s ease;
 }
 
-#experience .exp-skill-card p {
-  margin: 0 0 19px;
+#experience .exp-tech-stack span:hover {
+  transform: translateY(-5px);
+
+  color: var(--exp-mint);
+
+  border-color: rgba(53,214,154,.4);
+
+  background: rgba(53,214,154,.08);
+}
+
+
+/* =========================================================
+   12. PROFILE ACTION BUTTONS
+========================================================= */
+
+#experience .exp-profile-actions {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 11px;
+
+  margin-top: 24px;
+}
+
+#experience .exp-btn {
+  min-height: 47px;
+
+  padding: 12px 15px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border-radius: 11px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  text-decoration: none;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease,
+    background .3s ease;
+}
+
+#experience .exp-btn:hover {
+  transform: translateY(-4px);
+}
+
+
+/* PRIMARY BUTTON */
+
+#experience .exp-btn-primary {
+  border: 1px solid var(--exp-mint);
+
+  color: #06130F;
+
+  background: var(--exp-mint);
+
+  box-shadow: 0 10px 25px rgba(53,214,154,.12);
+}
+
+#experience .exp-btn-primary:hover {
+  box-shadow: 0 15px 35px rgba(53,214,154,.23);
+}
+
+
+/* SECONDARY BUTTON */
+
+#experience .exp-btn-secondary {
+  border: 1px solid rgba(255,255,255,.15);
+
+  color: var(--exp-white);
+
+  background: rgba(255,255,255,.035);
+}
+
+#experience .exp-btn-secondary:hover {
+  border-color: rgba(53,214,154,.4);
+
+  background: rgba(53,214,154,.07);
+}
+
+
+/* =========================================================
+   13. RIGHT TIMELINE AREA
+========================================================= */
+
+#experience .exp-timeline-area {
+  position: relative;
+
+  min-width: 0;
+
+  align-self: stretch;
+}
+
+#experience .exp-timeline-rail {
+  position: absolute;
+
+  z-index: 0;
+
+  top: 28px;
+  bottom: 28px;
+  left: 45px;
+
+  width: 2px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(53,214,154,.70) 8%,
+    rgba(56,189,248,.48) 55%,
+    rgba(139,92,246,.60) 92%,
+    transparent
+  );
+
+  box-shadow: 0 0 13px rgba(53,214,154,.14);
+
+  pointer-events: none;
+}
+
+
+/* TIMELINE GRID */
+
+#experience #experience-timeline {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+
+  gap: 17px;
+}
+
+
+/* =========================================================
+   14. TIMELINE CARDS
+========================================================= */
+
+#experience .exp-timeline-card {
+  position: relative;
+
+  min-width: 0;
+  min-height: 118px;
+
+  padding: 21px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 19px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(20,30,47,.95),
+    rgba(10,16,28,.96)
+  );
+
+  box-shadow: 0 15px 42px rgba(0,0,0,.18);
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+
+/* TIMELINE CARD GLOW */
+
+#experience .exp-timeline-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(53,214,154,.12),
+    transparent 70%
+  );
+
+  transition: opacity .3s ease;
+}
+
+#experience .exp-timeline-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(53,214,154,.38);
+
+  box-shadow:
+    0 20px 45px rgba(0,0,0,.25),
+    0 0 23px rgba(53,214,154,.045);
+}
+
+#experience .exp-timeline-card:hover::before {
+  opacity: 1;
+}
+
+
+/* TIMELINE MARKER */
+
+#experience .exp-timeline-marker {
+  position: relative;
+  z-index: 2;
+
+  width: 49px;
+  height: 49px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(53,214,154,.30);
+  border-radius: 15px;
+
+  color: var(--exp-mint);
+
+  background: linear-gradient(
+    145deg,
+    rgba(53,214,154,.14),
+    rgba(17,24,39,.95)
+  );
+
+  font-size: 20px;
+
+  box-shadow:
+    0 0 18px rgba(53,214,154,.07),
+    inset 0 1px rgba(255,255,255,.06);
+
+  transition:
+    transform .35s ease,
+    color .35s ease,
+    border-color .35s ease;
+}
+
+#experience .exp-timeline-card:hover .exp-timeline-marker {
+  transform: rotate(-7deg) scale(1.07);
+
+  border-color: var(--exp-mint);
+
+  color: #A9FFE0;
+}
+
+
+/* TIMELINE CONTENT */
+
+#experience .exp-timeline-content {
+  position: relative;
+  z-index: 2;
+
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* META INFORMATION */
+
+#experience .exp-timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 9px;
+}
+
+#experience .exp-timeline-number {
+  color: var(--exp-mint);
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+#experience .exp-timeline-type {
+  padding: 5px 9px;
+
+  border: 1px solid rgba(139,92,246,.22);
+  border-radius: 20px;
+
+  color: #C2AFFF;
+
+  background: rgba(139,92,246,.075);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+
+/* TITLE */
+
+#experience .exp-timeline-content h4 {
+  margin: 0 0 8px;
+
+  color: var(--exp-white);
+
+  font-size: 16px;
+  font-weight: 800;
+
+  line-height: 1.45;
+}
+
+
+/* DESCRIPTION */
+
+#experience .exp-timeline-content p {
+  margin: 0 0 13px;
+
   color: var(--exp-muted);
-  font-size: 12px;
+
+  font-size: 11px;
+
   line-height: 1.8;
 }
 
-#experience .exp-skill-tag {
-  color: var(--exp-mint);
+
+/* TAGS */
+
+#experience .exp-timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+#experience .exp-timeline-tags span {
+  padding: 6px 9px;
+
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 7px;
+
+  color: #C4CFDF;
+
+  background: rgba(255,255,255,.035);
+
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+
+  line-height: 1.5;
 }
 
-/* PLATFORMS */
 
-#experience .exp-platforms {
-  margin-top: 100px;
-  padding: 35px;
-  border: 1px solid var(--exp-border);
-  border-radius: 23px;
-  background: rgba(16,23,37,.65);
-}
+/* TIMELINE ARROW */
 
-#experience .exp-platform-heading {
-  margin-bottom: 25px;
-}
-
-#experience .exp-platform-heading h3 {
-  font-size: 30px;
-}
-
-#experience .exp-platform-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-#experience .exp-platform-list span {
-  padding: 17px 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--exp-border);
-  border-radius: 12px;
-  color: #D4DCE8;
-  background: rgba(255,255,255,.025);
-  font-size: 12px;
-  transition: .3s ease;
-}
-
-#experience .exp-platform-list span:hover {
-  color: var(--exp-mint);
-  border-color: rgba(53,214,154,.35);
-}
-
-/* CTA */
-
-#experience .exp-cta {
+#experience .exp-timeline-arrow {
   position: relative;
-  margin-top: 24px;
-  padding: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  overflow: hidden;
-  border: 1px solid rgba(53,214,154,.2);
-  border-radius: 24px;
-  background: linear-gradient(110deg, rgba(22,43,48,.95), rgba(25,21,47,.95));
+  z-index: 2;
+
+  flex-shrink: 0;
+
+  margin-top: 5px;
+
+  color: rgba(53,214,154,.45);
+
+  font-size: 12px;
+
+  opacity: .45;
+
+  transition:
+    transform .3s ease,
+    opacity .3s ease,
+    color .3s ease;
 }
 
-#experience .exp-cta-decoration {
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  right: 10%;
-  top: -180px;
-  border-radius: 50%;
-  background: rgba(53,214,154,.13);
-  filter: blur(50px);
-  pointer-events: none;
+#experience .exp-timeline-card:hover .exp-timeline-arrow {
+  transform: translateX(4px);
+
+  color: var(--exp-mint);
+
+  opacity: 1;
 }
+
+
+/* =========================================================
+   15. BOTTOM CALL TO ACTION
+========================================================= */
+
+#experience .exp-bottom-cta {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding: 39px;
+
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(53,214,154,.22);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(53,214,154,.16),
+      transparent 40%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(18,43,43,.96),
+      rgba(25,21,48,.96)
+    );
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,.22),
+    inset 0 1px rgba(255,255,255,.035);
+}
+
+
+/* CTA GLOW */
+
+#experience .exp-bottom-cta::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(53,214,154,.12),
+    transparent 70%
+  );
+
+  transition: opacity .35s ease;
+}
+
+#experience .exp-bottom-cta:hover::before {
+  opacity: 1;
+}
+
+
+/* CTA ICON */
+
+#experience .exp-cta-icon {
+  width: 65px;
+  height: 65px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(53,214,154,.28);
+  border-radius: 19px;
+
+  color: var(--exp-mint);
+
+  background: rgba(53,214,154,.09);
+
+  font-size: 25px;
+
+  box-shadow: 0 0 30px rgba(53,214,154,.07);
+
+  transition: transform .35s ease;
+}
+
+#experience .exp-bottom-cta:hover .exp-cta-icon {
+  transform: rotate(-8deg) scale(1.07);
+}
+
+
+/* CTA CONTENT */
 
 #experience .exp-cta-content {
   position: relative;
   z-index: 1;
+
+  flex: 1;
+  min-width: 0;
 }
 
-#experience .exp-cta h3 {
-  margin: 14px 0 10px;
+#experience .exp-cta-label {
+  color: var(--exp-mint);
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+#experience .exp-cta-content h3 {
+  margin: 11px 0 9px;
+
   color: var(--exp-white);
-  font-size: clamp(27px, 4vw, 42px);
+
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+
+  line-height: 1.3;
+  letter-spacing: -.7px;
 }
 
-#experience .exp-cta p {
-  max-width: 540px;
-  margin: 0;
-  color: var(--exp-muted);
-  font-size: 13px;
-  line-height: 1.8;
+#experience .exp-cta-content h3 span {
+  color: transparent;
+
+  background: linear-gradient(
+    95deg,
+    var(--exp-mint),
+    var(--exp-blue),
+    #C4A4FF
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
 }
+
+#experience .exp-cta-content p {
+  max-width: 570px;
+
+  margin: 0;
+
+  color: var(--exp-muted);
+
+  font-size: 12px;
+
+  line-height: 1.9;
+}
+
+
+/* CTA BUTTON */
 
 #experience .exp-cta-button {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+
   flex-shrink: 0;
-  padding: 16px 22px;
+
+  min-height: 52px;
+
+  padding: 14px 19px;
+
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  gap: 13px;
-  border-radius: 10px;
-  color: #07120F;
+
+  gap: 11px;
+
+  border: 1px solid var(--exp-mint);
+  border-radius: 11px;
+
+  color: #06130F;
+
   background: var(--exp-mint);
-  font-size: 12px;
-  font-weight: 800;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: .5px;
+
   text-decoration: none;
-  transition: transform .3s ease, box-shadow .3s ease;
+
+  box-shadow: 0 10px 28px rgba(53,214,154,.12);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
 }
 
 #experience .exp-cta-button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(53,214,154,.2);
+
+  box-shadow: 0 16px 35px rgba(53,214,154,.23);
 }
 
-/* REVEAL */
+#experience .exp-cta-button i {
+  transition: transform .3s ease;
+}
+
+#experience .exp-cta-button:hover i {
+  transform: translateX(5px);
+}
+
+
+/* =========================================================
+   16. REVEAL ANIMATION
+========================================================= */
 
 #experience .reveal {
   opacity: 0;
+
   transform: translateY(30px);
-  transition: opacity .7s ease, transform .7s ease;
+
+  transition:
+    opacity .75s ease,
+    transform .75s cubic-bezier(.2,.7,.2,1);
 }
 
 #experience .reveal.is-visible {
   opacity: 1;
+
   transform: translateY(0);
 }
 
-/* FLOAT ANIMATION */
 
-@keyframes expFloat {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-13px) rotate(5deg); }
+/* =========================================================
+   17. ANIMATIONS
+========================================================= */
+
+@keyframes expPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .5;
+    transform: scale(.8);
+  }
 }
 
-/* TABLET */
-
-@media (max-width: 1024px) {
-  #experience {
-    padding-block: 85px;
+@keyframes expOrbit {
+  from {
+    transform: rotate(0deg);
   }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes expParticle {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .65;
+  }
+
+  50% {
+    transform: translateY(-18px);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   18. LARGE TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
 
   #experience .exp-main-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+      minmax(285px, .85fr)
+      minmax(0, 1.15fr);
+
+    gap: 20px;
   }
 
-  #experience .exp-intro-card {
-    padding: 27px;
-  }
-
-  #experience .exp-expertise-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  #experience .exp-platform-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 767px) {
-  #experience {
-    padding-block: 70px;
-  }
-
-  #experience .exp-heading {
-    margin-bottom: 40px;
-  }
-
-  #experience .exp-heading h2 {
-    letter-spacing: -1.5px;
-  }
-
-  #experience .exp-main-grid {
-    grid-template-columns: 1fr;
-  }
-
-  #experience .exp-intro-card,
-  #experience .exp-visual-card {
-    min-height: 390px;
-  }
-
-  #experience .exp-visual-card {
-    padding-inline: 15px;
-  }
-
-  #experience .exp-code-window {
-    transform: none;
-  }
-
-  #experience .exp-tech-float {
-    width: 43px;
-    height: 43px;
-    font-size: 19px;
-  }
-
-  #experience .exp-stats {
-    gap: 10px;
-    margin-bottom: 75px;
-  }
-
-  #experience .exp-stat-card {
-    min-height: 130px;
-    padding: 12px 5px;
-    text-align: center;
-  }
-
-  #experience .exp-stat-card strong {
-    font-size: 30px;
-  }
-
-  #experience .exp-stat-card > span:last-child {
-    font-size: 10px;
-  }
-
-  #experience .exp-expertise-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  #experience .exp-skill-card {
-    padding: 21px;
-  }
-
-  #experience .exp-platforms {
-    margin-top: 70px;
-    padding: 24px;
-  }
-
-  #experience .exp-cta {
-    padding: 30px 23px;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-  #experience .exp-expertise-grid {
-    grid-template-columns: 1fr;
-  }
-
-  #experience .exp-platform-list {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  #experience .exp-intro-card {
+  #experience .exp-profile-card {
     padding: 25px;
   }
 
-  #experience .exp-code-editor {
-    padding: 23px 9px;
+  #experience .exp-stat-card {
+    padding: 23px;
+    gap: 15px;
   }
 
-  #experience .exp-editor-line {
-    gap: 9px;
-    font-size: 9px;
+  #experience .exp-stat-icon {
+    width: 54px;
+    height: 54px;
+
+    font-size: 21px;
   }
 
-  #experience .exp-code-sidebar {
-    width: 39px;
+  #experience .exp-timeline-card {
+    padding: 18px;
   }
 
-  #experience .exp-window-footer {
-    font-size: 9px;
-  }
 }
 
-/* REDUCED MOTION */
+
+/* =========================================================
+   19. TABLET / NARROW DESKTOP
+========================================================= */
+
+@media (max-width: 900px) {
+
+  #experience {
+    padding: 85px 0;
+  }
+
+  #experience .exp-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #experience .exp-profile-card {
+    min-height: auto;
+  }
+
+  #experience .exp-portrait-frame {
+    width: min(100%, 255px);
+    height: 255px;
+  }
+
+  #experience .exp-profile-content {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  #experience .exp-timeline-area {
+    width: 100%;
+  }
+
+  #experience .exp-bottom-cta {
+    padding: 30px;
+  }
+
+}
+
+
+/* =========================================================
+   20. MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+  #experience {
+    padding: 72px 0;
+  }
+
+  #experience .container {
+    width: calc(100% - 30px);
+  }
+
+
+  /* HEADER */
+
+  #experience .exp-header {
+    margin-bottom: 42px;
+  }
+
+  #experience .exp-kicker {
+    padding: 9px 12px;
+
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  #experience .exp-title {
+    margin: 19px 0 15px;
+
+    font-size: clamp(34px, 8vw, 47px);
+
+    letter-spacing: -1.7px;
+  }
+
+  #experience .exp-description {
+    max-width: 550px;
+
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+
+  /* STATS */
+
+  #experience .exp-stats {
+    gap: 10px;
+    margin-bottom: 35px;
+  }
+
+  #experience .exp-stat-card {
+    min-height: 125px;
+
+    padding: 14px 9px;
+
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 9px;
+
+    text-align: center;
+
+    border-radius: 16px;
+  }
+
+  #experience .exp-stat-icon {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+
+    font-size: 16px;
+  }
+
+  #experience .exp-stat-info {
+    align-items: center;
+    gap: 6px;
+  }
+
+  #experience .exp-stat-info strong {
+    font-size: 26px;
+  }
+
+  #experience .exp-stat-info span {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  #experience .exp-stat-decoration {
+    right: 5px;
+    bottom: 3px;
+
+    font-size: 38px;
+  }
+
+
+  /* MAIN GRID */
+
+  #experience .exp-main-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+
+    margin-bottom: 48px;
+  }
+
+
+  /* PROFILE */
+
+  #experience .exp-profile-card {
+    min-height: auto;
+
+    padding: 25px 21px;
+
+    border-radius: 22px;
+  }
+
+  #experience .exp-availability {
+    font-size: 8px;
+  }
+
+  #experience .exp-portrait-frame {
+    width: min(100%, 225px);
+    height: 225px;
+
+    margin: 25px auto 22px;
+
+    border-radius: 23px;
+  }
+
+  #experience .exp-portrait-frame img {
+    border-radius: 18px;
+  }
+
+  #experience .exp-profile-content h3 {
+    font-size: 27px;
+  }
+
+  #experience .exp-profile-content > p {
+    font-size: 11px;
+  }
+
+  #experience .exp-expertise-badge {
+    margin-top: 21px;
+    padding: 13px;
+  }
+
+  #experience .exp-expertise-icon {
+    width: 42px;
+    height: 42px;
+
+    font-size: 17px;
+  }
+
+  #experience .exp-expertise-info strong {
+    font-size: 12px;
+  }
+
+  #experience .exp-expertise-info span {
+    font-size: 9px;
+  }
+
+
+  /* TIMELINE */
+
+  #experience .exp-timeline-rail {
+    left: 38px;
+  }
+
+  #experience #experience-timeline {
+    gap: 13px;
+  }
+
+  #experience .exp-timeline-card {
+    min-height: 0;
+
+    padding: 17px 14px;
+
+    gap: 12px;
+
+    border-radius: 16px;
+  }
+
+  #experience .exp-timeline-marker {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+  }
+
+  #experience .exp-timeline-content h4 {
+    font-size: 14px;
+  }
+
+  #experience .exp-timeline-content p {
+    font-size: 10px;
+  }
+
+  #experience .exp-timeline-number {
+    font-size: 9px;
+  }
+
+  #experience .exp-timeline-type {
+    font-size: 7px;
+    padding: 4px 7px;
+  }
+
+  #experience .exp-timeline-tags {
+    gap: 5px;
+  }
+
+  #experience .exp-timeline-tags span {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  #experience .exp-timeline-arrow {
+    display: none;
+  }
+
+
+  /* BOTTOM CTA */
+
+  #experience .exp-bottom-cta {
+    padding: 25px 21px;
+
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    gap: 15px;
+
+    border-radius: 19px;
+  }
+
+  #experience .exp-cta-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+
+    font-size: 19px;
+  }
+
+  #experience .exp-cta-content h3 {
+    font-size: 21px;
+  }
+
+  #experience .exp-cta-content p {
+    font-size: 10px;
+  }
+
+  #experience .exp-cta-button {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    font-size: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   21. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  #experience .container {
+    width: calc(100% - 24px);
+  }
+
+  #experience {
+    padding: 60px 0;
+  }
+
+  #experience .exp-title {
+    font-size: 34px;
+  }
+
+  #experience .exp-stats {
+    gap: 7px;
+  }
+
+  #experience .exp-stat-card {
+    min-height: 117px;
+    padding: 11px 5px;
+  }
+
+  #experience .exp-stat-info strong {
+    font-size: 23px;
+  }
+
+  #experience .exp-stat-info span {
+    font-size: 8px;
+  }
+
+  #experience .exp-profile-card {
+    padding: 22px 17px;
+  }
+
+  #experience .exp-profile-content h3 {
+    font-size: 24px;
+  }
+
+  #experience .exp-profile-actions {
+    gap: 8px;
+  }
+
+  #experience .exp-btn {
+    padding: 11px 8px;
+    font-size: 10px;
+  }
+
+  #experience .exp-timeline-card {
+    padding: 14px 11px;
+    gap: 10px;
+  }
+
+  #experience .exp-timeline-marker {
+    width: 37px;
+    height: 37px;
+
+    font-size: 15px;
+  }
+
+  #experience .exp-timeline-content h4 {
+    font-size: 13px;
+  }
+
+  #experience .exp-bottom-cta {
+    padding: 20px 16px;
+  }
+
+}
+
+
+/* =========================================================
+   22. EXTRA SMALL DEVICES
+========================================================= */
+
+@media (max-width: 350px) {
+
+  #experience .exp-kicker {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  #experience .exp-title {
+    font-size: 30px;
+  }
+
+  #experience .exp-stat-info span {
+    font-size: 7px;
+  }
+
+  #experience .exp-timeline-card {
+    gap: 8px;
+  }
+
+  #experience .exp-timeline-tags span {
+    font-size: 7px;
+  }
+
+}
+
+
+/* =========================================================
+   23. FOCUS ACCESSIBILITY
+========================================================= */
+
+#experience a:focus-visible {
+  outline: 2px solid var(--exp-mint);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+
+/* =========================================================
+   24. REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   #experience *,
   #experience *::before,
   #experience *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+    animation: none !important;
+
     transition-duration: .01ms !important;
+
+    scroll-behavior: auto !important;
   }
 
   #experience .reveal {
     opacity: 1;
     transform: none;
   }
+
 }
+
+
+
+/* =========================================================
+   EXPERIENCE — 3D FLOATING TECHNOLOGY ICONS
+   Version 1.0
+========================================================= */
+
+/* ICON CONTAINER */
+
+#experience .exp-floating-tech {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* FLOATING GLASS BUBBLES */
+
+#experience .exp-float-icon {
+  position: absolute;
+
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 15px;
+
+  color: var(--float-color, var(--exp-mint));
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.13),
+      rgba(17,24,39,.88)
+    );
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.35),
+    0 0 20px var(--float-glow, rgba(53,214,154,.2)),
+    inset 0 1px rgba(255,255,255,.16);
+
+  font-size: 24px;
+
+  transform-style: preserve-3d;
+
+  animation: expTechFloat 5s ease-in-out infinite;
+
+  transition:
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+/* WORDPRESS */
+
+#experience .exp-float-wp {
+  --float-color: #38BDF8;
+  --float-glow: rgba(56,189,248,.28);
+
+  left: -19px;
+  top: 18%;
+
+  animation-delay: 0s;
+}
+
+/* HTML */
+
+#experience .exp-float-html {
+  --float-color: #FB923C;
+  --float-glow: rgba(251,146,60,.25);
+
+  right: -18px;
+  top: 18%;
+
+  animation-delay: -1s;
+}
+
+/* CSS */
+
+#experience .exp-float-css {
+  --float-color: #60A5FA;
+  --float-glow: rgba(96,165,250,.28);
+
+  left: -19px;
+  bottom: 18%;
+
+  animation-delay: -2s;
+}
+
+/* JAVASCRIPT */
+
+#experience .exp-float-js {
+  --float-color: #FACC15;
+  --float-glow: rgba(250,204,21,.25);
+
+  right: -18px;
+  bottom: 18%;
+
+  animation-delay: -3s;
+}
+
+/* E-COMMERCE */
+
+#experience .exp-float-cart {
+  --float-color: var(--exp-mint);
+  --float-glow: rgba(53,214,154,.28);
+
+  left: 50%;
+  bottom: -17px;
+
+  transform: translateX(-50%);
+
+  animation-delay: -1.5s;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes expTechFloat {
+
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translate3d(0, -13px, 12px) rotate(5deg);
+  }
+
+}
+
+/* CART HORIZONTAL CENTER + FLOAT */
+
+@keyframes expCartFloat {
+
+  0%, 100% {
+    transform: translate(-50%, 0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translate(-50%, -13px) rotate(5deg);
+  }
+
+}
+
+#experience .exp-float-cart {
+  animation-name: expCartFloat;
+}
+
+/* SUBTLE GLOW */
+
+#experience .exp-float-icon i {
+  filter: drop-shadow(
+    0 0 7px var(--float-glow)
+  );
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  #experience .exp-float-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 12px;
+
+    font-size: 19px;
+  }
+
+  #experience .exp-float-wp,
+  #experience .exp-float-css {
+    left: -10px;
+  }
+
+  #experience .exp-float-html,
+  #experience .exp-float-js {
+    right: -10px;
+  }
+
+  #experience .exp-float-cart {
+    bottom: -14px;
+  }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+  #experience .exp-float-icon {
+    width: 35px;
+    height: 35px;
+
+    font-size: 17px;
+  }
+
+  #experience .exp-float-wp,
+  #experience .exp-float-css {
+    left: -7px;
+  }
+
+  #experience .exp-float-html,
+  #experience .exp-float-js {
+    right: -7px;
+  }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #experience .exp-float-icon {
+    animation: none !important;
+  }
+
+}
+
+
+
+/* =========================================================
+   EXPERIENCE — CONNECTED NEON TIMELINE
+   Version 2.0
+========================================================= */
+
+/* TIMELINE SPACING */
+
+#experience .exp-timeline-area {
+  padding-left: 58px;
+}
+
+/* VERTICAL CONNECTING LINE */
+
+#experience .exp-timeline-rail {
+  position: absolute;
+  z-index: 0;
+
+  top: 12px;
+  bottom: 12px;
+  left: 27px;
+
+  width: 2px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #35D69A 10%,
+    #38BDF8 50%,
+    #8B5CF6 90%,
+    transparent
+  );
+
+  background-size: 100% 200%;
+
+  box-shadow:
+    0 0 8px rgba(53,214,154,.45),
+    0 0 18px rgba(56,189,248,.15);
+
+  animation: expRailFlow 5s linear infinite;
+}
+
+/* EXPERIENCE CARDS */
+
+#experience .exp-timeline-card {
+  position: relative;
+  overflow: visible;
+  margin: 0;
+
+  border-radius: 19px;
+}
+
+/* CARD GLOW */
+
+#experience .exp-timeline-card::before {
+  border-radius: inherit;
+}
+
+/* CONNECTED NEON NODE */
+
+#experience .exp-timeline-card::after {
+  content: "";
+
+  position: absolute;
+  z-index: 4;
+
+  width: 17px;
+  height: 17px;
+
+  left: -39px;
+  top: 29px;
+
+  border: 3px solid var(--node-color, #35D69A);
+  border-radius: 50%;
+
+  background: #080B12;
+
+  box-shadow:
+    0 0 8px var(--node-color, #35D69A),
+    0 0 18px var(--node-color, #35D69A),
+    inset 0 0 5px var(--node-color, #35D69A);
+
+  animation: expNodePulse 2.2s ease-in-out infinite;
+}
+
+/* NODE COLOR VARIATIONS */
+
+#experience .exp-timeline-card:nth-child(3n+1) {
+  --node-color: #35D69A;
+}
+
+#experience .exp-timeline-card:nth-child(3n+2) {
+  --node-color: #A78BFA;
+}
+
+#experience .exp-timeline-card:nth-child(3n) {
+  --node-color: #38BDF8;
+}
+
+/* TIMELINE MARKER COLOR */
+
+#experience .exp-timeline-card:nth-child(3n+2)
+.exp-timeline-marker {
+  color: #BCA5FF;
+  border-color: rgba(139,92,246,.35);
+  background: rgba(139,92,246,.09);
+}
+
+#experience .exp-timeline-card:nth-child(3n)
+.exp-timeline-marker {
+  color: #38BDF8;
+  border-color: rgba(56,189,248,.35);
+  background: rgba(56,189,248,.09);
+}
+
+/* ACTIVE HOVER NODE */
+
+#experience .exp-timeline-card:hover::after {
+  transform: scale(1.3);
+  box-shadow:
+    0 0 12px var(--node-color),
+    0 0 27px var(--node-color);
+}
+
+/* TIMELINE ANIMATIONS */
+
+@keyframes expRailFlow {
+  from {
+    background-position: 0 100%;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes expNodePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 7px var(--node-color),
+      0 0 13px var(--node-color),
+      inset 0 0 4px var(--node-color);
+  }
+
+  50% {
+    box-shadow:
+      0 0 12px var(--node-color),
+      0 0 25px var(--node-color),
+      inset 0 0 7px var(--node-color);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  #experience .exp-timeline-area {
+    padding-left: 55px;
+  }
+
+  #experience .exp-timeline-rail {
+    left: 25px;
+  }
+
+  #experience .exp-timeline-card::after {
+    left: -38px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  #experience .exp-timeline-area {
+    padding-left: 47px;
+  }
+
+  #experience .exp-timeline-rail {
+    left: 21px;
+  }
+
+  #experience .exp-timeline-card::after {
+    left: -34px;
+    top: 25px;
+
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  #experience .exp-timeline-rail,
+  #experience .exp-timeline-card::after {
+    animation: none !important;
+  }
+
+  #experience .exp-timeline-card:hover::after {
+    transform: none;
+  }
+}
+
+
+/* =========================================================
+   PROFILE CARD — SPACING & ALIGNMENT POLISH
+========================================================= */
+
+#experience .exp-profile-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#experience .exp-portrait-frame {
+  margin-bottom: 36px;
+}
+
+#experience .exp-profile-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#experience .exp-profile-content h3 {
+  margin: 0 0 16px;
+}
+
+#experience .exp-profile-content > p {
+  margin: 0;
+  line-height: 1.95;
+}
+
+#experience .exp-expertise-badge {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding: 17px;
+}
+
+#experience .exp-tech-stack {
+  margin-top: 22px;
+  gap: 13px;
+}
+
+#experience .exp-tech-stack span {
+  width: 42px;
+  height: 42px;
+}
+
+#experience .exp-profile-actions {
+  margin-top: 24px;
+  padding-top: 0;
+}
+
+#experience .exp-btn {
+  min-height: 49px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  #experience .exp-portrait-frame {
+    margin-bottom: 30px;
+  }
+
+  #experience .exp-expertise-badge {
+    margin-top: 24px;
+  }
+
+  #experience .exp-profile-actions {
+    margin-top: 21px;
+  }
+}
+
+/* =========================================================
+   PROFILE CARD — SPACING & ALIGNMENT POLISH
+========================================================= */
+
+#experience .exp-profile-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#experience .exp-portrait-frame {
+  margin-bottom: 36px;
+}
+
+#experience .exp-profile-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#experience .exp-profile-content h3 {
+  margin: 0 0 16px;
+}
+
+#experience .exp-profile-content > p {
+  margin: 0;
+  line-height: 1.95;
+}
+
+#experience .exp-expertise-badge {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding: 17px;
+}
+
+#experience .exp-tech-stack {
+  margin-top: 22px;
+  gap: 13px;
+}
+
+#experience .exp-tech-stack span {
+  width: 42px;
+  height: 42px;
+}
+
+#experience .exp-profile-actions {
+  margin-top: 24px;
+  padding-top: 0;
+}
+
+#experience .exp-btn {
+  min-height: 49px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  #experience .exp-portrait-frame {
+    margin-bottom: 30px;
+  }
+
+  #experience .exp-expertise-badge {
+    margin-top: 24px;
+  }
+
+  #experience .exp-profile-actions {
+    margin-top: 21px;
+  }
+}
+
+
+
+/* =========================================================
+   PROFILE — WHAT MAKES MY WORK DIFFERENT
+========================================================= */
+
+#experience .exp-focus-block {
+  margin-top: 26px;
+}
+
+#experience .exp-focus-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+
+  color: var(--exp-mint);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+#experience .exp-focus-heading i {
+  color: var(--exp-purple);
+  font-size: 13px;
+}
+
+#experience .exp-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#experience .exp-focus-item {
+  min-width: 0;
+  min-height: 75px;
+  padding: 12px 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 13px;
+
+  background: rgba(255,255,255,.025);
+
+  transition: .3s ease;
+}
+
+#experience .exp-focus-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(53,214,154,.35);
+  background: rgb(255, 255, 255);
+}
+
+#experience .exp-focus-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(53,214,154,.2);
+  border-radius: 9px;
+
+  color: var(--exp-mint);
+  background: rgba(53, 214, 155, 0);
+
+  font-size: 13px;
+}
+
+#experience .exp-focus-item strong {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--exp-white);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+#experience .exp-focus-item span {
+  display: block;
+
+  color: var(--exp-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  #experience .exp-focus-block {
+    margin-top: 23px;
+  }
+
+  #experience .exp-focus-grid {
+    gap: 8px;
+  }
+
+  #experience .exp-focus-item {
+    padding: 10px 8px;
+    min-height: 73px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  #experience .exp-focus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Additional separation below portrait */
+
+#experience .exp-profile-content {
+  margin-top: 18px;
+}
+

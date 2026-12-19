@@ -30,7 +30,7 @@
     z-index: 2;
 
     min-height: 680px;
-    padding: 75px 0 65px;
+    padding: 20px 0 0px;
 
     display: flex;
     align-items: center;
@@ -1134,7 +1134,7 @@
 @media (max-width: 600px) {
     .hero-section {
         min-height: auto;
-        padding: 55px 0 45px;
+        padding: 0px 0 0px;
     }
 
     .hero-grid {

@@ -1275,3 +1275,42 @@
     }
 
 }
+
+
+/* =========================================================
+   HOW I WORK → PORTFOLIO GAP FIX
+========================================================= */
+
+#how-i-work {
+  padding-bottom: 35px !important;
+  margin-bottom: 0 !important;
+}
+
+#portfolio {
+  padding-top: 35px !important;
+  margin-top: 0 !important;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  #how-i-work {
+    padding-bottom: 30px !important;
+  }
+
+  #portfolio {
+    padding-top: 30px !important;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  #how-i-work {
+    padding-bottom: 25px !important;
+  }
+
+  #portfolio {
+    padding-top: 25px !important;
+  }
+}

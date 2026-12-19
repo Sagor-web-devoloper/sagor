@@ -629,3 +629,74 @@
     transform: none;
   }
 }
+
+
+
+/* =========================================================
+   FAQ → CONTACT — EXTRA TIGHT SPACING
+========================================================= */
+
+#faq {
+  padding-bottom: 30px !important;
+  margin-bottom: 0 !important;
+}
+
+#contact {
+  padding-top: 30px !important;
+  margin-top: 0 !important;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #faq {
+    padding-bottom: 8px !important;
+  }
+
+  #contact {
+    padding-top: 8px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  #faq {
+    padding-bottom: 6px !important;
+  }
+
+  #contact {
+    padding-top: 6px !important;
+  }
+}
+
+
+/* =========================================================
+   CONTACT — OUTSIDE SECTION HEADING
+========================================================= */
+
+#contact .contact-heading {
+  max-width: 1440px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+#contact .contact-heading .section-title {
+  margin: 0;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #contact .contact-heading {
+    margin-bottom: 30px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  #contact .contact-heading {
+    margin-bottom: 24px;
+  }
+
+  #contact .contact-heading .section-title {
+    font-size: clamp(32px, 8vw, 43px);
+  }
+}

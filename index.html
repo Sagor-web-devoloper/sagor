@@ -3,22 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b14" />
+  <meta name="theme-color" content="#080B12" />
 
-  <meta name="description" content="MD Sagor Hossain — WordPress Developer, Web Designer & Web Developer with 5+ years of experience in WordPress, Elementor Pro, WooCommerce and UI/UX design." />
+  <!-- PRIMARY SEO -->
+  <title>MD Sagor Hossain | WordPress Developer &amp; Web Designer</title>
+  <meta
+    name="description"
+    content="MD Sagor Hossain is a WordPress Developer and Web Designer in Bangladesh, specializing in WordPress, Elementor Pro, WooCommerce, responsive websites and UI/UX."
+  />
   <meta name="author" content="MD Sagor Hossain" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href="https://portfolio.bismillastore.xyz/" />
 
-  <title>MD Sagor Hossain — WordPress Developer &amp; Web Designer</title>
-
-  <!-- SOCIAL SHARING -->
+  <!-- OPEN GRAPH / SOCIAL SHARING -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MD Sagor Hossain — WordPress Developer &amp; Web Designer" />
-  <meta property="og:description" content="Modern, responsive and high-performing websites built with WordPress, Elementor Pro and WooCommerce." />
-  <meta property="og:image" content="https://your-domain.com/images/sagor-portrait.png" />
-  <meta property="og:url" content="https://your-domain.com/" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="MD Sagor Hossain" />
+  <meta property="og:title" content="MD Sagor Hossain | WordPress Developer &amp; Web Designer" />
+  <meta
+    property="og:description"
+    content="Explore the portfolio of MD Sagor Hossain — WordPress Developer and Web Designer creating modern, responsive websites with WordPress, Elementor Pro and WooCommerce."
+  />
+  <meta property="og:url" content="https://portfolio.bismillastore.xyz/" />
+  <meta property="og:image" content="https://portfolio.bismillastore.xyz/images/sagor-portrait.png" />
+  <meta property="og:image:alt" content="MD Sagor Hossain — WordPress Developer and Web Designer" />
 
-  <link rel="icon" href="images/favicon.png" />
+  <!-- X / TWITTER CARD -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MD Sagor Hossain | WordPress Developer &amp; Web Designer" />
+  <meta
+    name="twitter:description"
+    content="WordPress Developer and Web Designer specializing in WordPress, Elementor Pro, WooCommerce and responsive web design."
+  />
+  <meta name="twitter:image" content="https://portfolio.bismillastore.xyz/images/sagor-portrait.png" />
+  <meta name="twitter:image:alt" content="MD Sagor Hossain — WordPress Developer and Web Designer" />
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://portfolio.bismillastore.xyz/images/favicon.png" />
+  <link rel="apple-touch-icon" href="https://portfolio.bismillastore.xyz/images/favicon.png" />
 
   <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,89 +104,182 @@
   <script src="js/sections/contact.js" defer></script>
   <script src="js/sections/footer.js" defer></script>
   <script src="js/sections/work.js" defer></script>
+
+  <!-- STRUCTURED DATA: PERSON + WEBSITE -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://portfolio.bismillastore.xyz/#person",
+        "name": "MD Sagor Hossain",
+        "url": "https://portfolio.bismillastore.xyz/",
+        "image": "https://portfolio.bismillastore.xyz/images/sagor-portrait.png",
+        "jobTitle": "WordPress Developer and Web Designer",
+        "description": "WordPress Developer and Web Designer specializing in WordPress, Elementor Pro, WooCommerce, responsive websites and UI/UX.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Natore",
+          "addressCountry": "BD"
+        },
+        "knowsAbout": [
+          "WordPress",
+          "Elementor Pro",
+          "WooCommerce",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Responsive Web Design",
+          "UI/UX Design",
+          "Search Engine Optimization"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://portfolio.bismillastore.xyz/#website",
+        "url": "https://portfolio.bismillastore.xyz/",
+        "name": "MD Sagor Hossain",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://portfolio.bismillastore.xyz/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://portfolio.bismillastore.xyz/#webpage",
+        "url": "https://portfolio.bismillastore.xyz/",
+        "name": "MD Sagor Hossain | WordPress Developer & Web Designer",
+        "isPartOf": {
+          "@id": "https://portfolio.bismillastore.xyz/#website"
+        },
+        "about": {
+          "@id": "https://portfolio.bismillastore.xyz/#person"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+
 </head>
 
 <body>
 
-  
+  <!-- =========================================
+       ACCESSIBILITY & SCROLL PROGRESS
+  ========================================== -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================
+       ANIMATED BACKGROUND
+  ========================================== -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-purple"></div>
+    <div class="bg-orb orb-blue"></div>
+    <div class="bg-orb orb-green"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <noscript>
+    <p style="position:relative;z-index:10;margin:0;padding:12px 16px;background:#111827;color:#fff;text-align:center;font-family:sans-serif;">
+      Please enable JavaScript to view the full portfolio.
+      You can still reach me at
+      <a href="mailto:sagorking909@gmail.com" style="color:#7dd3fc;">sagorking909@gmail.com</a>.
+    </p>
+  </noscript>
 
 <!-- =========================================
-     MD SAGOR HOSSAIN
-     FLOATING PILL GLASS NAVIGATION
+     HEADER
 ========================================== -->
 
 <header class="site-header" id="site-header">
+    <div class="container header-inner">
 
-  <div class="header-container">
-
-    <div class="header-inner">
-
-      <!-- BRAND -->
-      <a href="#home" class="brand-logo" aria-label="Sagor Home">
-        SAGOR<span>.</span>
-      </a>
-
-      <!-- SEGMENTED NAVIGATION -->
-      <nav class="main-nav" id="main-nav"
-           aria-label="Main Navigation">
-
-        <span class="active-slider" aria-hidden="true"></span>
-
-        <a href="#home" class="nav-link active" data-nav="home"
-           aria-current="location">Home</a>
-
-        <a href="#about" class="nav-link" data-nav="about">About</a>
-
-        <a href="#services" class="nav-link" data-nav="services">Services</a>
-
-        <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
-
-        <a href="#portfolio" class="nav-link" data-nav="portfolio">Portfolio</a>
-
-        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
-
-        <a href="#education" class="nav-link" data-nav="education">Education</a>
-
-        <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
-
-        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
-
-      </nav>
-
-      <!-- HEADER ACTIONS -->
-      <div class="header-actions">
-
-        <a href="#contact" class="header-cta">
-          <span class="status-dot"></span>
-          <span>Hire Me</span>
-          <i class="fa-solid fa-arrow-right"></i>
+        <!-- BRAND -->
+        <a href="#home" class="brand-logo" aria-label="Sagor home">
+            <span class="brand-symbol">S</span>
+            <span class="brand-name">SAGOR<span>.</span></span>
         </a>
 
-        <!-- MOBILE TOGGLE -->
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-controls="main-nav"
-          aria-expanded="false">
+        <!-- NAVIGATION -->
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
 
-          <span></span>
-          <span></span>
-          <span></span>
+            <a href="#home" class="nav-link active">
+                <i class="fas fa-house" aria-hidden="true"></i><span>Home</span>
+            </a>
 
-        </button>
+            <a href="#about" class="nav-link">
+                <i class="fas fa-user" aria-hidden="true"></i><span>About</span>
+            </a>
 
-      </div>
+            <a href="#services" class="nav-link">
+                <i class="fas fa-gear" aria-hidden="true"></i><span>Services</span>
+            </a>
+
+            <a href="#skills" class="nav-link">
+                <i class="fas fa-code" aria-hidden="true"></i><span>Skills</span>
+            </a>
+
+            <a href="#portfolio" class="nav-link">
+                <i class="fas fa-images" aria-hidden="true"></i><span>Portfolio</span>
+            </a>
+
+            <a href="#experience" class="nav-link">
+                <i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span>
+            </a>
+
+            <a href="#education" class="nav-link">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Education</span>
+            </a>
+
+            <a href="#faq" class="nav-link">
+                <i class="fas fa-circle-question" aria-hidden="true"></i><span>FAQ</span>
+            </a>
+
+            <a href="#contact" class="nav-link">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Contact</span>
+            </a>
+
+        </nav>
+
+        <!-- ACTIONS -->
+        <div class="header-actions">
+
+            <a href="#contact" class="header-hire-btn">
+                Hire Me <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Switch color theme"
+                title="Switch color theme"
+            >
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
 
     </div>
-
-  </div>
-
 </header>
 
-
-
+<main id="main">
 
     <!-- =========================================
          HERO SECTION
@@ -226,12 +342,21 @@
             </button>
           </div>
 
-          <!-- SOCIAL LINKS -->
+          <!-- SOCIAL LINKS
+               TODO: replace each "#" with your real profile URL -->
           <div class="hero-socials" aria-label="Social media links">
-            <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>
-            <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">◎</a>
-            <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
-            <a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer">◉</a>
+            <a href="#" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
           </div>
 
           <!-- STATS -->
@@ -259,14 +384,15 @@
         </div>
 
         <!-- RIGHT VISUAL -->
-        <div class="hero-visual">
+        <div class="hero-visual" role="group" aria-label="Portrait of MD Sagor Hossain, WordPress Developer and Web Designer">
           <div class="hero-glow" aria-hidden="true"></div>
 
-          <!-- CODING BACKGROUND + FRONT/BACK FLOATING TECH BUBBLES -->
+          <!-- PORTRAIT RING -->
           <div class="hero-ring">
             <img
               src="images/sagor-portrait.png"
-              alt="Portrait of MD Sagor Hossain"
+              alt="MD Sagor Hossain, WordPress Developer and Web Designer from Bangladesh"
+              title="MD Sagor Hossain — WordPress Developer and Web Designer"
               class="hero-img"
               width="480"
               height="560"
@@ -299,7 +425,7 @@
     </section>
 
     <!-- =========================================
-         SECTION 02: ABOUT — THE CRAFT
+         ABOUT — THE CRAFT
     ========================================== -->
     <section id="about" class="section-pad about-section">
       <div class="container about-container">
@@ -340,7 +466,8 @@
                 <div class="about-image-frame">
                   <img
                     src="./images/Sagor.jpeg"
-                    alt="MD Sagor Hossain"
+                    alt="MD Sagor Hossain — WordPress Developer portfolio profile photo"
+                    title="About MD Sagor Hossain — Professional Profile"
                     class="about-image-reveal"
                     width="420"
                     height="480"
@@ -576,7 +703,7 @@
     </section>
 
     <!-- =========================================
-         SECTION 04: SERVICES & SOLUTIONS
+         SERVICES & SOLUTIONS
     ========================================== -->
     <section id="services" class="section-pad services-section">
       <!-- Floating Decorative Code & Glass Shards -->
@@ -649,7 +776,7 @@
     </section>
 
     <!-- =========================================
-         SECTION 05: SKILLS & TECHNICAL EXPERTISE
+         SKILLS & TECHNICAL EXPERTISE
     ========================================== -->
     <section id="skills" class="section-pad sh-orb-section">
       <div class="container sh-orb-container">
@@ -693,7 +820,7 @@
     </section>
 
     <!-- =========================================
-         SECTION 06: PROFESSIONAL WORK PROCESS
+         PROFESSIONAL WORK PROCESS
     ========================================== -->
     <section id="how-i-work" class="sh-work-section" aria-labelledby="sh-work-heading">
       <div class="sh-work-container">
@@ -718,9 +845,9 @@
       </div>
     </section>
 
-    
+
 <!-- =========================================
-     SECTION 07: PREMIUM 3D PORTFOLIO
+     PREMIUM 3D PORTFOLIO
 ========================================== -->
 
 <section id="portfolio" class="section-pad">
@@ -761,27 +888,27 @@
                 All
             </button>
 
-            <button type="button" class="filter-btn" data-cat="WordPress Websites">
+            <button type="button" class="filter-btn" data-cat="WordPress Websites" aria-pressed="false">
                 WordPress Websites
             </button>
 
-            <button type="button" class="filter-btn" data-cat="Business Websites">
+            <button type="button" class="filter-btn" data-cat="Business Websites" aria-pressed="false">
                 Business Websites
             </button>
 
-            <button type="button" class="filter-btn" data-cat="E-commerce Websites">
+            <button type="button" class="filter-btn" data-cat="E-commerce Websites" aria-pressed="false">
                 E-commerce Websites
             </button>
 
-            <button type="button" class="filter-btn" data-cat="Landing Pages">
+            <button type="button" class="filter-btn" data-cat="Landing Pages" aria-pressed="false">
                 Landing Pages
             </button>
 
-            <button type="button" class="filter-btn" data-cat="UI/UX Designs">
+            <button type="button" class="filter-btn" data-cat="UI/UX Designs" aria-pressed="false">
                 UI/UX Designs
             </button>
 
-            <button type="button" class="filter-btn" data-cat="Portfolio Websites">
+            <button type="button" class="filter-btn" data-cat="Portfolio Websites" aria-pressed="false">
                 Portfolio Websites
             </button>
 
@@ -796,293 +923,342 @@
     </div>
 
 </section>
-
-<!-- Experience Section 8 -->
     
-<section id="experience" class="section-pad">
+<!-- =========================================================
+     MD SAGOR HOSSAIN — PREMIUM EXPERIENCE SECTION
+     FUTURISTIC NEON PORTFOLIO DESIGN
+========================================================= -->
+
+<section id="experience" class="section-pad experience-section">
 
   <div class="container">
 
     <!-- SECTION HEADER -->
-    <div class="exp-heading reveal">
-      <span class="exp-eyebrow">
-        <span class="exp-eyebrow-dot"></span>
-        MY PROFESSIONAL JOURNEY
+    <header class="exp-header reveal">
+
+      <span class="exp-kicker">
+        <span class="exp-kicker-dot"></span>
+        5+ YEARS OF WEB DEVELOPMENT
       </span>
 
-      <h2>
-        Experience That
-        <span class="exp-gradient">Creates Impact.</span>
+      <h2 class="exp-title">
+        My Professional
+        <span>Experience</span>
       </h2>
 
-      <p>
-        Combining creative thinking, modern technologies and
-        professional expertise to build meaningful digital experiences.
+      <p class="exp-description">
+        Over five years of hands-on experience creating modern,
+        responsive, and high-performing websites for businesses
+        and international clients.
       </p>
-    </div>
 
-    <!-- EXPERIENCE MAIN GRID -->
-    <div class="exp-main-grid">
-
-      <!-- LEFT: INTRO -->
-      <div class="exp-intro-card reveal">
-
-        <span class="exp-card-label">01 / WHO I AM</span>
-
-        <div class="exp-intro-icon">
-          <i class="fa-solid fa-code"></i>
-        </div>
-
-        <h3>
-          I Build Digital
-          <span>Experiences</span>
-        </h3>
-
-        <p>
-          I am a Web Developer and WordPress specialist focused on
-          creating modern, responsive and business-focused websites.
-          My work combines design, functionality and performance.
-        </p>
-
-        <div class="exp-specialties">
-          <span><i class="fa-brands fa-wordpress"></i> WordPress</span>
-          <span><i class="fa-solid fa-pen-ruler"></i> Elementor</span>
-          <span><i class="fa-solid fa-cart-shopping"></i> WooCommerce</span>
-        </div>
-
-        <div class="exp-intro-bottom">
-          <span class="exp-status-dot"></span>
-          Available for new projects
-        </div>
-
-      </div>
-
-
-      <!-- RIGHT: 3D DEVELOPER VISUAL -->
-      <div class="exp-visual-card reveal">
-
-        <div class="exp-visual-orb exp-orb-one"></div>
-        <div class="exp-visual-orb exp-orb-two"></div>
-
-        <span class="exp-visual-label">02 / CREATIVE WORKSPACE</span>
-
-        <div class="exp-code-window">
-
-          <div class="exp-window-header">
-            <div class="exp-window-dots">
-              <span></span><span></span><span></span>
-            </div>
-            <span>developer.workspace</span>
-            <i class="fa-solid fa-ellipsis"></i>
-          </div>
-
-          <div class="exp-code-content">
-
-            <div class="exp-code-sidebar">
-              <i class="fa-solid fa-layer-group"></i>
-              <i class="fa-solid fa-folder"></i>
-              <i class="fa-solid fa-code"></i>
-              <i class="fa-solid fa-gear"></i>
-            </div>
-
-            <div class="exp-code-editor">
-
-              <div class="exp-editor-line">
-                <span>01</span>
-                <code><b>const</b> developer = {</code>
-              </div>
-
-              <div class="exp-editor-line indent">
-                <span>02</span>
-                <code>name: <em>"Sagor"</em>,</code>
-              </div>
-
-              <div class="exp-editor-line indent">
-                <span>03</span>
-                <code>role: <em>"Web Developer"</em>,</code>
-              </div>
-
-              <div class="exp-editor-line indent">
-                <span>04</span>
-                <code>passion: <em>"Creating Ideas"</em></code>
-              </div>
-
-              <div class="exp-editor-line">
-                <span>05</span>
-                <code>}</code>
-              </div>
-
-              <div class="exp-editor-line exp-editor-comment">
-                <span>06</span>
-                <code>// Turning ideas into reality.</code>
-              </div>
-
-            </div>
-
-          </div>
-
-          <div class="exp-window-footer">
-            <span><i class="fa-solid fa-circle-check"></i> Ready to create</span>
-            <span>HTML · CSS · JS</span>
-          </div>
-
-        </div>
-
-        <!-- FLOATING TECH ICONS -->
-        <div class="exp-tech-float exp-tech-wp">
-          <i class="fa-brands fa-wordpress"></i>
-        </div>
-
-        <div class="exp-tech-float exp-tech-code">
-          <i class="fa-solid fa-code"></i>
-        </div>
-
-        <div class="exp-tech-float exp-tech-cart">
-          <i class="fa-solid fa-cart-shopping"></i>
-        </div>
-
-        <div class="exp-visual-caption">
-          <span></span>
-          Designing. Developing. Delivering.
-        </div>
-
-      </div>
-
-    </div>
+    </header>
 
 
     <!-- STATISTICS -->
     <div class="exp-stats reveal">
 
-      <div class="exp-stat-card">
-        <span class="exp-stat-icon"><i class="fa-solid fa-calendar-check"></i></span>
-        <strong data-count="5" data-suffix="+">0</strong>
-        <span>Years of Experience</span>
-      </div>
+      <article class="exp-stat-card exp-stat-mint">
 
-      <div class="exp-stat-card">
-        <span class="exp-stat-icon"><i class="fa-solid fa-layer-group"></i></span>
-        <strong data-count="6">0</strong>
-        <span>Core Expertise Areas</span>
-      </div>
+        <div class="exp-stat-icon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
 
-      <div class="exp-stat-card">
-        <span class="exp-stat-icon"><i class="fa-solid fa-globe"></i></span>
-        <strong data-count="4">0</strong>
-        <span>Freelance Platforms</span>
-      </div>
+        <div class="exp-stat-info">
+          <strong>5+</strong>
+          <span>Years of Experience</span>
+        </div>
+
+        <i class="fa-solid fa-chart-line exp-stat-decoration"
+           aria-hidden="true"></i>
+
+      </article>
+
+
+      <article class="exp-stat-card exp-stat-purple">
+
+        <div class="exp-stat-icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <div class="exp-stat-info">
+          <strong>6</strong>
+          <span>Core Expertise Areas</span>
+        </div>
+
+        <i class="fa-solid fa-layer-group exp-stat-decoration"
+           aria-hidden="true"></i>
+
+      </article>
+
+
+      <article class="exp-stat-card exp-stat-blue">
+
+        <div class="exp-stat-icon">
+          <i class="fa-solid fa-users"></i>
+        </div>
+
+        <div class="exp-stat-info">
+          <strong>4</strong>
+          <span>Freelance Platforms</span>
+        </div>
+
+        <i class="fa-solid fa-globe exp-stat-decoration"
+           aria-hidden="true"></i>
+
+      </article>
 
     </div>
 
 
-    <!-- EXPERTISE -->
-    <div class="exp-expertise-heading reveal">
+    <!-- MAIN EXPERIENCE LAYOUT -->
+    <div class="exp-main-grid">
 
+
+      <!-- LEFT PROFILE CARD -->
+      <aside class="exp-profile-card reveal">
+
+        <div class="exp-profile-background" aria-hidden="true">
+          <span class="exp-profile-orbit exp-orbit-one"></span>
+          <span class="exp-profile-orbit exp-orbit-two"></span>
+          <span class="exp-profile-particle"></span>
+          <span class="exp-profile-particle"></span>
+          <span class="exp-profile-particle"></span>
+        </div>
+
+
+        <!-- AVAILABILITY -->
+        <div class="exp-profile-top">
+
+          <span class="exp-availability">
+            <span class="exp-live-dot"></span>
+            AVAILABLE FOR PROJECTS
+          </span>
+
+        </div>
+
+
+        <!-- PORTRAIT -->
+        
+<div class="exp-portrait-frame">
+
+  <div class="exp-portrait-glow"></div>
+
+  <img
+    src="./images/Sagor.jpeg"
+    alt="MD Sagor Hossain - Web Developer and WordPress Developer"
+    width="420"
+    height="520"
+    loading="lazy"
+    decoding="async"
+  >
+
+  <!-- FLOATING TECHNOLOGY ICONS -->
+  <div class="exp-floating-tech" aria-hidden="true">
+
+    <span class="exp-float-icon exp-float-wp">
+      <i class="fa-brands fa-wordpress"></i>
+    </span>
+
+    <span class="exp-float-icon exp-float-html">
+      <i class="fa-brands fa-html5"></i>
+    </span>
+
+    <span class="exp-float-icon exp-float-css">
+      <i class="fa-brands fa-css3-alt"></i>
+    </span>
+
+    <span class="exp-float-icon exp-float-js">
+      <i class="fa-brands fa-js"></i>
+    </span>
+
+    <span class="exp-float-icon exp-float-cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+    </span>
+
+  </div>
+
+</div>
+
+
+
+        <!-- PROFILE CONTENT -->
+        <div class="exp-profile-content">
+
+          <h3>
+            Turning Ideas Into
+            <span>Digital Experiences</span>
+          </h3>
+
+          <p>
+            From business websites to complete eCommerce solutions,
+            I focus on creating user-friendly designs, clean code,
+            reliable functionality, and seamless digital experiences.
+          </p>
+
+
+<!-- WHAT MAKES MY WORK DIFFERENT -->
+
+<div class="exp-focus-block">
+
+  <div class="exp-focus-heading">
+    <span>WHAT MAKES MY WORK DIFFERENT</span>
+    <i class="fa-solid fa-sparkles"></i>
+  </div>
+
+  <div class="exp-focus-grid">
+
+    <div class="exp-focus-item">
+      <div class="exp-focus-icon">
+        <i class="fa-solid fa-pen-ruler"></i>
+      </div>
       <div>
-        <span class="exp-eyebrow">03 / WHAT I DO</span>
-        <h3>My Core <span class="exp-gradient">Expertise</span></h3>
+        <strong>User-Focused Design</strong>
+        <span>Attractive and user-friendly experiences.</span>
       </div>
+    </div>
 
-      <p>
-        Skills and services developed through practical
-        projects and client collaboration.
-      </p>
+    <div class="exp-focus-item">
+      <div class="exp-focus-icon">
+        <i class="fa-solid fa-mobile-screen"></i>
+      </div>
+      <div>
+        <strong>Mobile-First</strong>
+        <span>Responsive on every screen size.</span>
+      </div>
+    </div>
+
+    <div class="exp-focus-item">
+      <div class="exp-focus-icon">
+        <i class="fa-solid fa-code"></i>
+      </div>
+      <div>
+        <strong>Clean Development</strong>
+        <span>Maintainable code and reliable features.</span>
+      </div>
+    </div>
+
+    <div class="exp-focus-item">
+      <div class="exp-focus-icon">
+        <i class="fa-solid fa-gauge-high"></i>
+      </div>
+      <div>
+        <strong>Speed & Optimization</strong>
+        <span>Fast loading and SEO-conscious websites.</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+          <!-- EXPERTISE BADGE -->
+          <div class="exp-expertise-badge">
+
+            <div class="exp-expertise-icon">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+
+            <div class="exp-expertise-info">
+              <strong>Professional Expertise</strong>
+              <span>Design · Development · Optimization</span>
+            </div>
+
+            <i class="fa-solid fa-arrow-right exp-expertise-arrow"
+               aria-hidden="true"></i>
+
+          </div>
+
+
+          <!-- TECHNOLOGY ICONS -->
+          <div class="exp-tech-stack" aria-label="Technology skills">
+
+            <span title="WordPress">
+              <i class="fa-brands fa-wordpress"></i>
+            </span>
+
+            <span title="HTML5">
+              <i class="fa-brands fa-html5"></i>
+            </span>
+
+            <span title="CSS3">
+              <i class="fa-brands fa-css3-alt"></i>
+            </span>
+
+            <span title="JavaScript">
+              <i class="fa-brands fa-js"></i>
+            </span>
+
+            <span title="E-commerce">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </span>
+
+          </div>
+
+
+          <!-- PROFILE ACTIONS -->
+          <div class="exp-profile-actions">
+
+            <a href="#contact" class="exp-btn exp-btn-primary">
+              Hire Me
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#contact" class="exp-btn exp-btn-secondary">
+              <i class="fa-regular fa-comments"></i>
+              Let's Talk
+            </a>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- RIGHT EXPERIENCE TIMELINE -->
+      <div class="exp-timeline-area reveal">
+
+        <div class="exp-timeline-rail" aria-hidden="true"></div>
+
+        <div
+          class="timeline"
+          id="experience-timeline"
+          aria-label="Professional experience timeline"
+        ></div>
+
+      </div>
 
     </div>
 
 
-    <div class="exp-expertise-grid">
+    <!-- BOTTOM CTA -->
+    <div class="exp-bottom-cta reveal">
 
-      <article class="exp-skill-card reveal">
-        <span class="exp-skill-number">01</span>
-        <div class="exp-skill-icon"><i class="fa-brands fa-wordpress"></i></div>
-        <h4>WordPress Development</h4>
-        <p>Custom, scalable and user-friendly WordPress websites designed around business goals.</p>
-        <span class="exp-skill-tag">CMS DEVELOPMENT</span>
-      </article>
-
-      <article class="exp-skill-card reveal">
-        <span class="exp-skill-number">02</span>
-        <div class="exp-skill-icon"><i class="fa-solid fa-pen-ruler"></i></div>
-        <h4>Elementor Pro Design</h4>
-        <p>Pixel-accurate responsive layouts using Elementor Pro and custom CSS.</p>
-        <span class="exp-skill-tag">WEB DESIGN</span>
-      </article>
-
-      <article class="exp-skill-card reveal">
-        <span class="exp-skill-number">03</span>
-        <div class="exp-skill-icon"><i class="fa-solid fa-cart-shopping"></i></div>
-        <h4>WooCommerce Solutions</h4>
-        <p>Professional online stores with organized products and smooth shopping experiences.</p>
-        <span class="exp-skill-tag">E-COMMERCE</span>
-      </article>
-
-      <article class="exp-skill-card reveal">
-        <span class="exp-skill-number">04</span>
-        <div class="exp-skill-icon"><i class="fa-solid fa-code"></i></div>
-        <h4>Frontend Development</h4>
-        <p>Responsive interfaces built with HTML5, CSS3 and JavaScript.</p>
-        <span class="exp-skill-tag">FRONTEND</span>
-      </article>
-
-      <article class="exp-skill-card reveal">
-        <span class="exp-skill-number">05</span>
-        <div class="exp-skill-icon"><i class="fa-solid fa-gauge-high"></i></div>
-        <h4>Website Optimization</h4>
-        <p>Performance improvements, customization, maintenance and website reliability.</p>
-        <span class="exp-skill-tag">OPTIMIZATION</span>
-      </article>
-
-      <article class="exp-skill-card reveal">
-        <span class="exp-skill-number">06</span>
-        <div class="exp-skill-icon"><i class="fa-solid fa-handshake"></i></div>
-        <h4>Freelance Projects</h4>
-        <p>Working with local and international clients through leading freelance platforms.</p>
-        <span class="exp-skill-tag">CLIENT COLLABORATION</span>
-      </article>
-
-    </div>
-
-
-    <!-- FREELANCE PLATFORMS -->
-    <div class="exp-platforms reveal">
-
-      <div class="exp-platform-heading">
-        <span class="exp-eyebrow">04 / CLIENT COLLABORATION</span>
-        <h3>Working Across <span class="exp-gradient">Platforms.</span></h3>
+      <div class="exp-cta-icon">
+        <i class="fa-solid fa-rocket"></i>
       </div>
-
-      <div class="exp-platform-list">
-        <span><i class="fa-solid fa-briefcase"></i> Fiverr</span>
-        <span><i class="fa-solid fa-globe"></i> Freelancer.com</span>
-        <span><i class="fa-solid fa-up-right-from-square"></i> Upwork</span>
-        <span><i class="fa-solid fa-users"></i> PeoplePerHour</span>
-      </div>
-
-    </div>
-
-
-    <!-- FINAL CTA -->
-    <div class="exp-cta reveal">
-
-      <div class="exp-cta-decoration"></div>
 
       <div class="exp-cta-content">
-        <span class="exp-eyebrow">LET'S CREATE SOMETHING GREAT</span>
+
+        <span class="exp-cta-label">WHAT I BRING</span>
 
         <h3>
-          Your Vision.
-          <span class="exp-gradient">My Expertise.</span>
+          Experience, Creativity &
+          <span>Technical Skills</span>
         </h3>
 
         <p>
-          Have a project in mind? Let's turn your idea into
-          a modern and powerful digital experience.
+          Every project is an opportunity to blend innovation,
+          design and technology to create something amazing.
         </p>
+
       </div>
 
       <a href="#contact" class="exp-cta-button">
-        Let's Work Together
+        LET'S BUILD YOUR VISION
         <i class="fa-solid fa-arrow-right"></i>
       </a>
 
@@ -1093,711 +1269,437 @@
 </section>
 
 
+    <!-- =========================================
+         EDUCATION & CERTIFICATIONS
+    ========================================== -->
+    <section id="education" class="section-pad">
+      <div class="container">
 
-<!-- =========================================
-     SECTION 09: EDUCATION & QUALIFICATIONS
-========================================== -->
-<section id="education" class="section-pad">
-  <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">QUALIFICATIONS</span>
 
-    <!-- SECTION HEADER -->
-    <div class="section-head reveal">
-      <span class="section-tag">MY QUALIFICATIONS</span>
+          <h2 class="section-title">
+            Education &amp;
+            <span class="text-accent">Professional Learning</span>
+          </h2>
 
-      <h2 class="section-title">
-        Education &
-        <span class="text-accent">Professional Learning</span>
-      </h2>
+          <p class="section-desc">
+            Formal education and continuous learning that keep
+            my skills sharp and up to date.
+          </p>
+        </div>
 
-      <p class="section-desc">
-        My academic background, professional training
-        and technical knowledge that shape my journey.
-      </p>
-    </div>
+        <div class="edu-grid reveal" id="edu-grid"></div>
 
-    <!-- EDUCATION CONTENT -->
-    <div class="edu-wrapper">
+      </div>
+    </section>
 
-      <!-- TOP INTRO -->
-      <div class="edu-intro reveal">
-        <div class="edu-intro-content">
-          <span class="edu-overline">
-            <span class="edu-live-dot"></span>
-            A JOURNEY OF CONTINUOUS LEARNING
-          </span>
+    <!-- =========================================
+         TOOLS & TECHNOLOGIES
+    ========================================== -->
+    <section id="tools" class="section-pad">
+      <div class="container">
 
-          <h3>
-            Knowledge Builds
-            <span>Confidence.</span>
-          </h3>
+        <div class="section-head reveal">
+          <span class="section-tag">TECH STACK</span>
 
+          <h2 class="section-title">
+            Tools I <span class="text-accent">Work With</span>
+          </h2>
+
+          <p class="section-desc">
+            The platforms, plugins and tools I rely on to deliver
+            fast, reliable and well-designed websites.
+          </p>
+        </div>
+
+        <div class="tools-grid reveal" id="tools-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         CLIENT TESTIMONIALS & FREELANCE PLATFORMS
+    ========================================== -->
+    <section id="testimonials" class="section-pad">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <span class="section-tag">CLIENT COLLABORATION</span>
+
+          <h2 class="section-title">
+            What <span class="text-accent">Clients Say</span>
+          </h2>
+
+          <p class="section-desc">
+            Trust is built on results and communication.
+            Here is where you can find my client work and feedback.
+          </p>
+        </div>
+
+        <div class="testimonial-box glass-card reveal">
           <p>
-            From academic studies in Accounting to practical
-            IT training, I continuously develop my knowledge
-            and professional capabilities.
+            I work with clients worldwide through trusted freelance
+            marketplaces. Check my verified profiles and client feedback
+            on the platforms below:
+          </p>
+
+          <div class="marketplace-pills" id="marketplace-pills"></div>
+
+          <ul class="trust-list">
+            <li>Clear scope and timeline before work starts</li>
+            <li>Regular progress updates throughout the project</li>
+            <li>Secure payments through trusted marketplaces</li>
+            <li>Revisions until the design matches your vision</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-primary">
+            Start Your Project
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         FREQUENTLY ASKED QUESTIONS
+    ========================================== -->
+    <section id="faq" class="section-pad">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <span class="section-tag">GOT QUESTIONS?</span>
+
+          <h2 class="section-title">
+            Frequently Asked
+            <span class="text-accent">Questions</span>
+          </h2>
+
+          <p class="section-desc">
+            Quick answers to the questions clients ask most
+            before starting a project.
           </p>
         </div>
 
-        <div class="edu-intro-symbol">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <span class="edu-symbol-ring"></span>
-        </div>
+        <div class="faq-list reveal" id="faq-list"></div>
+
       </div>
-
-      <!-- DYNAMIC EDUCATION GRID -->
-      <div class="edu-grid reveal" id="edu-grid"></div>
-
-      <!-- BOTTOM MESSAGE -->
-      <div class="edu-bottom reveal">
-        <div class="edu-bottom-icon">
-          <i class="fa-solid fa-lightbulb"></i>
-        </div>
-
-        <div class="edu-bottom-text">
-          <span>ALWAYS LEARNING</span>
-          <h3>Learning Never Stops.</h3>
-          <p>
-            Every new skill and experience is another step
-            toward becoming better at what I do.
-          </p>
-        </div>
-
-        <a href="#contact" class="edu-bottom-link">
-          Let's Connect
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-    
-<!-- =========================================
-     SECTION 10: TOOLS & TECHNOLOGIES
-========================================== -->
-<section id="tools" class="section-pad">
-  <div class="container">
-
-    <!-- SECTION HEADER -->
-    <div class="section-head reveal">
-      <span class="section-tag">
-        <i class="fa-solid fa-code"></i>
-        TECH STACK
-      </span>
-
-      <h2 class="section-title">
-        Tools I <span class="text-accent">Work With</span>
-      </h2>
-
-      <p class="section-desc">
-        The platforms, plugins and tools I rely on to deliver
-        fast, reliable and well-designed websites.
-      </p>
-    </div>
-
-    <!-- DECORATIVE BACKGROUND -->
-    <div class="tools-showcase reveal">
-
-      <span class="tools-orb tools-orb-left"></span>
-      <span class="tools-orb tools-orb-right"></span>
-
-      <!-- GRID HEADER -->
-      <div class="tools-showcase-head">
-        <div>
-          <span class="tools-eyebrow">MY DIGITAL WORKSPACE</span>
-          <h3>Technologies & Platforms</h3>
-        </div>
-
-        <div class="tools-count">
-          <strong>18</strong>
-          <span>TOOLS</span>
-        </div>
-      </div>
-
-      <!-- DYNAMIC TOOL GRID -->
-      <div class="tools-grid" id="tools-grid"></div>
-
-      <!-- BOTTOM CTA -->
-      <div class="tools-footer">
-        <span class="tools-footer-line"></span>
-
-        <a href="#contact" class="tools-footer-btn">
-          <span>Let's Build Something</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-        <span class="tools-footer-line"></span>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-    
-<!-- =========================================
-     SECTION 11: CLIENT TESTIMONIALS & FREELANCE PLATFORMS
-========================================== -->
-<section id="testimonials" class="section-pad">
-  <div class="container">
-
-    <!-- SECTION HEADER -->
-    <div class="section-head reveal">
-      <span class="section-tag">
-        <i class="fa-solid fa-users"></i>
-        CLIENT COLLABORATION
-      </span>
-
-      <h2 class="section-title">
-        What <span class="text-accent">Clients Say</span>
-      </h2>
-
-      <p class="section-desc">
-        Trust is built on results and communication.
-        Explore my freelance platforms and professional approach.
-      </p>
-    </div>
-
-    <!-- TESTIMONIAL SHOWCASE -->
-    <div class="testimonial-box reveal">
-
-      <!-- DECORATIVE GLOW -->
-      <span class="testimonial-glow testimonial-glow-left"></span>
-      <span class="testimonial-glow testimonial-glow-right"></span>
-
-      <div class="testimonial-layout">
-
-        <!-- LEFT VISUAL -->
-        <div class="testimonial-visual">
-
-          <div class="testimonial-visual-top">
-            <span class="testimonial-visual-dot"></span>
-            <span class="testimonial-visual-dot"></span>
-            <span class="testimonial-visual-dot"></span>
-            <span class="testimonial-visual-label">FREELANCE WORKSPACE</span>
-          </div>
-
-          <div class="testimonial-world">
-            <i class="fa-solid fa-earth-asia"></i>
-          </div>
-
-          <div class="testimonial-laptop">
-            <div class="testimonial-laptop-screen">
-              <div class="testimonial-screen-icon">
-                <i class="fa-solid fa-handshake"></i>
-              </div>
-
-              <span class="testimonial-screen-title">
-                Let's Work<br>Together
-              </span>
-
-              <span class="testimonial-screen-line"></span>
-
-              <div class="testimonial-screen-status">
-                <span></span>
-                PROFESSIONAL COLLABORATION
-              </div>
-            </div>
-
-            <div class="testimonial-laptop-base"></div>
-          </div>
-
-          <div class="testimonial-float-card">
-            <span class="testimonial-float-icon">
-              <i class="fa-solid fa-shield-halved"></i>
-            </span>
-
-            <span>
-              <strong>Client Focused</strong>
-              <small>Quality & Communication</small>
-            </span>
-          </div>
-
-          <div class="testimonial-visual-footer">
-            <span class="testimonial-visual-line"></span>
-            <span>BUILDING DIGITAL EXPERIENCES</span>
-          </div>
-
-        </div>
-
-        <!-- RIGHT CONTENT -->
-        <div class="testimonial-content">
-
-          <span class="testimonial-kicker">
-            <i class="fa-solid fa-globe"></i>
-            WORKING WITH CLIENTS WORLDWIDE
-          </span>
-
-          <h3>
-            Professional Work.<br>
-            <span>Meaningful Connections.</span>
-          </h3>
-
-          <p class="testimonial-description">
-            I collaborate with clients through established
-            freelance marketplaces. Explore my profiles and
-            connect with me for your next web project.
-          </p>
-
-          <!-- MARKETPLACE CARDS -->
-          <div
-            class="marketplace-pills"
-            id="marketplace-pills"
-            aria-label="Freelance marketplaces">
-          </div>
-
-          <!-- TRUST POINTS -->
-          <div class="trust-list">
-            <div class="trust-item">
-              <span class="trust-check">
-                <i class="fa-solid fa-check"></i>
-              </span>
-              <span>Clear project scope and timeline</span>
-            </div>
-
-            <div class="trust-item">
-              <span class="trust-check">
-                <i class="fa-solid fa-check"></i>
-              </span>
-              <span>Regular progress updates</span>
-            </div>
-
-            <div class="trust-item">
-              <span class="trust-check">
-                <i class="fa-solid fa-check"></i>
-              </span>
-              <span>Professional communication</span>
-            </div>
-
-            <div class="trust-item">
-              <span class="trust-check">
-                <i class="fa-solid fa-check"></i>
-              </span>
-              <span>Attention to quality and project details</span>
-            </div>
-          </div>
-
-          <!-- CTA -->
-          <div class="testimonial-cta">
-            <span class="testimonial-cta-line"></span>
-
-            <a href="#contact" class="testimonial-btn">
-              Start Your Project
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-    
-<!-- =========================================
-     SECTION 12: PREMIUM FAQ
-========================================== -->
-<section id="faq" class="section-pad">
-  <div class="container">
-
-    <!-- FAQ HEADER -->
-    <div class="section-head reveal">
-      <span class="section-tag">GOT QUESTIONS?</span>
-
-      <h2 class="section-title">
-        Frequently Asked
-        <span class="text-accent">Questions</span>
-      </h2>
-
-      <p class="section-desc">
-        Quick answers to the questions clients ask most
-        before starting a project.
-      </p>
-    </div>
-
-    <!-- FAQ ACCORDION -->
-    <div class="faq-list reveal" id="faq-list"></div>
-
-    <!-- FAQ CONTACT CTA -->
-    <div class="faq-cta reveal">
-
-      <div class="faq-cta-icon">
-        <i class="fa-solid fa-headset"></i>
-      </div>
-
-      <div class="faq-cta-content">
-        <h3>Still have questions?</h3>
-        <p>Feel free to reach out — I'm here to help!</p>
-      </div>
-
-      <a href="#contact" class="faq-cta-btn">
-        Let's Talk
-        <i class="fa-solid fa-arrow-right"></i>
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-
+    </section>
+
+    <!-- =========================================
+         CONTACT & PROJECT INQUIRIES
+    ========================================== -->
    
-<!-- =========================================
-     SECTION 13: CONTACT & PROJECT INQUIRIES
-========================================== -->
 <section id="contact" class="section-pad">
 
-  <div class="container">
+  <!-- CONTACT SECTION HEADING - OUTSIDE THE BOXES -->
+  <div class="container contact-heading reveal">
 
-    <!-- SECTION HEADING -->
-    <div class="section-head contact-heading reveal">
-      <span class="section-tag">GET IN TOUCH</span>
+    <h2 class="section-title">
+      Let's Work
+      <span class="text-accent">Together</span>
+    </h2>
 
-      <h2 class="section-title">
-        Let's Work
-        <span class="text-accent">Together</span>
-      </h2>
+  </div>
 
-      <p class="section-desc">
+  <div class="container contact-grid">
+
+    <!-- CONTACT INFORMATION -->
+    <div class="contact-info glass-card reveal">
+
+      <p class="mt-12">
         Have a project in mind? Tell me about it and I'll get back
         to you as soon as possible.
       </p>
-    </div>
 
-    <div class="contact-grid">
+      <ul class="contact-meta">
 
-      <!-- CONTACT INFORMATION -->
-      <div class="contact-info glass-card reveal">
+        <li>
+          <strong>Location:</strong>
+          Natore, Bangladesh (working with clients worldwide)
+        </li>
 
-        <div class="contact-card-top">
-          <span class="contact-eyebrow">CONTACT INFORMATION</span>
-          <span class="contact-status">
-            <span class="status-dot"></span>
-            Available for projects
-          </span>
-        </div>
+        <li>
+          <strong>Email:</strong>
+          <a href="mailto:sagorking909@gmail.com">
+            sagorking909@gmail.com
+          </a>
+        </li>
 
-        <div class="contact-meta">
+        <li>
+          <strong>Phone / WhatsApp:</strong>
+          <a href="tel:+8801704907401">
+            +880 1704-907401
+          </a>
+        </li>
 
-          <div class="contact-meta-item">
-            <span class="contact-icon">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </span>
-            <div>
-              <strong>Location</strong>
-              <p>Natore, Bangladesh</p>
-              <small>Working with clients worldwide</small>
-            </div>
-          </div>
+        <li>
+          <strong>Freelance Marketplaces:</strong>
+          Fiverr, Freelancer.com, Upwork, PeoplePerHour
+        </li>
 
-          <div class="contact-meta-item">
-            <span class="contact-icon">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            </span>
-            <div>
-              <strong>Email</strong>
-              <a href="mailto:sagorking909@gmail.com">
-                sagorking909@gmail.com
-              </a>
-            </div>
-          </div>
+        <li>
+          <strong>Response time:</strong>
+          Usually within 24 hours
+        </li>
 
-          <div class="contact-meta-item">
-            <span class="contact-icon">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i>
-            </span>
-            <div>
-              <strong>Phone / WhatsApp</strong>
-              <a href="tel:+8801704907401">
-                +880 1704-907401
-              </a>
-            </div>
-          </div>
+      </ul>
 
-          <div class="contact-meta-item">
-            <span class="contact-icon">
-              <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-            </span>
-            <div>
-              <strong>Freelance Marketplaces</strong>
-              <p>Fiverr, Freelancer.com, Upwork, PeoplePerHour</p>
-            </div>
-          </div>
+      <h3 class="next-title">What Happens Next?</h3>
 
-          <div class="contact-meta-item">
-            <span class="contact-icon">
-              <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            </span>
-            <div>
-              <strong>Response Time</strong>
-              <p>Usually within 24 hours</p>
-            </div>
-          </div>
+      <ol class="next-steps">
 
-        </div>
+        <li>
+          <strong>Send your message</strong>
+          with a short description of your project.
+        </li>
 
-        <!-- NEXT STEPS -->
-        <div class="contact-next">
+        <li>
+          <strong>We discuss your goals</strong>,
+          features, budget and deadline.
+        </li>
 
-          <h3 class="next-title">
-            What Happens <span>Next?</span>
-          </h3>
+        <li>
+          <strong>You get a clear plan</strong>
+          with timeline and price.
+        </li>
 
-          <ol class="next-steps">
-            <li>
-              <div>
-                <strong>Send your message</strong>
-                <p>Share a short description of your project.</p>
-              </div>
-            </li>
+        <li>
+          <strong>I build and launch</strong>
+          your website, with updates along the way.
+        </li>
 
-            <li>
-              <div>
-                <strong>Discuss your goals</strong>
-                <p>We discuss features, budget and deadline.</p>
-              </div>
-            </li>
-
-            <li>
-              <div>
-                <strong>Get a clear plan</strong>
-                <p>Receive a project timeline and price estimate.</p>
-              </div>
-            </li>
-
-            <li>
-              <div>
-                <strong>Build and launch</strong>
-                <p>I develop your website and share progress updates.</p>
-              </div>
-            </li>
-          </ol>
-
-        </div>
-
-      </div>
-
-      <!-- CONTACT FORM -->
-      <form
-        id="contact-form"
-        class="contact-form glass-card reveal"
-        novalidate
-      >
-
-        <div class="form-heading">
-          <span class="contact-eyebrow">START A PROJECT</span>
-          <h3>Tell me about your <span>idea.</span></h3>
-          <p>Fill in the details below to get started.</p>
-        </div>
-
-        <div class="form-field">
-          <label for="c-name">Your Name</label>
-          <div class="input-wrap">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-            <input
-              type="text"
-              id="c-name"
-              name="name"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required
-            />
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="c-email">Your Email</label>
-          <div class="input-wrap">
-            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-            <input
-              type="email"
-              id="c-email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required
-            />
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="c-subject">Subject</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-tag" aria-hidden="true"></i>
-            <input
-              type="text"
-              id="c-subject"
-              name="subject"
-              placeholder="What is your project about?"
-              required
-            />
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="c-message">Project Details</label>
-          <div class="input-wrap textarea-wrap">
-            <i class="fa-regular fa-message" aria-hidden="true"></i>
-            <textarea
-              id="c-message"
-              name="message"
-              rows="6"
-              placeholder="Tell me about your project, goals and requirements..."
-              required
-            ></textarea>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary contact-submit">
-          <span>Send Message</span>
-          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-        </button>
-
-        <p
-          id="form-feedback"
-          class="form-feedback"
-          role="status"
-          aria-live="polite"
-        ></p>
-
-        <div class="form-privacy">
-          <i class="fa-solid fa-lock" aria-hidden="true"></i>
-          Your information is used only to respond to your inquiry.
-        </div>
-
-      </form>
+      </ol>
 
     </div>
+
+
+    <!-- CONTACT FORM -->
+    <form
+      id="contact-form"
+      class="contact-form glass-card reveal"
+      novalidate
+    >
+
+      <label for="c-name" class="sr-only">Your name</label>
+      <input
+        type="text"
+        id="c-name"
+        name="name"
+        placeholder="Your Name"
+        autocomplete="name"
+        required
+      />
+
+      <label for="c-email" class="sr-only">Your email</label>
+      <input
+        type="email"
+        id="c-email"
+        name="email"
+        placeholder="Your Email"
+        autocomplete="email"
+        required
+      />
+
+      <label for="c-subject" class="sr-only">Subject</label>
+      <input
+        type="text"
+        id="c-subject"
+        name="subject"
+        placeholder="Subject"
+        required
+      />
+
+      <label for="c-message" class="sr-only">Your message</label>
+      <textarea
+        id="c-message"
+        name="message"
+        rows="5"
+        placeholder="Write your message..."
+        required
+      ></textarea>
+
+      <button type="submit" class="btn btn-primary">
+        Send Message
+      </button>
+
+      <p
+        id="form-feedback"
+        class="form-feedback"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
   </div>
+
 </section>
-</main>
-
-
+  </main>
   
-<!-- =========================================
-     SECTION 14: PREMIUM FOOTER
-========================================== -->
+
+<!-- =========================================================
+     MD SAGOR HOSSAIN — FUTURISTIC NEON FOOTER
+     Version 5.0
+========================================================= -->
+
 <footer class="site-footer">
 
   <div class="footer-glow footer-glow-one"></div>
   <div class="footer-glow footer-glow-two"></div>
 
-  <div class="container">
+  <!-- MAIN FOOTER -->
+  <div class="container footer-main">
 
-    <!-- FOOTER CTA -->
-    <div class="footer-cta">
-      <span class="footer-eyebrow">
-        <span class="footer-eyebrow-dot"></span>
-        HAVE A PROJECT IN MIND?
-      </span>
+    <!-- BRAND -->
+    <div class="footer-brand-area">
 
-      <h2>
-        Let's Build Something
-        <span>Great.</span>
-      </h2>
-
-      <p>
-        Turning creative ideas into modern, responsive and
-        meaningful digital experiences.
-      </p>
-
-      <a href="#contact" class="footer-cta-btn">
-        Let's Work Together
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      <a href="#home" class="brand-logo"
+         aria-label="Sagor - Home">
+        SAGOR<span>.</span>
       </a>
-    </div>
 
-    <!-- FOOTER LINKS -->
-    <div class="footer-links">
+      <p class="footer-tagline">
+        WordPress Developer &amp; Web Designer building
+        fast, modern websites for businesses worldwide.
+      </p>
 
-      <div class="footer-brand-area">
-        <a href="#home" class="brand-logo" aria-label="Sagor — back to top">
-          SAGOR<span>.</span>
-        </a>
-
-        <p class="footer-tagline">
-          WordPress Developer &amp; Web Designer building fast,
-          modern websites for businesses worldwide.
-        </p>
-
-        <div class="footer-specialties">
-          <span>WordPress</span>
-          <span>Elementor Pro</span>
-          <span>WooCommerce</span>
-        </div>
-      </div>
-
-      <div class="footer-nav-area">
-        <h3>Quick Links</h3>
-
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#experience">Experience</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-
-      <div class="footer-contact-area">
-        <h3>Let's Connect</h3>
-
-        <a href="mailto:sagorking909@gmail.com">
-          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-          Email Me
-        </a>
-
-        <a href="tel:+8801704907401">
-          <i class="fa-solid fa-phone" aria-hidden="true"></i>
-          Call Me
-        </a>
-
-        <a href="#contact">
-          <i class="fa-regular fa-message" aria-hidden="true"></i>
-          Start a Project
-        </a>
+      <div class="footer-specialties">
+        <span><i class="fa-brands fa-wordpress"></i> WordPress</span>
+        <span><i class="fa-solid fa-pen-ruler"></i> Elementor</span>
+        <span><i class="fa-solid fa-cart-shopping"></i> WooCommerce</span>
       </div>
 
     </div>
 
-    <!-- COPYRIGHT -->
-    <div class="footer-inner">
 
-      <p class="footer-copyright">
-        © <span id="footer-year" data-current-year>2026</span>
-        <strong>MD Sagor Hossain.</strong>
-        All rights reserved.
-      </p>
+    <!-- QUICK LINKS -->
+    <div class="footer-nav-area">
 
-      <p class="footer-made">
-        Designed &amp; Developed with
-        <i class="fa-solid fa-heart" aria-hidden="true"></i>
-        by Sagor
-      </p>
+      <h3>
+        <span class="footer-heading-dot"></span>
+        Quick Links
+      </h3>
 
-      <button
-        type="button"
-        id="back-to-top"
-        class="back-to-top"
-        aria-label="Back to top"
-        title="Back to top"
-      >
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-      </button>
+      <nav class="footer-nav" aria-label="Footer navigation">
+
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About Me</a>
+        <a href="#experience">Experience</a>
+        <a href="#services">Services</a>
+        <a href="#faq">FAQ</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+
+      </nav>
+
+    </div>
+
+
+    <!-- CONTACT -->
+    <div class="footer-contact-area">
+
+      <h3>
+        <span class="footer-heading-dot footer-purple-dot"></span>
+        Get In Touch
+      </h3>
+
+      <a href="mailto:sagorking909@gmail.com">
+        <i class="fa-solid fa-envelope"></i>
+        <span>sagorking909@gmail.com</span>
+      </a>
+
+      <a href="tel:+8801704907401">
+        <i class="fa-solid fa-phone"></i>
+        <span>+880 1704-907401</span>
+      </a>
+
+      <a href="#contact">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Natore, Bangladesh</span>
+      </a>
+
+      <div class="footer-response">
+        <i class="fa-regular fa-clock"></i>
+        Usually responds within 24 hours
+      </div>
+
+    </div>
+
+
+    <!-- LET'S TALK -->
+    <div class="footer-talk-area">
+
+      <span class="footer-talk-orbit"></span>
+
+      <a href="#contact" class="footer-talk-button">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Let's Talk</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </a>
 
     </div>
 
   </div>
+
+
+  <!-- BOTTOM FOOTER -->
+  <div class="container footer-bottom">
+
+    <p class="footer-copyright">
+      © <span id="footer-year" data-current-year>2026</span>
+      <strong>MD Sagor Hossain.</strong>
+      All rights reserved.
+    </p>
+
+    <!-- SOCIAL LINKS WILL BE CONNECTED WITH YOUR REAL PROFILES -->
+
+    
+<div class="footer-social-area">
+
+  <span class="footer-social-label">Follow Me:</span>
+
+  <div class="footer-social-links">
+
+    <span class="footer-social-icon social-facebook" title="Facebook">
+      <i class="fa-brands fa-facebook-f"></i>
+    </span>
+
+    <span class="footer-social-icon social-youtube" title="YouTube">
+      <i class="fa-brands fa-youtube"></i>
+    </span>
+
+    <span class="footer-social-icon social-github" title="GitHub">
+      <i class="fa-brands fa-github"></i>
+    </span>
+
+    <span class="footer-social-icon social-linkedin" title="LinkedIn">
+      <i class="fa-brands fa-linkedin-in"></i>
+    </span>
+
+    <span class="footer-social-icon social-instagram" title="Instagram">
+      <i class="fa-brands fa-instagram"></i>
+    </span>
+
+  </div>
+
+</div>
+
+
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Back to top"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+  </div>
+
 </footer>
-</main>
+
 
 </body>
 </html>

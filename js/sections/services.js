@@ -1,632 +1,762 @@
+/* =========================================================
+   MD SAGOR HOSSAIN — PREMIUM SERVICES
+   Fiverr Style Service Showcase
+   Version 9.0
+   - 3D Coverflow
+   - Grid View
+   - Swipe / Drag
+   - Service Details Modal
+   - Package Comparison
+   - Contact Integration
+========================================================= */
+
 (() => {
   'use strict';
 
   const section = document.getElementById('services');
+
   if (!section || section.dataset.initialized === 'true') return;
   section.dataset.initialized = 'true';
 
-  const controller = new AbortController();
-  const { signal } = controller;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* =========================================
-     1. RICH SERVICES DATA (MATCHING images/ FOLDER)
-  ========================================= */
-  const servicesData = [
+  const services = [
     {
       title: 'WordPress Website Development',
-      desc: 'Custom, scalable WordPress websites built with clean architecture and easy content management.',
-      category: 'WORDPRESS',
+      category: 'WordPress Development',
       icon: 'fab fa-wordpress',
-      image: 'images/wordpress.png',
-      trust: '45+ Sites Built • 99% Satisfaction',
-      delivery: '5–10 Days',
-      tags: ['Custom Theme', 'Clean Code', 'Easy Admin', 'SEO Ready'],
+      description: 'I will build a professional, modern and responsive WordPress website for your business, personal brand or company.',
+      short: 'Professional WordPress websites designed to grow your online presence.',
+      price: '$80',
+      delivery: '3–7 Days',
+      badge: 'POPULAR',
       features: [
-        'Custom responsive WordPress architecture',
-        'Essential security, caching & SEO plugins configured',
-        'Easy drag-and-drop content management training',
-        'Cross-browser & mobile viewport optimization'
+        'Custom WordPress website design',
+        'Responsive desktop, tablet and mobile layout',
+        'Elementor page builder setup',
+        'Contact form integration',
+        'Basic on-page SEO setup',
+        'Security and performance basics'
+      ],
+      packages: [
+        { name: 'Basic', price: '$80', pages: 'Up to 3 pages', delivery: '3 days', desc: 'Perfect for a simple business or personal website.' },
+        { name: 'Standard', price: '$150', pages: 'Up to 5 pages', delivery: '5 days', desc: 'A complete website for a growing business.' },
+        { name: 'Premium', price: '$250', pages: 'Up to 10 pages', delivery: '7 days', desc: 'A larger website with more custom sections.' }
+      ],
+      faq: [
+        ['Will my website work on mobile?', 'Yes. The layout will be designed for mobile, tablet and desktop screens.'],
+        ['Can I edit the website later?', 'Yes. You can manage supported content through the WordPress dashboard.']
       ]
     },
     {
       title: 'Elementor Pro Website Design',
-      desc: 'Pixel-accurate, high-converting layouts crafted with Elementor Pro and custom CSS.',
-      category: 'ELEMENTOR',
+      category: 'WordPress Design',
       icon: 'fas fa-layer-group',
-      image: 'images/elementor.png',
-      trust: '60+ Pages Crafted • 5.0 Rating',
-      delivery: '3–7 Days',
-      tags: ['Pixel-Perfect', 'Custom CSS', 'Fast Load', 'Zero Bloat'],
-      features: [
-        'Custom Flexbox container layouts with zero bloat',
-        'Bespoke CSS micro-interactions & animations',
-        'Global typography and brand color system setup',
-        '100% responsive across mobile, tablet & desktop'
-      ]
-    },
-    {
-      title: 'WooCommerce Development',
-      desc: 'Complete online stores with product filters, cart optimization, and smooth checkout flows.',
-      category: 'E-COMMERCE',
-      icon: 'fas fa-shopping-cart',
-      image: 'images/woocommerce.png',
-      trust: '25+ Stores Launched • High ROI',
-      delivery: '7–14 Days',
-      tags: ['AJAX Filters', 'Fast Checkout', 'Payment Setup', 'Mobile Store'],
-      features: [
-        'Custom shop grid, AJAX filters & quick-view setup',
-        'Streamlined cart and friction-free checkout flow',
-        'Payment gateway, shipping & tax configuration',
-        'Order notification emails & inventory management'
-      ]
-    },
-    {
-      title: 'Custom Website Development',
-      desc: 'Tailored HTML5, CSS3, JavaScript, and PHP websites built around your exact business goals.',
-      category: 'DEVELOPMENT',
-      icon: 'fas fa-code',
-      image: 'images/custom-dev.png',
-      trust: '30+ Custom Builds • Clean Stack',
-      delivery: '7–15 Days',
-      tags: ['HTML5 / CSS3', 'Vanilla JS', 'PHP Backend', '99+ Speed'],
-      features: [
-        'Hand-coded semantic HTML5, modern CSS3 & ES6+ JS',
-        'Custom interactive UI components & modals',
-        'Lightweight codebase for ultra-fast loading',
-        'Full source code ownership & deployment support'
-      ]
-    },
-    {
-      title: 'Responsive Web Design',
-      desc: 'Mobile-first layouts tested across desktop, laptop, tablet, and smartphone viewports.',
-      category: 'RESPONSIVE',
-      icon: 'fas fa-mobile-alt',
-      image: 'images/responsive.png',
-      trust: '100% Mobile Passed • Google Ready',
+      description: 'I will design beautiful and modern WordPress pages using Elementor Pro, tailored to your brand and business goals.',
+      short: 'Beautiful Elementor pages with a clean, modern and professional layout.',
+      price: '$60',
       delivery: '2–5 Days',
-      tags: ['Mobile-First', 'Fluid Grids', 'Retina Ready', 'Touch Friendly'],
+      badge: 'ELEMENTOR',
       features: [
-        'Fluid breakpoints for all screen resolutions',
-        'Touch-optimized navigation menus & buttons',
-        'Fix horizontal overflow and mobile layout bugs',
-        'Google Mobile-Friendly & Core Web Vitals compliance'
+        'Custom Elementor page design',
+        'Elementor Pro widgets and features',
+        'Responsive section layouts',
+        'Header and footer design',
+        'Global colors and typography',
+        'Reusable design sections'
+      ],
+      packages: [
+        { name: 'Basic', price: '$60', pages: '1 page', delivery: '2 days', desc: 'A professional single-page design.' },
+        { name: 'Standard', price: '$120', pages: 'Up to 3 pages', delivery: '4 days', desc: 'Multiple custom-designed pages.' },
+        { name: 'Premium', price: '$200', pages: 'Up to 5 pages', delivery: '5 days', desc: 'A complete Elementor website design.' }
+      ],
+      faq: [
+        ['Do I need Elementor Pro?', 'A valid Elementor Pro license may be required for Pro features.'],
+        ['Can you redesign my existing page?', 'Yes. I can redesign an existing Elementor page.']
       ]
     },
     {
-      title: 'UI/UX Design',
-      desc: 'Clean, intuitive interfaces focused on visual hierarchy, readability, and user engagement.',
-      category: 'UI / UX',
-      icon: 'fas fa-pen-nib',
-      image: 'images/ui-ux.png',
-      trust: '40+ Interfaces • Conversion Focused',
-      delivery: '4–8 Days',
-      tags: ['Wireframing', 'Design System', 'Modern UI', 'Figma to Code'],
+      title: 'WooCommerce E-commerce Store',
+      category: 'E-commerce',
+      icon: 'fas fa-shopping-cart',
+      description: 'I will create a user-friendly WooCommerce store where customers can browse products and place orders easily.',
+      short: 'Launch your online shop with a professional WooCommerce experience.',
+      price: '$120',
+      delivery: '5–10 Days',
+      badge: 'ONLINE STORE',
       features: [
-        'Clear visual hierarchy & user journey mapping',
-        'Modern dark/light glassmorphic UI components',
-        'Accessible contrast ratios & readable typography',
-        'Developer-ready assets and style guidelines'
+        'WooCommerce installation and setup',
+        'Shop and product page design',
+        'Cart and checkout configuration',
+        'Product category setup',
+        'Payment method configuration support',
+        'Responsive shopping experience'
+      ],
+      packages: [
+        { name: 'Basic', price: '$120', pages: 'Up to 10 products', delivery: '5 days', desc: 'A starter online store.' },
+        { name: 'Standard', price: '$220', pages: 'Up to 25 products', delivery: '7 days', desc: 'A growing e-commerce store.' },
+        { name: 'Premium', price: '$350', pages: 'Up to 50 products', delivery: '10 days', desc: 'A larger store with advanced page customization.' }
+      ],
+      faq: [
+        ['Can you configure payment methods?', 'I can help configure supported payment gateways when the required account details are provided.'],
+        ['Can I add products myself?', 'Yes. You can manage products from the WooCommerce dashboard.']
       ]
     },
     {
-      title: 'Website Redesign',
-      desc: 'Modernizing outdated websites into fast, contemporary digital experiences.',
-      category: 'REDESIGN',
-      icon: 'fas fa-palette',
-      image: 'images/redesign.png',
-      trust: '14+ Projects Delivered • 99% Satisfaction',
-      delivery: '7–14 Days',
-      tags: ['Speed 95+ Score', 'Mobile-Optimized', 'Modern UI Refresh', 'SEO Retained'],
+      title: 'Custom HTML, CSS & JavaScript Website',
+      category: 'Frontend Development',
+      icon: 'fas fa-code',
+      description: 'I will develop a fast, modern and responsive website using clean HTML, CSS and JavaScript.',
+      short: 'Custom-coded websites with modern layouts and interactive elements.',
+      price: '$100',
+      delivery: '3–7 Days',
+      badge: 'CUSTOM CODE',
       features: [
-        'Complete visual overhaul with modern UI standards',
-        'Full URL & on-page SEO ranking preservation',
-        'PageSpeed 95+ optimization & image compression',
-        'Zero-downtime staging build and live launch'
+        'Semantic HTML structure',
+        'Modern CSS styling',
+        'Interactive JavaScript features',
+        'Responsive layouts',
+        'Clean and organized code',
+        'Cross-browser testing'
+      ],
+      packages: [
+        { name: 'Basic', price: '$100', pages: '1 page', delivery: '3 days', desc: 'A custom-coded landing page.' },
+        { name: 'Standard', price: '$180', pages: 'Up to 3 pages', delivery: '5 days', desc: 'A multi-page responsive website.' },
+        { name: 'Premium', price: '$300', pages: 'Up to 5 pages', delivery: '7 days', desc: 'A larger custom-coded website.' }
+      ],
+      faq: [
+        ['Will I receive the source code?', 'Yes. The agreed project source files will be delivered.'],
+        ['Can you add animations?', 'Yes. Interactive animations can be included according to the project scope.']
       ]
     },
     {
-      title: 'SEO Optimization',
-      desc: 'Semantic HTML structure, meta tags, schema readiness, and technical on-page SEO setup.',
+      title: 'Responsive Website Design',
+      category: 'Responsive Design',
+      icon: 'fas fa-mobile-screen-button',
+      description: 'I will make your website look clean and work smoothly across mobile phones, tablets and desktop screens.',
+      short: 'A consistent browsing experience on every screen size.',
+      price: '$50',
+      delivery: '2–4 Days',
+      badge: 'MOBILE READY',
+      features: [
+        'Mobile responsive layout',
+        'Tablet optimization',
+        'Desktop layout adjustments',
+        'Navigation and spacing fixes',
+        'Image and content resizing',
+        'Responsive testing'
+      ],
+      packages: [
+        { name: 'Basic', price: '$50', pages: '1 page', delivery: '2 days', desc: 'Responsive fixes for one page.' },
+        { name: 'Standard', price: '$100', pages: 'Up to 3 pages', delivery: '3 days', desc: 'Responsive optimization for several pages.' },
+        { name: 'Premium', price: '$160', pages: 'Up to 5 pages', delivery: '4 days', desc: 'Responsive improvements across a larger site.' }
+      ],
+      faq: [
+        ['Can you fix my existing website?', 'Yes. I can improve the responsive layout of an existing website.']
+      ]
+    },
+    {
+      title: 'UI/UX Design in Figma',
+      category: 'UI/UX Design',
+      icon: 'fab fa-figma',
+      description: 'I will create clean and user-friendly website interface designs in Figma before development.',
+      short: 'Thoughtful website interfaces designed around user experience.',
+      price: '$70',
+      delivery: '3–5 Days',
+      badge: 'DESIGN',
+      features: [
+        'Website UI design',
+        'Visual hierarchy and layout',
+        'Color and typography system',
+        'Reusable components',
+        'Desktop and mobile screens',
+        'Figma source file'
+      ],
+      packages: [
+        { name: 'Basic', price: '$70', pages: '1 screen', delivery: '3 days', desc: 'One custom website screen.' },
+        { name: 'Standard', price: '$140', pages: '3 screens', delivery: '4 days', desc: 'A small multi-page interface.' },
+        { name: 'Premium', price: '$240', pages: '5 screens', delivery: '5 days', desc: 'A larger website UI design.' }
+      ],
+      faq: [
+        ['Will I get the Figma file?', 'Yes. The agreed Figma design file will be delivered.']
+      ]
+    },
+    {
+      title: 'Website Redesign & Customization',
+      category: 'Website Customization',
+      icon: 'fas fa-wand-magic-sparkles',
+      description: 'I will redesign or customize your existing website to give it a more modern, professional appearance.',
+      short: 'Refresh your existing website with a better design and layout.',
+      price: '$60',
+      delivery: '2–6 Days',
+      badge: 'REDESIGN',
+      features: [
+        'Modern layout improvements',
+        'Color and typography updates',
+        'Section redesign',
+        'Content layout improvements',
+        'Responsive adjustments',
+        'Visual consistency improvements'
+      ],
+      packages: [
+        { name: 'Basic', price: '$60', pages: '1 page', delivery: '2 days', desc: 'A focused page redesign.' },
+        { name: 'Standard', price: '$130', pages: 'Up to 3 pages', delivery: '4 days', desc: 'A multi-page visual refresh.' },
+        { name: 'Premium', price: '$230', pages: 'Up to 5 pages', delivery: '6 days', desc: 'A broader website redesign.' }
+      ],
+      faq: [
+        ['Will my existing content remain?', 'Existing content can be retained unless changes are agreed.']
+      ]
+    },
+    {
+      title: 'Basic On-Page SEO Setup',
       category: 'SEO',
-      icon: 'fas fa-chart-line',
-      image: 'images/seo.png',
-      trust: '35+ Sites Ranked • Technical SEO',
-      delivery: '3–6 Days',
-      tags: ['On-Page SEO', 'Schema Markup', 'XML Sitemap', 'Meta Optimization'],
+      icon: 'fas fa-magnifying-glass-chart',
+      description: 'I will configure essential on-page SEO elements to help search engines understand your website content.',
+      short: 'Essential on-page SEO setup for a better-organized website.',
+      price: '$50',
+      delivery: '2–4 Days',
+      badge: 'SEO',
       features: [
-        'Complete technical SEO audit & heading hierarchy fix',
-        'Title tags, meta descriptions & OpenGraph setup',
-        'Rich snippet Schema markup & XML sitemap submission',
-        'Google Search Console & Analytics integration'
+        'SEO title and meta description',
+        'Heading structure review',
+        'Image alt text setup',
+        'XML sitemap configuration',
+        'Basic indexing settings review',
+        'SEO-friendly URL review'
+      ],
+      packages: [
+        { name: 'Basic', price: '$50', pages: 'Up to 3 pages', delivery: '2 days', desc: 'Essential SEO setup for a small site.' },
+        { name: 'Standard', price: '$100', pages: 'Up to 5 pages', delivery: '3 days', desc: 'On-page setup for a growing website.' },
+        { name: 'Premium', price: '$160', pages: 'Up to 10 pages', delivery: '4 days', desc: 'On-page setup for a larger website.' }
+      ],
+      faq: [
+        ['Can you guarantee Google ranking?', 'No. SEO rankings depend on many factors and cannot be guaranteed.']
       ]
     },
     {
       title: 'Website Speed Optimization',
-      desc: 'Asset minification, caching configuration, and Core Web Vitals tuning for fast load times.',
-      category: 'PERFORMANCE',
-      icon: 'fas fa-bolt',
-      image: 'images/speed.png',
-      trust: '90–99 PageSpeed • Sub-2s Load',
+      category: 'Performance',
+      icon: 'fas fa-gauge-high',
+      description: 'I will review your website and improve its loading performance through suitable optimization techniques.',
+      short: 'Improve loading performance and create a smoother website experience.',
+      price: '$60',
       delivery: '2–4 Days',
-      tags: ['Core Web Vitals', 'WebP Images', 'Cache Tuning', 'JS Defer'],
+      badge: 'PERFORMANCE',
       features: [
-        'CSS/JS minification & render-blocking resource fix',
-        'Next-gen WebP image compression & lazy loading',
-        'LiteSpeed / server caching & CDN configuration',
-        'Before-and-after GTmetrix & PageSpeed report'
+        'Performance review',
+        'Image optimization',
+        'Caching configuration',
+        'CSS and JavaScript optimization',
+        'Unnecessary asset review',
+        'Before and after performance report'
+      ],
+      packages: [
+        { name: 'Basic', price: '$60', pages: 'Basic review', delivery: '2 days', desc: 'A performance review and basic fixes.' },
+        { name: 'Standard', price: '$120', pages: 'Full website', delivery: '3 days', desc: 'A wider performance optimization.' },
+        { name: 'Premium', price: '$180', pages: 'Advanced review', delivery: '4 days', desc: 'Deeper optimization and reporting.' }
+      ],
+      faq: [
+        ['Can you guarantee a 100 score?', 'No. Results depend on hosting, plugins, theme and third-party scripts.']
       ]
     },
     {
-      title: 'Website Maintenance',
-      desc: 'Ongoing plugin/theme updates, security hardening, and scheduled backups.',
-      category: 'MAINTENANCE',
-      icon: 'fas fa-shield-alt',
-      image: 'images/maintenance.png',
-      trust: '24/7 Monitoring • Zero Downtime',
-      delivery: 'Monthly / On-Demand',
-      tags: ['Malware Shield', 'Cloud Backups', 'Core Updates', 'Uptime Check'],
+      title: 'Website Maintenance & Support',
+      category: 'Maintenance',
+      icon: 'fas fa-screwdriver-wrench',
+      description: 'I will help maintain your website with updates, content changes and routine technical checks.',
+      short: 'Keep your website updated, maintained and running smoothly.',
+      price: '$40',
+      delivery: 'Ongoing',
+      badge: 'SUPPORT',
       features: [
-        'Safe weekly WordPress core, theme & plugin updates',
-        'Automated off-site cloud backups & 1-click restore',
-        'Firewall hardening & brute-force login protection',
-        'Broken link monitoring & database cleanup'
+        'WordPress and plugin updates',
+        'Content and image updates',
+        'Basic website checks',
+        'Backup configuration support',
+        'Minor layout fixes',
+        'Technical assistance'
+      ],
+      packages: [
+        { name: 'Basic', price: '$40', pages: 'Small updates', delivery: '2 days', desc: 'A small maintenance task.' },
+        { name: 'Standard', price: '$90', pages: 'Monthly support', delivery: 'Monthly', desc: 'Regular website maintenance.' },
+        { name: 'Premium', price: '$160', pages: 'Extended support', delivery: 'Monthly', desc: 'More extensive ongoing support.' }
+      ],
+      faq: [
+        ['Is maintenance a one-time service?', 'It can be one-time or recurring, depending on the selected agreement.']
       ]
     },
     {
       title: 'Website Migration',
-      desc: 'Domain and hosting transfers with SSL verification and database integrity checks.',
-      category: 'MIGRATION',
-      icon: 'fas fa-exchange-alt',
-      image: 'images/migration.png',
-      trust: '50+ Migrations • Zero Data Loss',
-      delivery: '1–2 Days',
-      tags: ['Zero Downtime', 'Free SSL Setup', 'DNS Config', 'DB Integrity'],
+      category: 'Website Management',
+      icon: 'fas fa-right-left',
+      description: 'I will help move your website to a new hosting environment while carefully checking the migrated website.',
+      short: 'Move your website to a new hosting provider with care.',
+      price: '$70',
+      delivery: '2–5 Days',
+      badge: 'MIGRATION',
       features: [
-        'Complete files & database transfer to new host/domain',
-        'DNS propagation management with zero downtime',
-        'Let’s Encrypt / Cloudflare SSL & HTTPS enforcement',
-        'Post-migration link, form & checkout verification'
+        'Website file migration',
+        'Database migration',
+        'Domain connection assistance',
+        'Basic DNS guidance',
+        'Post-migration testing',
+        'Broken link and asset review'
+      ],
+      packages: [
+        { name: 'Basic', price: '$70', pages: 'Small website', delivery: '2 days', desc: 'Migration of a simple website.' },
+        { name: 'Standard', price: '$130', pages: 'Business website', delivery: '3 days', desc: 'Migration of a standard website.' },
+        { name: 'Premium', price: '$200', pages: 'Large website', delivery: '5 days', desc: 'Migration of a larger website.' }
+      ],
+      faq: [
+        ['Will my domain change?', 'Not necessarily. Your existing domain can usually remain the same.']
       ]
     },
     {
-      title: 'Landing Page Design',
-      desc: 'Focused single-page funnels built for product launches, services, and lead generation.',
-      category: 'LANDING PAGE',
+      title: 'Landing Page Design & Development',
+      category: 'Landing Pages',
       icon: 'fas fa-window-maximize',
-      image: 'images/landing-page.png',
-      trust: '40+ Funnels Built • High CTR',
+      description: 'I will create a focused landing page designed to present your offer clearly and encourage visitors to take action.',
+      short: 'Conversion-focused landing pages for products, services and campaigns.',
+      price: '$70',
       delivery: '2–5 Days',
-      tags: ['High Converting', 'Lead Forms', 'Fast Load', 'A/B Ready'],
+      badge: 'CONVERSION',
       features: [
-        'Persuasive hero section & clear call-to-action flow',
-        'Integrated lead capture forms & WhatsApp/email alerts',
-        'Social proof, FAQ accordion & trust badges',
-        'Ultra-fast loading speed for paid ad campaigns'
+        'Custom landing page layout',
+        'Hero and CTA sections',
+        'Benefits and feature sections',
+        'Responsive design',
+        'Contact or lead form',
+        'Basic on-page SEO'
+      ],
+      packages: [
+        { name: 'Basic', price: '$70', pages: 'Single page', delivery: '2 days', desc: 'A clean, focused landing page.' },
+        { name: 'Standard', price: '$140', pages: 'Advanced sections', delivery: '4 days', desc: 'A more detailed campaign landing page.' },
+        { name: 'Premium', price: '$220', pages: 'Custom layout', delivery: '5 days', desc: 'A custom landing page with additional sections.' }
+      ],
+      faq: [
+        ['Can you connect a contact form?', 'Yes. A contact or lead form can be included in the agreed scope.']
       ]
     }
   ];
 
-  const escapeHTML = (value) =>
-    String(value).replace(/[&<>"']/g, (char) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[char]));
+  const container = document.createElement('div');
+  container.className = 'sh-srv-container';
 
-  /* =========================================
-     2. RENDER SECTION STRUCTURE
-  ========================================= */
-  section.innerHTML = `
-    <div class="sh-srv-container">
-      <div class="sh-srv-header">
-        <div>
-          <span class="sh-srv-eyebrow"><i class="fas fa-sparkles" aria-hidden="true"></i> What I Deliver</span>
-          <h2 class="sh-srv-title">Web &amp; WordPress <span>Services</span></h2>
-          <p class="sh-srv-subtitle">High-performance websites engineered for speed, modern aesthetics, and measurable business conversions.</p>
-        </div>
+  container.innerHTML = `
+    <header class="sh-srv-header">
+      <span class="sh-srv-eyebrow">WHAT I DO / MY EXPERTISE</span>
+      <h2 class="sh-srv-title">Services I <span>Provide</span></h2>
+      <p class="sh-srv-subtitle">
+        Professional web solutions designed to help your business
+        build a stronger and more effective online presence.
+      </p>
 
-        <div class="sh-srv-view-switch" role="group" aria-label="Services View Mode">
-          <button type="button" class="sh-srv-view-btn is-active" data-view="carousel" aria-pressed="true">
-            <i class="fas fa-layer-group" aria-hidden="true"></i> 3D Carousel
-          </button>
-          <button type="button" class="sh-srv-view-btn" data-view="grid" aria-pressed="false">
-            <i class="fas fa-th-large" aria-hidden="true"></i> Grid View
-          </button>
-        </div>
+      <div class="sh-srv-view-switch" aria-label="Service display mode">
+        <button class="sh-srv-view-btn is-active" data-view="carousel" type="button">
+          <i class="fas fa-cubes"></i> Showcase
+        </button>
+        <button class="sh-srv-view-btn" data-view="grid" type="button">
+          <i class="fas fa-grip"></i> All Services
+        </button>
       </div>
+    </header>
 
-      <div class="sh-srv-stage" id="shSrvStage">
-        <div class="sh-srv-track" id="shSrvTrack"></div>
-
-        <div class="sh-srv-controls">
-          <button type="button" class="sh-srv-nav-btn" id="shSrvPrev" aria-label="Previous Service">
-            <i class="fas fa-chevron-left" aria-hidden="true"></i>
-          </button>
-          <div class="sh-srv-dots" id="shSrvDots" role="tablist" aria-label="Service slides"></div>
-          <button type="button" class="sh-srv-nav-btn" id="shSrvNext" aria-label="Next Service">
-            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
+    <div class="sh-srv-stage" id="shSrvStage">
+      <div class="sh-srv-track" id="shSrvTrack"></div>
     </div>
 
-    <div class="sh-srv-modal-backdrop" id="shSrvModalBackdrop" aria-hidden="true">
-      <div class="sh-srv-modal" role="dialog" aria-modal="true" aria-labelledby="shSrvModalTitle">
-        <button type="button" class="sh-srv-modal-close" id="shSrvModalClose" aria-label="Close modal">
-          <i class="fas fa-times" aria-hidden="true"></i>
+    <div class="sh-srv-controls">
+      <button class="sh-srv-nav-btn" id="shSrvPrev" aria-label="Previous service" type="button">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="sh-srv-dots" id="shSrvDots"></div>
+      <button class="sh-srv-nav-btn" id="shSrvNext" aria-label="Next service" type="button">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <div class="sh-srv-modal-backdrop" id="shSrvModalBackdrop"
+         aria-hidden="true">
+      <div class="sh-srv-modal" role="dialog" aria-modal="true"
+           aria-labelledby="shSrvModalTitle">
+        <button class="sh-srv-modal-close" id="shSrvModalClose"
+                type="button" aria-label="Close details">
+          <i class="fas fa-times"></i>
         </button>
-        <span class="sh-srv-eyebrow" id="shSrvModalBadge">SERVICE</span>
-        <h3 class="sh-srv-card-title" id="shSrvModalTitle" style="font-size:1.6rem;margin-top:8px;"></h3>
-        <p class="sh-srv-subtitle" id="shSrvModalDesc" style="margin-top:8px;"></p>
-        <ul class="sh-srv-modal-list" id="shSrvModalList"></ul>
-        <div class="sh-srv-modal-actions">
-          <a href="#contact" class="sh-srv-modal-primary" id="shSrvModalHireBtn">
-            Start This Project <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
+        <div id="shSrvModalContent"></div>
       </div>
     </div>
   `;
 
-  const stage = document.getElementById('shSrvStage');
-  const track = document.getElementById('shSrvTrack');
-  const dotsWrap = document.getElementById('shSrvDots');
-  const prevBtn = document.getElementById('shSrvPrev');
-  const nextBtn = document.getElementById('shSrvNext');
-  const viewBtns = Array.from(section.querySelectorAll('.sh-srv-view-btn'));
+  section.replaceChildren(container);
 
-  const modalBackdrop = document.getElementById('shSrvModalBackdrop');
-  const modalClose = document.getElementById('shSrvModalClose');
-  const modalBadge = document.getElementById('shSrvModalBadge');
-  const modalTitle = document.getElementById('shSrvModalTitle');
-  const modalDesc = document.getElementById('shSrvModalDesc');
-  const modalList = document.getElementById('shSrvModalList');
-  const modalHireBtn = document.getElementById('shSrvModalHireBtn');
-
-  if (!stage || !track || !dotsWrap || !prevBtn || !nextBtn) return;
+  const track = container.querySelector('#shSrvTrack');
+  const stage = container.querySelector('#shSrvStage');
+  const dots = container.querySelector('#shSrvDots');
+  const backdrop = container.querySelector('#shSrvModalBackdrop');
+  const modalContent = container.querySelector('#shSrvModalContent');
+  const closeButton = container.querySelector('#shSrvModalClose');
 
   let activeIndex = 0;
   let isGrid = false;
-  let isDestroyed = false;
-  const total = servicesData.length;
+  let previousFocus = null;
+  let startX = 0;
+  let dragging = false;
 
-  /* =========================================
-     3. BUILD CARDS & DOTS
-  ========================================= */
-  const cardFragment = document.createDocumentFragment();
-  const dotFragment = document.createDocumentFragment();
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
 
-  const cards = servicesData.map((srv, idx) => {
-    const numStr = String(idx + 1).padStart(2, '0');
-    const card = document.createElement('article');
-    card.className = 'sh-srv-card';
-    card.dataset.index = String(idx);
-
-    card.innerHTML = `
-      <div class="sh-srv-spotlight"></div>
-
+  track.innerHTML = services.map((service, index) => `
+    <article class="sh-srv-card" data-index="${index}">
       <div class="sh-srv-media">
-        <img
-          src="${escapeHTML(srv.image)}"
-          alt="${escapeHTML(srv.title)}"
-          class="sh-srv-img"
-          loading="${idx < 2 ? 'eager' : 'lazy'}"
-          decoding="async"
-          onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
-        />
-        <i class="${escapeHTML(srv.icon)} sh-srv-fallback-icon" aria-hidden="true" style="display:none;"></i>
-      </div>
-
-      <div class="sh-srv-card-top">
-        <span class="sh-srv-badge">${escapeHTML(srv.category)}</span>
-        <span class="sh-srv-num">${numStr}</span>
+        <div class="sh-srv-spotlight"></div>
+        <div class="sh-srv-img sh-srv-visual-${index % 6}">
+          <span class="sh-srv-visual-icon">
+            <i class="${service.icon}"></i>
+          </span>
+          <span class="sh-srv-visual-number">${String(index + 1).padStart(2, '0')}</span>
+        </div>
+        <div class="sh-srv-card-top">
+          <span class="sh-srv-badge">${escapeHTML(service.badge)}</span>
+          <span class="sh-srv-num">${String(index + 1).padStart(2, '0')}</span>
+        </div>
       </div>
 
       <div class="sh-srv-body">
         <div class="sh-srv-meta-row">
-          <span class="sh-srv-kicker">SERVICE ${numStr} — ${escapeHTML(srv.category)}</span>
-          <span class="sh-srv-trust"><span class="sh-srv-trust-dot"></span>${escapeHTML(srv.trust)}</span>
+          <span class="sh-srv-kicker">${escapeHTML(service.category)}</span>
+          <span class="sh-srv-delivery">
+            <i class="far fa-clock"></i> ${escapeHTML(service.delivery)}
+          </span>
         </div>
-
-        <h3 class="sh-srv-card-title">${escapeHTML(srv.title)}</h3>
-        <p class="sh-srv-card-desc">${escapeHTML(srv.desc)}</p>
-
+        <h3 class="sh-srv-card-title">${escapeHTML(service.title)}</h3>
+        <p class="sh-srv-card-desc">${escapeHTML(service.short)}</p>
         <div class="sh-srv-tags">
-          ${srv.tags.map((t) => `<span class="sh-srv-tag">+ ${escapeHTML(t)}</span>`).join('')}
+          <span class="sh-srv-tag">Professional</span>
+          <span class="sh-srv-tag">Responsive</span>
         </div>
-
         <div class="sh-srv-footer">
-          <button type="button" class="sh-srv-cta" data-open-modal="${idx}">
-            Explore Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <div class="sh-srv-price">
+            <small>Starting at</small>
+            <strong>${escapeHTML(service.price)}</strong>
+          </div>
+          <button class="sh-srv-cta" data-details="${index}" type="button">
+            View More Details <i class="fas fa-arrow-right"></i>
           </button>
-          <span class="sh-srv-delivery">Guaranteed Delivery: ${escapeHTML(srv.delivery)}</span>
         </div>
       </div>
-    `;
+    </article>
+  `).join('');
 
-    card.addEventListener('click', (e) => {
-      if (isGrid) return;
-      if (e.target.closest('[data-open-modal], a, button')) return;
-      if (idx !== activeIndex) {
-        goTo(idx);
-      }
-    });
+  dots.innerHTML = services.map((_, index) => `
+    <button class="sh-srv-dot ${index === 0 ? 'is-active' : ''}"
+      data-dot="${index}" aria-label="Go to service ${index + 1}"
+      type="button"></button>
+  `).join('');
 
-    let rafId = null;
-    card.addEventListener(
-      'pointermove',
-      (e) => {
-        if (
-          isDestroyed ||
-          prefersReducedMotion ||
-          e.pointerType !== 'mouse' ||
-          window.innerWidth < 768 ||
-          (!card.classList.contains('is-active') && !isGrid)
-        ) {
-          return;
-        }
-        if (rafId) return;
-        rafId = requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
-          card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
-          rafId = null;
-        });
-      },
-      { passive: true }
-    );
+  const cards = [...track.querySelectorAll('.sh-srv-card')];
+  const dotButtons = [...dots.querySelectorAll('.sh-srv-dot')];
 
-    cardFragment.appendChild(card);
-
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'sh-srv-dot';
-    dot.setAttribute('aria-label', `Go to ${srv.title}`);
-    dot.setAttribute('aria-selected', 'false');
-    dot.addEventListener('click', () => goTo(idx));
-    dotFragment.appendChild(dot);
-
-    return card;
-  });
-
-  track.appendChild(cardFragment);
-  dotsWrap.appendChild(dotFragment);
-
-  const dots = Array.from(dotsWrap.querySelectorAll('.sh-srv-dot'));
-
-  /* =========================================
-     4. ADAPTIVE COVERFLOW LAYOUT ENGINE
-  ========================================= */
-  function getSignedOffset(index, current, len) {
-    let diff = index - current;
-    const half = Math.floor(len / 2);
-    if (diff > half) diff -= len;
-    if (diff < -half) diff += len;
-    return diff;
-  }
-
-  function updateCarousel(dragDeltaX = 0) {
-    if (isDestroyed) return;
-
-    const vw = window.innerWidth;
-    const isMobile = vw < 768;
-    const isTablet = vw >= 768 && vw <= 1024;
-    const effectiveDrag = prefersReducedMotion ? 0 : dragDeltaX;
-
-    cards.forEach((card, idx) => {
-      const offset = getSignedOffset(idx, activeIndex, total);
-      const absOffset = Math.abs(offset);
-      const isCenter = offset === 0;
-
-      card.classList.toggle('is-active', isCenter);
-      if (dots[idx]) {
-        dots[idx].classList.toggle('is-active', isCenter);
-        dots[idx].setAttribute('aria-selected', String(isCenter));
-      }
-
-      if (isGrid) {
+  function renderPosition() {
+    if (isGrid) {
+      stage.classList.add('is-grid');
+      cards.forEach(card => {
         card.style.transform = '';
         card.style.opacity = '';
         card.style.zIndex = '';
         card.style.pointerEvents = '';
-        return;
-      }
+      });
+      dots.hidden = true;
+      return;
+    }
 
-      if (isMobile) {
-        if (absOffset > 1) {
-          card.style.opacity = '0';
-          card.style.pointerEvents = 'none';
-          card.style.zIndex = '0';
-          card.style.transform = `translate3d(${offset * 105}%, 0, 0) scale(0.92)`;
-        } else {
-          const baseTx = Math.round(offset * (vw * 0.88) + effectiveDrag);
-          const scale = isCenter ? 1 : 0.92;
-          card.style.opacity = isCenter ? '1' : '0.45';
-          card.style.pointerEvents = 'auto';
-          card.style.zIndex = String(10 - absOffset);
-          card.style.transform = `translate3d(${baseTx}px, 0, 0) scale(${scale})`;
-        }
-      } else {
-        const maxVisible = isTablet ? 1 : 2;
-        if (absOffset > maxVisible) {
-          card.style.opacity = '0';
-          card.style.pointerEvents = 'none';
-          card.style.zIndex = '0';
-          card.style.transform = `translate3d(${offset * 340}px, 0, -320px) scale(0.72)`;
-        } else {
-          const spacing = isTablet ? 270 : 330;
-          const tx = Math.round(offset * spacing + effectiveDrag * 0.65);
-          const tz = -absOffset * 130;
-          const ry = offset * (isTablet ? -14 : -18);
-          const scale = isCenter ? 1 : Math.max(0.78, 1 - absOffset * 0.11);
+    stage.classList.remove('is-grid');
+    dots.hidden = false;
 
-          card.style.opacity = isCenter ? '1' : absOffset === 1 ? '0.62' : '0.32';
-          card.style.pointerEvents = 'auto';
-          card.style.zIndex = String(20 - absOffset);
-          card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${scale})`;
-        }
-      }
+    cards.forEach((card, index) => {
+      let offset = index - activeIndex;
+
+      if (offset > services.length / 2) offset -= services.length;
+      if (offset < -services.length / 2) offset += services.length;
+
+      const abs = Math.abs(offset);
+      const x = offset * 245;
+      const z = -abs * 110;
+      const rotate = offset * -7;
+      const scale = Math.max(0.72, 1 - abs * 0.12);
+
+      card.style.transform =
+        `translate3d(${x}px, 0, ${z}px) rotateY(${rotate}deg) scale(${scale})`;
+      card.style.opacity = abs > 2 ? '0' : String(1 - abs * 0.2);
+      card.style.zIndex = String(20 - abs);
+      card.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+    });
+
+    dotButtons.forEach((dot, index) => {
+      dot.classList.toggle('is-active', index === activeIndex);
     });
   }
 
   function goTo(index) {
-    activeIndex = ((index % total) + total) % total;
-    updateCarousel(0);
+    activeIndex = (index + services.length) % services.length;
+    renderPosition();
   }
 
-  prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
-  nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+  function openDetails(index) {
+    const service = services[index];
+    if (!service) return;
 
-  /* =========================================
-     5. TOUCH & POINTER SWIPE SUPPORT
-  ========================================= */
-  let startX = 0;
-  let startY = 0;
-  let currentDeltaX = 0;
-  let isPointerDown = false;
-  let isHorizontalSwipe = null;
+    previousFocus = document.activeElement;
 
-  track.addEventListener('pointerdown', (e) => {
-    if (isGrid || e.target.closest('button, a')) return;
-    isPointerDown = true;
-    isHorizontalSwipe = null;
-    startX = e.clientX;
-    startY = e.clientY;
-    currentDeltaX = 0;
+    const features = service.features.map(item => `
+      <li><i class="fas fa-check"></i><span>${escapeHTML(item)}</span></li>
+    `).join('');
+
+    const packages = service.packages.map((pkg, packageIndex) => `
+      <article class="sh-srv-package ${packageIndex === 1 ? 'is-popular' : ''}">
+        ${packageIndex === 1 ? '<span class="sh-srv-package-popular">POPULAR</span>' : ''}
+        <h4 class="sh-srv-package-name">${escapeHTML(pkg.name)}</h4>
+        <strong class="sh-srv-package-price">${escapeHTML(pkg.price)}</strong>
+        <p class="sh-srv-package-desc">${escapeHTML(pkg.desc)}</p>
+        <ul class="sh-srv-package-includes">
+          <li><i class="fas fa-file-alt"></i> ${escapeHTML(pkg.pages)}</li>
+          <li><i class="far fa-clock"></i> ${escapeHTML(pkg.delivery)} delivery</li>
+        </ul>
+        <button class="sh-srv-package-select" data-package="${packageIndex}" type="button">
+          Choose ${escapeHTML(pkg.name)}
+        </button>
+      </article>
+    `).join('');
+
+    const faqs = (service.faq || []).map(item => `
+      <details class="sh-srv-faq-item">
+        <summary>${escapeHTML(item[0])}</summary>
+        <p>${escapeHTML(item[1])}</p>
+      </details>
+    `).join('');
+
+    modalContent.innerHTML = `
+      <span class="sh-srv-eyebrow">SERVICE DETAILS / ${escapeHTML(service.category)}</span>
+      <h2 class="sh-srv-modal-heading" id="shSrvModalTitle">
+        ${escapeHTML(service.title)}
+      </h2>
+      <p class="sh-srv-modal-intro">${escapeHTML(service.description)}</p>
+
+      <div class="sh-srv-modal-meta">
+        <span><i class="far fa-clock"></i> ${escapeHTML(service.delivery)}</span>
+        <span><i class="fas fa-tag"></i> Starting at ${escapeHTML(service.price)}</span>
+      </div>
+
+      <div class="sh-srv-detail-grid">
+        <section class="sh-srv-included-panel">
+          <h3>What's Included</h3>
+          <p>Here is what you can expect from this service:</p>
+          <ul class="sh-srv-modal-list">${features}</ul>
+        </section>
+
+        <aside class="sh-srv-order-panel">
+          <h3>How It Works</h3>
+          <ol class="sh-srv-modal-list sh-srv-steps">
+            <li><span>01</span> Share your project requirements.</li>
+            <li><span>02</span> Confirm the package and project scope.</li>
+            <li><span>03</span> I start working on your project.</li>
+            <li><span>04</span> Review the work and receive delivery.</li>
+          </ol>
+          <div class="sh-srv-revision-note">
+            <i class="fas fa-rotate"></i>
+            <span>Revisions are provided according to the agreed project scope.</span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="sh-srv-packages-section">
+        <span class="sh-srv-eyebrow">FIND THE RIGHT OPTION</span>
+        <h3>Choose Your Package</h3>
+        <p>Compare the packages and choose the one that matches your project.</p>
+        <div class="sh-srv-package-grid">${packages}</div>
+      </section>
+
+      ${faqs ? `
+        <section class="sh-srv-faq">
+          <h3>Frequently Asked Questions</h3>
+          ${faqs}
+        </section>
+      ` : ''}
+
+      <div class="sh-srv-modal-bottom">
+        <div>
+          <strong>Have a custom requirement?</strong>
+          <p>Let's discuss your project and find the right solution.</p>
+        </div>
+        <a class="sh-srv-modal-primary" id="shSrvContactLink" href="#contact">
+          Discuss Your Project <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <p class="sh-srv-modal-bottom-note">
+        Final pricing and delivery time depend on the confirmed project requirements.
+      </p>
+    `;
+
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sh-srv-modal-open');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+
+  function closeDetails() {
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sh-srv-modal-open');
+    document.body.style.overflow = '';
+
+    if (previousFocus && typeof previousFocus.focus === 'function') {
+      previousFocus.focus();
+    }
+  }
+
+  container.addEventListener('click', event => {
+    const detailsButton = event.target.closest('[data-details]');
+    if (detailsButton) {
+      openDetails(Number(detailsButton.dataset.details));
+      return;
+    }
+
+    const dot = event.target.closest('[data-dot]');
+    if (dot) {
+      goTo(Number(dot.dataset.dot));
+      return;
+    }
+
+    const packageButton = event.target.closest('[data-package]');
+    if (packageButton) {
+      const packageIndex = Number(packageButton.dataset.package);
+      const serviceIndex = services.findIndex(service =>
+        modalContent.querySelector('.sh-srv-modal-heading')?.textContent.trim() === service.title
+      );
+      const service = services[serviceIndex];
+      const pkg = service?.packages[packageIndex];
+
+      if (!service || !pkg) return;
+
+      const message = [
+        `Hello, I am interested in your ${service.title} service.`,
+        `Package: ${pkg.name}`,
+        `Price reference: ${pkg.price}`,
+        `Scope: ${pkg.pages}`,
+        `Delivery: ${pkg.delivery}`,
+        'Please contact me to discuss the project details.'
+      ].join('\n');
+
+      const contact = document.getElementById('contact');
+      const subjectField = document.querySelector('#contact-form [name="subject"]');
+      const messageField = document.querySelector('#contact-form [name="message"]');
+
+      if (subjectField) subjectField.value = `Service Inquiry: ${service.title}`;
+      if (messageField) messageField.value = message;
+
+      closeDetails();
+      contact?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    if (event.target.closest('#shSrvModalClose')) {
+      closeDetails();
+      return;
+    }
+
+    if (event.target === backdrop) closeDetails();
+
+    const viewButton = event.target.closest('[data-view]');
+    if (viewButton) {
+      isGrid = viewButton.dataset.view === 'grid';
+      container.querySelectorAll('.sh-srv-view-btn').forEach(button => {
+        button.classList.toggle('is-active', button === viewButton);
+      });
+      renderPosition();
+    }
+
+    if (event.target.closest('#shSrvPrev')) goTo(activeIndex - 1);
+    if (event.target.closest('#shSrvNext')) goTo(activeIndex + 1);
   });
 
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (!isPointerDown || isGrid || isDestroyed) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
+  document.addEventListener('keydown', event => {
+    if (!backdrop.classList.contains('is-open')) return;
 
-      if (isHorizontalSwipe === null) {
-        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-          isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
-          if (isHorizontalSwipe && !prefersReducedMotion) {
-            cards.forEach((c) => c.classList.add('is-dragging'));
-          }
-        }
+    if (event.key === 'Escape') closeDetails();
+
+    if (event.key === 'Tab') {
+      const focusable = [...backdrop.querySelectorAll(
+        'button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'
+      )].filter(element => !element.disabled && element.offsetParent !== null);
+
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
+    }
+  });
 
-      if (isHorizontalSwipe) {
-        currentDeltaX = dx;
-        updateCarousel(currentDeltaX);
-      }
-    },
-    { signal, passive: true }
-  );
+  // Touch swipe and mouse drag
+  stage.addEventListener('pointerdown', event => {
+    if (isGrid || event.target.closest('button, a')) return;
+    startX = event.clientX;
+    dragging = true;
+  });
 
-  window.addEventListener(
-    'pointerup',
-    () => {
-      if (!isPointerDown) return;
-      isPointerDown = false;
-      cards.forEach((c) => c.classList.remove('is-dragging'));
+  stage.addEventListener('pointerup', event => {
+    if (!dragging) return;
+    const difference = event.clientX - startX;
+    if (Math.abs(difference) > 45) {
+      goTo(activeIndex + (difference < 0 ? 1 : -1));
+    }
+    dragging = false;
+  });
 
-      if (isHorizontalSwipe) {
-        const threshold = 48;
-        if (currentDeltaX < -threshold) {
-          goTo(activeIndex + 1);
-        } else if (currentDeltaX > threshold) {
-          goTo(activeIndex - 1);
-        } else {
-          updateCarousel(0);
-        }
-      }
-      currentDeltaX = 0;
-      isHorizontalSwipe = null;
-    },
-    { signal, passive: true }
-  );
+  stage.addEventListener('pointercancel', () => {
+    dragging = false;
+  });
 
-  /* =========================================
-     6. VIEW SWITCHER & MODAL LOGIC
-  ========================================= */
-  viewBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      viewBtns.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-pressed', 'true');
-      isGrid = btn.dataset.view === 'grid';
-      stage.classList.toggle('is-grid', isGrid);
-      updateCarousel(0);
+  // Card spotlight
+  cards.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
     });
   });
 
-  function openServiceModal(idx) {
-    const srv = servicesData[idx];
-    if (!srv || !modalBackdrop || !modalTitle || !modalDesc || !modalList) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (modalBadge) {
-      modalBadge.textContent = `SERVICE ${String(idx + 1).padStart(2, '0')} • ${srv.delivery}`;
-    }
-    modalTitle.textContent = srv.title;
-    modalDesc.textContent = srv.desc;
-    modalList.innerHTML = srv.features
-      .map((f) => `<li><i class="fas fa-check-circle" aria-hidden="true"></i><span>${escapeHTML(f)}</span></li>`)
-      .join('');
-    modalBackdrop.classList.add('is-open');
-    modalBackdrop.setAttribute('aria-hidden', 'false');
+  if (!reduceMotion) {
+    let wheelLock = false;
+
+    stage.addEventListener('wheel', event => {
+      if (isGrid || Math.abs(event.deltaX) < Math.abs(event.deltaY)) return;
+      if (wheelLock) return;
+
+      wheelLock = true;
+      goTo(activeIndex + (event.deltaX > 0 ? 1 : -1));
+
+      window.setTimeout(() => {
+        wheelLock = false;
+      }, 450);
+    }, { passive: true });
   }
 
-  function closeServiceModal() {
-    if (!modalBackdrop) return;
-    modalBackdrop.classList.remove('is-open');
-    modalBackdrop.setAttribute('aria-hidden', 'true');
-  }
-
-  section.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-open-modal]');
-    if (trigger) {
-      e.stopPropagation();
-      openServiceModal(Number(trigger.dataset.openModal));
-    }
-  });
-
-  modalClose?.addEventListener('click', closeServiceModal);
-  modalHireBtn?.addEventListener('click', closeServiceModal);
-  modalBackdrop?.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) closeServiceModal();
-  });
-
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.key === 'Escape' && modalBackdrop?.classList.contains('is-open')) {
-        closeServiceModal();
-      }
-    },
-    { signal }
-  );
-
-  let resizeTimer = null;
-  window.addEventListener(
-    'resize',
-    () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => updateCarousel(0), 110);
-    },
-    { signal, passive: true }
-  );
-
-  window.addEventListener(
-    'pagehide',
-    () => {
-      isDestroyed = true;
-      window.clearTimeout(resizeTimer);
-      controller.abort();
-    },
-    { once: true }
-  );
-
-  updateCarousel(0);
+  renderPosition();
 })();

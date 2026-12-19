@@ -552,3 +552,79 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   SERVICES → SKILLS SECTION GAP FIX
+========================================================= */
+
+/* Services bottom spacing */
+#services {
+  padding-bottom: 35px !important;
+}
+
+/* Skills top spacing */
+#skills {
+  padding-top: 35px !important;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  #services {
+    padding-bottom: 30px !important;
+  }
+
+  #skills {
+    padding-top: 30px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  #services {
+    padding-bottom: 25px !important;
+  }
+
+  #skills {
+    padding-top: 25px !important;
+  }
+}
+
+
+/* =========================================================
+   SKILLS → HOW I WORK SECTION GAP FIX
+========================================================= */
+
+#skills {
+  padding-bottom: 35px !important;
+  margin-bottom: 0 !important;
+}
+
+#how-i-work {
+  padding-top: 35px !important;
+  margin-top: 0 !important;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  #skills {
+    padding-bottom: 30px !important;
+  }
+
+  #how-i-work {
+    padding-top: 30px !important;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  #skills {
+    padding-bottom: 25px !important;
+  }
+
+  #how-i-work {
+    padding-top: 25px !important;
+  }
+}

@@ -567,3 +567,41 @@
     transition: none !important;
   }
 }
+
+
+
+/* =========================================================
+   TOOLS → FAQ — EXTRA TIGHT SPACING
+========================================================= */
+
+#tools.section-pad {
+  padding-bottom: 10px !important;
+  margin-bottom: 0 !important;
+}
+
+#faq.section-pad {
+  padding-top: 10px !important;
+  margin-top: 0 !important;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #tools.section-pad {
+    padding-bottom: 8px !important;
+  }
+
+  #faq.section-pad {
+    padding-top: 8px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  #tools.section-pad {
+    padding-bottom: 6px !important;
+  }
+
+  #faq.section-pad {
+    padding-top: 6px !important;
+  }
+}

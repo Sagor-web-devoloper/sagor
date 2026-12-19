@@ -472,3 +472,41 @@
     transform: none;
   }
 }
+
+
+
+/* =========================================================
+   EDUCATION → TOOLS SECTION GAP FIX
+========================================================= */
+
+#education {
+  padding-bottom: 35px !important;
+  margin-bottom: 0 !important;
+}
+
+#tools {
+  padding-top: 35px !important;
+  margin-top: 0 !important;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #education {
+    padding-bottom: 30px !important;
+  }
+
+  #tools {
+    padding-top: 30px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  #education {
+    padding-bottom: 22px !important;
+  }
+
+  #tools {
+    padding-top: 22px !important;
+  }
+}
